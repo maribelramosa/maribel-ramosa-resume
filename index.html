@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — BLINK Card Flip Resume</title>
+  <title>Maribel R. Ramosa — BLINK Rooftop Showdown</title>
   <style>
     :root {
-      --bg: #07030c;
-      --panel: rgba(21, 9, 31, 0.95);
-      --panel-2: rgba(35, 15, 50, 0.95);
+      --bg: #06040d;
+      --panel: rgba(19, 9, 29, 0.95);
+      --panel-2: rgba(33, 15, 48, 0.95);
       --pink: #ff2e93;
       --pink-soft: #ff77ba;
+      --cyan: #22d3ee;
       --gold: #fbbf24;
       --emerald: #34d399;
-      --rose: #fb7185;
       --text: #fff8fc;
-      --muted: #d5bfe5;
+      --muted: #d6c0e6;
       --border: rgba(255, 46, 147, 0.32);
     }
 
@@ -24,8 +24,8 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 10%, rgba(255, 46, 147, 0.25), transparent 42%),
-        radial-gradient(circle at 84% 14%, rgba(251, 191, 36, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.14), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -37,7 +37,7 @@
 
     .shell {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -73,7 +73,7 @@
       flex-wrap: wrap;
     }
 
-    .bp-tag {
+    .bp-pill {
       font-size: 0.68rem;
       font-weight: 900;
       text-transform: uppercase;
@@ -97,7 +97,7 @@
       gap: 8px;
     }
 
-    .hud-pill {
+    .hud-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       padding: 6px 10px;
@@ -106,7 +106,7 @@
       font-weight: 700;
     }
 
-    .hud-pill span { color: var(--pink-soft); }
+    .hud-box span { color: var(--pink-soft); }
 
     button {
       cursor: pointer;
@@ -135,96 +135,64 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       gap: 14px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .grid { grid-template-columns: 1fr; }
     }
 
-    .table-card, .info-card {
+    .stage-card, .info-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .table-top {
+    canvas {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #070410;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 46, 147, 0.35);
+      display: block;
+      touch-action: none;
+    }
+
+    .ctrl-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
-    .status-msg {
-      font-weight: 700;
-      color: var(--pink-soft);
-    }
-
-    .deck-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .deck-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .flip-card {
-      min-height: 138px;
-      border-radius: 14px;
-      padding: 10px;
+    .ctrl-btns {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
       gap: 6px;
-      border: 1px solid rgba(255, 119, 186, 0.38);
-      background:
-        linear-gradient(145deg, rgba(255, 46, 147, 0.24), rgba(20, 9, 31, 0.96));
-      color: var(--text);
-      user-select: none;
+      flex-wrap: wrap;
     }
 
-    .flip-card.flipped-blink {
-      background:
-        linear-gradient(145deg, rgba(255, 46, 147, 0.36), rgba(45, 16, 62, 0.96));
-      border-color: var(--pink-soft);
-      box-shadow: 0 0 16px rgba(255, 46, 147, 0.28);
+    .ctrl-btns button {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      background: #2f1642;
+      color: #fff;
     }
 
-    .flip-card.flipped-hater {
-      background:
-        linear-gradient(145deg, rgba(251, 113, 133, 0.24), rgba(33, 12, 24, 0.96));
-      border-color: var(--rose);
-    }
-
-    .card-code {
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-
-    .card-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
+    .ctrl-btns button.blast-btn {
+      background: linear-gradient(90deg, var(--pink), #ff77ba);
+      color: #09040c;
     }
 
     .module-tabs {
@@ -261,7 +229,7 @@
 
     .info-card {
       padding: 18px;
-      max-height: 560px;
+      max-height: 600px;
       overflow-y: auto;
     }
 
@@ -346,7 +314,7 @@
     .overlay.open { display: flex; }
 
     .sheet {
-      background: #15091f;
+      background: #14091e;
       border: 1px solid var(--border);
       border-radius: 18px;
       max-width: 740px;
@@ -389,28 +357,34 @@
   <div class="shell" id="shell">
     <header class="header">
       <div class="brand">
-        <h1>Maribel R. Ramosa <span class="bp-pill">BLINK Card Flip</span></h1>
-        <p>Flip BLACKPINK cards to reveal your resume info • Avoid HATER cards • Full Screen: <strong>F</strong></p>
+        <h1>Maribel R. Ramosa <span class="bp-pill">BLINK Neon Rooftop</span></h1>
+        <p>Move: WASD / Arrows • Lightstick Blast: Space / Click • Full Screen: F • Clear HATERS to reveal resume</p>
       </div>
       <div class="hud">
-        <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-        <div class="hud-pill">Flips: <span id="hudFlips">0</span></div>
-        <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
+        <div class="hud-box">Score: <span id="hudScore">0</span></div>
+        <div class="hud-box">Haters KO: <span id="hudKo">0/5</span></div>
+        <div class="hud-box">Info: <span id="hudInfo">1/5</span></div>
         <button class="btn-dark" id="musicBtn" onclick="toggleMusic()">Music: OFF</button>
         <button class="btn-dark" id="fsBtn" onclick="toggleFullscreen()">Full Screen</button>
         <button class="btn-pink" onclick="openResume()">Full Resume</button>
-        <button class="btn-dark" onclick="dealDeck()">Shuffle Deck</button>
+        <button class="btn-dark" onclick="resetRooftop()">Reset</button>
       </div>
     </header>
 
     <main class="grid">
-      <section class="table-card">
-        <div class="table-top">
-          <span><strong>BLACKPINK VIP Deck</strong> — Click any card to flip</span>
-          <span class="status-msg" id="statusMsg">Pick a card to reveal resume info!</span>
-        </div>
+      <section class="stage-card">
+        <canvas id="rooftopCanvas" width="840" height="510"></canvas>
 
-        <div class="deck-grid" id="deckGrid"></div>
+        <div class="ctrl-bar">
+          <span><strong>Neon Rooftop Venue</strong> — No death/game-over • Blast <strong>HATERS</strong> to unlock your resume info.</span>
+          <div class="ctrl-btns">
+            <button onclick="nudge(0, -34)">↑</button>
+            <button onclick="nudge(-34, 0)">←</button>
+            <button onclick="nudge(0, 34)">↓</button>
+            <button onclick="nudge(34, 0)">→</button>
+            <button class="blast-btn" onclick="shootBlast()">LIGHTSTICK BLAST</button>
+          </div>
+        </div>
 
         <div class="module-tabs" id="moduleTabs"></div>
       </section>
@@ -482,7 +456,7 @@
         bullets: [
           'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
         ],
-        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK VIP']
+        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK Rooftop']
       },
       {
         id: 'education',
@@ -542,7 +516,7 @@
     let audioCtx = null;
     let musicOn = false;
     let musicTimer = null;
-    let noteStep = 0;
+    let beatIdx = 0;
 
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -563,20 +537,20 @@
       osc.stop(audioCtx.currentTime + dur);
     }
 
-    const tune = [293.66, 369.99, 440.0, 587.33, 493.88, 440.0, 369.99, 440.0];
+    const rooftopNotes = [246.94, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 392.0];
 
     window.toggleMusic = function() {
       ensureAudio();
       musicOn = !musicOn;
       document.getElementById('musicBtn').textContent = `Music: ${musicOn ? 'ON' : 'OFF'}`;
       if (musicOn) {
-        noteStep = 0;
+        beatIdx = 0;
         musicTimer = setInterval(() => {
           if (musicOn && audioCtx) {
-            playTone(tune[noteStep % tune.length], 0.11, 'sawtooth', 0.02);
-            noteStep++;
+            playTone(rooftopNotes[beatIdx % rooftopNotes.length], 0.11, 'sawtooth', 0.02);
+            beatIdx++;
           }
-        }, 220);
+        }, 215);
       } else if (musicTimer) {
         clearInterval(musicTimer);
         musicTimer = null;
@@ -596,131 +570,81 @@
       document.getElementById('fsBtn').textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
     });
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() === 'f') toggleFullscreen();
-    });
+    const canvas = document.getElementById('rooftopCanvas');
+    const ctx = canvas.getContext('2d');
+    const keys = {};
 
-    let cards = [];
-    let unlockedSet = new Set(['profile']);
-    let activeId = 'profile';
-    let score = 100;
-    let flips = 0;
+    let player, blasts, haters, sparks, popups, unlocked, activeTab, score, koCount, shieldTimer, cooldown, stepAnim;
 
-    function buildDeck() {
-      const pool = [
-        ...RESUME_SECTIONS.map(sec => ({
-          type: 'blink',
-          label: sec.tab,
-          modId: sec.id,
-          flipped: false
-        })),
-        { type: 'hater', label: 'HATER TROLL', modId: null, flipped: false },
-        { type: 'hater', label: 'HATER NOISE', modId: null, flipped: false },
-        { type: 'hater', label: 'HATER BUG', modId: null, flipped: false },
-        { type: 'hater', label: 'HATER DRAMA', modId: null, flipped: false },
-        { type: 'hater', label: 'HATER SHADE', modId: null, flipped: false }
+    function makeRooftopHaters() {
+      const spots = [
+        { x: 560, y: 150, vx: -1.5, vy: 1.1 },
+        { x: 675, y: 265, vx: -1.6, vy: -1.2 },
+        { x: 540, y: 395, vx: 1.4, vy: -1.1 },
+        { x: 360, y: 410, vx: 1.3, vy: 1.2 },
+        { x: 700, y: 375, vx: -1.4, vy: -1.3 }
       ];
-
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      return pool;
+      return spots.map(s => ({ ...s, r: 19 }));
     }
 
-    function dealDeck() {
-      cards = buildDeck();
-      flips = 0;
-      document.getElementById('statusMsg').textContent = 'Deck shuffled! Flip a BLACKPINK card to unlock info.';
+    function addSpark(x, y, color, count = 16) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 1.5 + Math.random() * 3.2;
+        sparks.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 2.2 + Math.random() * 2.2,
+          color,
+          life: 28 + Math.random() * 12
+        });
+      }
+    }
+
+    function addPopup(x, y, text, color = '#ff77ba') {
+      popups.push({ x, y, text, color, life: 45 });
+    }
+
+    function resetRooftop() {
+      player = { x: 150, y: 310, r: 20, speed: 4.7, angle: 0 };
+      blasts = [];
+      haters = makeRooftopHaters();
+      sparks = [];
+      popups = [];
+      unlocked = new Set(['profile']);
+      activeTab = 'profile';
+      score = 100;
+      koCount = 0;
+      shieldTimer = 40;
+      cooldown = 0;
+      stepAnim = 0;
       updateHud();
-      renderDeck();
       renderTabs();
       renderInfo();
     }
 
     function updateHud() {
       document.getElementById('hudScore').textContent = score;
-      document.getElementById('hudFlips').textContent = flips;
-      document.getElementById('hudInfo').textContent = `${unlockedSet.size}/5`;
+      document.getElementById('hudKo').textContent = `${koCount}/5`;
+      document.getElementById('hudInfo').textContent = `${unlocked.size}/5`;
     }
-
-    function renderDeck() {
-      const grid = document.getElementById('deckGrid');
-      grid.innerHTML = cards.map((c, idx) => {
-        if (!c.flipped) {
-          return `
-            <button class="flip-card" onclick="flipCard(${idx})">
-              <span class="card-code">BLINK #${idx + 1}</span>
-              <div class="card-title">♥ BLACKPINK ♥</div>
-              <div class="card-sub">Tap to flip</div>
-            </button>
-          `;
-        }
-        if (c.type === 'blink') {
-          return `
-            <button class="flip-card flipped-blink" onclick="flipCard(${idx})">
-              <span class="card-code">LIGHTSTICK</span>
-              <div class="card-title">${c.label}</div>
-              <div class="card-sub">Resume Info Unlocked</div>
-            </button>
-          `;
-        }
-        return `
-          <button class="flip-card flipped-hater" onclick="flipCard(${idx})">
-            <span class="card-code">HATER CARD</span>
-            <div class="card-title">✖ ${c.label}</div>
-            <div class="card-sub">Keep flipping!</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    window.flipCard = function(idx) {
-      const c = cards[idx];
-      if (!c) return;
-      ensureAudio();
-
-      if (!c.flipped) {
-        c.flipped = true;
-        flips += 1;
-
-        if (c.type === 'blink') {
-          score += 150;
-          unlockedSet.add(c.modId);
-          activeId = c.modId;
-          playTone(784, 0.1, 'triangle', 0.05);
-          document.getElementById('statusMsg').textContent = `BLINK card! Unlocked ${c.label} (+150 pts).`;
-        } else {
-          score = Math.max(0, score - 50);
-          playTone(220, 0.11, 'sawtooth', 0.04);
-          document.getElementById('statusMsg').textContent = `Hater card (${c.label})! (-50 pts) — No death, keep going!`;
-        }
-        updateHud();
-        renderDeck();
-        renderTabs();
-        renderInfo();
-      } else if (c.type === 'blink' && c.modId) {
-        activeId = c.modId;
-        renderTabs();
-        renderInfo();
-      }
-    };
 
     function renderTabs() {
       const el = document.getElementById('moduleTabs');
       el.innerHTML = RESUME_SECTIONS.map(m => {
-        const isUnl = unlockedSet.has(m.id);
-        const isAct = m.id === activeId;
-        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="openSection('${m.id}')">${isUnl ? '♥ ' : '🔒 '}${m.tab}</button>`;
+        const isUnl = unlocked.has(m.id);
+        const isAct = m.id === activeTab;
+        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="selectSec('${m.id}')">${isUnl ? '♥ ' : '🔒 '}${m.tab}</button>`;
       }).join('');
     }
 
     function renderInfo() {
-      const mod = RESUME_SECTIONS.find(m => m.id === activeId) || RESUME_SECTIONS[0];
+      const mod = RESUME_SECTIONS.find(m => m.id === activeTab) || RESUME_SECTIONS[0];
       const panel = document.getElementById('infoPanel');
-      const allDone = unlockedSet.size === RESUME_SECTIONS.length;
+      const allDone = unlocked.size === RESUME_SECTIONS.length && haters.length === 0;
       const banner = allDone
-        ? `<div class="banner">ALL 5 RESUME SECTIONS UNLOCKED! Open Full Resume or Shuffle Deck anytime.</div>`
+        ? `<div class="banner">ROOFTOP CLEAR! All 5 Resume Sections Unlocked • Open Full Resume anytime.</div>`
         : '';
 
       panel.innerHTML = `
@@ -735,18 +659,342 @@
       `;
     }
 
-    window.openSection = function(id) {
-      activeId = id;
+    window.selectSec = function(id) {
+      activeTab = id;
       renderTabs();
       renderInfo();
+    };
+
+    window.nudge = function(dx, dy) {
+      player.x = Math.max(40, Math.min(canvas.width - 40, player.x + dx));
+      player.y = Math.max(195, Math.min(canvas.height - 36, player.y + dy));
+    };
+
+    window.shootBlast = function(tx, ty) {
+      if (cooldown > 0) return;
+      ensureAudio();
+      cooldown = 11;
+      let ang = player.angle;
+      if (typeof tx === 'number' && typeof ty === 'number') {
+        ang = Math.atan2(ty - player.y, tx - player.x);
+        player.angle = ang;
+      }
+      const spd = 9.2;
+      blasts.push({
+        x: player.x + Math.cos(ang) * 24,
+        y: player.y + Math.sin(ang) * 24,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 68
+      });
+      playTone(880, 0.06, 'sine', 0.05);
     };
 
     window.openResume = () => document.getElementById('resumeOverlay').classList.add('open');
     window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
 
-    // Initialize with all 5 sections unlocked or progressively unlocked
-    unlockedSet = new Set(['profile']);
-    dealDeck();
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      player.angle = Math.atan2(my - player.y, mx - player.x);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      shootBlast(mx, my);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (k === ' ' || k === 'j') shootBlast();
+      if (k === 'f') toggleFullscreen();
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    function unlockNextInfo(x, y) {
+      koCount += 1;
+      score += 200;
+      const next = RESUME_SECTIONS.find(m => !unlocked.has(m.id));
+      if (next) {
+        unlocked.add(next.id);
+        activeTab = next.id;
+        addPopup(x, y - 16, `UNLOCKED: ${next.tab}!`, '#ff77ba');
+      } else {
+        addPopup(x, y - 16, '+200 HATER KO!', '#34d399');
+      }
+      updateHud();
+      renderTabs();
+      renderInfo();
+    }
+
+    function update() {
+      if (cooldown > 0) cooldown--;
+      if (shieldTimer > 0) shieldTimer--;
+      stepAnim += 0.1;
+
+      let dx = 0, dy = 0;
+      if (keys['arrowup'] || keys['w']) dy -= 1;
+      if (keys['arrowdown'] || keys['s']) dy += 1;
+      if (keys['arrowleft'] || keys['a']) dx -= 1;
+      if (keys['arrowright'] || keys['d']) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        dx /= len; dy /= len;
+        player.angle = Math.atan2(dy, dx);
+        player.x += dx * player.speed;
+        player.y += dy * player.speed;
+        player.x = Math.max(40, Math.min(canvas.width - 40, player.x));
+        player.y = Math.max(195, Math.min(canvas.height - 36, player.y));
+      }
+
+      for (let i = blasts.length - 1; i >= 0; i--) {
+        const b = blasts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life--;
+        if (b.life <= 0 || b.x < 0 || b.x > canvas.width || b.y < 170 || b.y > canvas.height) {
+          blasts.splice(i, 1);
+        }
+      }
+
+      for (let i = haters.length - 1; i >= 0; i--) {
+        const h = haters[i];
+        h.x += h.vx;
+        h.y += h.vy;
+        if (h.x < 46 || h.x > canvas.width - 46) h.vx *= -1;
+        if (h.y < 200 || h.y > canvas.height - 40) h.vy *= -1;
+
+        let hit = false;
+        for (let j = blasts.length - 1; j >= 0; j--) {
+          const b = blasts[j];
+          if (Math.hypot(b.x - h.x, b.y - h.y) < h.r + 8) {
+            blasts.splice(j, 1);
+            addSpark(h.x, h.y, '#ff2e93', 18);
+            playTone(392, 0.11, 'triangle', 0.055);
+            haters.splice(i, 1);
+            unlockNextInfo(h.x, h.y);
+            hit = true;
+            break;
+          }
+        }
+        if (hit) continue;
+
+        if (shieldTimer <= 0 && Math.hypot(player.x - h.x, player.y - h.y) < player.r + h.r - 2) {
+          shieldTimer = 60;
+          player.x = 130;
+          player.y = 310;
+          addSpark(player.x, player.y, '#ff77ba', 12);
+          addPopup(player.x, player.y - 20, 'SHIELD BOUNCE!', '#ff77ba');
+          playTone(330, 0.1, 'sine', 0.045);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life--;
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.7;
+        popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+    }
+
+    function drawRooftopVenue() {
+      // Night skyline buildings at top
+      const buildings = [
+        { x: 20, y: 48, w: 90, h: 122 },
+        { x: 122, y: 74, w: 78, h: 96 },
+        { x: 215, y: 36, w: 105, h: 134 },
+        { x: 335, y: 65, w: 85, h: 105 },
+        { x: 438, y: 42, w: 112, h: 128 },
+        { x: 565, y: 72, w: 84, h: 98 },
+        { x: 662, y: 38, w: 155, h: 132 }
+      ];
+
+      for (const b of buildings) {
+        ctx.fillStyle = '#150a22';
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.strokeStyle = 'rgba(255, 46, 147, 0.25)';
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+
+        // Glowing tiny windows
+        ctx.fillStyle = 'rgba(255, 119, 186, 0.35)';
+        for (let wy = b.y + 12; wy < b.y + b.h - 14; wy += 18) {
+          for (let wx = b.x + 10; wx < b.x + b.w - 14; wx += 18) {
+            ctx.fillRect(wx, wy, 6, 8);
+          }
+        }
+      }
+
+      // Rooftop deck floor
+      ctx.fillStyle = '#201032';
+      ctx.fillRect(0, 170, canvas.width, canvas.height - 170);
+
+      // Neon rooftop railing & title
+      ctx.strokeStyle = '#ff2e93';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 170);
+      ctx.lineTo(canvas.width, 170);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffb3d9';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('BLINK NEON ROOFTOP • NIGHT SHOWDOWN', 20, 24);
+    }
+
+    function drawRunner(x, y, angle) {
+      const bob = Math.sin(stepAnim * 1.4) * 2.5;
+      ctx.save();
+      ctx.translate(x, y + bob);
+
+      // Lightstick held out toward aim angle
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.fillStyle = '#241830';
+      ctx.fillRect(14, -2.5, 13, 5);
+      ctx.beginPath();
+      ctx.arc(30, 0, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff2e93';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.restore();
+
+      // Character body + head
+      ctx.fillStyle = '#ff2e93';
+      ctx.beginPath();
+      ctx.roundRect(-12, 2, 24, 18, 7);
+      ctx.fill();
+
+      ctx.fillStyle = '#1b1126';
+      ctx.beginPath();
+      ctx.arc(0, -10, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f7d5c2';
+      ctx.beginPath();
+      ctx.arc(0, -8, 10.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#140b1c';
+      ctx.beginPath();
+      ctx.arc(-4, -8, 1.8, 0, Math.PI * 2);
+      ctx.arc(4, -8, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawHater(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      ctx.fillStyle = '#3b2c4a';
+      ctx.beginPath();
+      ctx.roundRect(-13, 0, 26, 17, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.fillStyle = '#4e3863';
+      ctx.beginPath();
+      ctx.arc(0, -9, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-7, -12); ctx.lineTo(-2, -9);
+      ctx.moveTo(7, -12); ctx.lineTo(2, -9);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fecdd3';
+      ctx.font = 'bold 8.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HATER', 0, 26);
+
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawRooftopVenue();
+
+      for (const b of blasts) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff77ba';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      for (const h of haters) {
+        drawHater(h.x, h.y);
+      }
+
+      drawRunner(player.x, player.y, player.angle);
+
+      if (shieldTimer > 0) {
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.r + 8, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 119, 186, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      for (const s of sparks) {
+        ctx.globalAlpha = Math.max(0, s.life / 35);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (const p of popups) {
+        ctx.globalAlpha = Math.max(0, p.life / 45);
+        ctx.fillStyle = p.color;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x, p.y);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resetRooftop();
+    loop();
   </script>
 </body>
 </html>
