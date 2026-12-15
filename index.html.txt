@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maribel R. Ramosa — Arcade Resume Game</title>
+  <style>
+    :root {
+      --bg: #070b17;
+      --panel: #10182e;
+      --panel-2: #172342;
+      --accent: #38bdf8;
+      --accent-2: #c084fc;
+      --good: #22c55e;
+      --warn: #facc15;
+      --danger: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #192852 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-wrap h1 {
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #050b18;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .title-wrap p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .hud-chip span { color: var(--warn); }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    button:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      color: #041024;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .arena-box, .dossier-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #060a14;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--panel-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pad {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pad button {
+      background: #243563;
+      color: var(--text);
+      padding: 6px 10px;
+    }
+
+    .orb-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 540px) {
+      .orb-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .orb-tab {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      border-radius: 9px;
+      text-align: center;
+    }
+
+    .orb-tab.collected {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .orb-tab.active {
+      outline: 2px solid var(--warn);
+      color: #fff;
+    }
+
+    .dossier-box {
+      padding: 18px;
+      max-height: 555px;
+      overflow-y: auto;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .dossier-box h2 {
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card-section {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .card-section ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: rgba(192, 132, 252, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #f3e8ff;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .status-banner {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-block h4 {
+      color: var(--accent);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .modal-block p, .modal-block li {
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .modal-block ul { padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>Maribel R. Ramosa <span class="pill-badge">Arcade Resume</span></h1>
+      <p>Collect all 5 Resume Orbs while dodging Glitch Bugs • BS Computer Engineering (PUP Parañaque)</p>
+    </div>
+    <div class="hud-group">
+      <div class="hud-chip">Score: <span id="scoreHud">0</span></div>
+      <div class="hud-chip">Lives: <span id="livesHud">♥♥♥</span></div>
+      <div class="hud-chip">Orbs: <span id="orbsHud">1 / 5</span></div>
+      <button class="btn-primary" onclick="openModal()">Full Resume</button>
+      <button class="btn-secondary" onclick="restartGame()">Restart</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="arena-box">
+      <canvas id="arena" width="800" height="500"></canvas>
+
+      <div class="controls-bar">
+        <span>Move with <strong>WASD / Arrow Keys</strong> or buttons:</span>
+        <div class="pad">
+          <button onclick="stepMove(0, -32)">↑</button>
+          <button onclick="stepMove(-32, 0)">←</button>
+          <button onclick="stepMove(0, 32)">↓</button>
+          <button onclick="stepMove(32, 0)">→</button>
+        </div>
+      </div>
+
+      <div class="orb-tabs" id="orbTabs"></div>
+    </section>
+
+    <aside class="dossier-box" id="dossier"></aside>
+  </main>
+
+  <div class="modal-bg" id="fullModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h3>Maribel R. Ramosa</h3>
+          <p class="meta">09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City</p>
+        </div>
+        <button class="btn-secondary" onclick="closeModal()">Close ✕</button>
+      </div>
+
+      <div class="modal-block">
+        <h4>Career Objective</h4>
+        <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>
+      </div>
+
+      <div class="modal-block">
+        <h4>Education</h4>
+        <ul>
+          <li><strong>Bachelor of Science in Computer Engineering</strong> (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
+          <li><strong>Senior High School</strong> (2022 – 2024) — Holy Rosary Academy Of Las Piñas City</li>
+        </ul>
+      </div>
+
+      <div class="modal-block">
+        <h4>Work Experience</h4>
+        <ul>
+          <li><strong>IT Intern (On-the-Job Trainee)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City, Philippines: Performed data encoding and data entry tasks to maintain accurate records; provided basic technical assistance with computer hardware and software-related tasks.</li>
+        </ul>
+      </div>
+
+      <div class="modal-block">
+        <h4>Academic Projects</h4>
+        <ul>
+          <li><strong>Fire Detector and Alarm System (Hardware/Arduino):</strong> Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.</li>
+          <li><strong>Rectifier - AC to DC Converter (Electronics Hardware):</strong> Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.</li>
+          <li><strong>Numerical Methods Final Project (Software/Coding):</strong> Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.</li>
+          <li><strong>Operating System Final Project (Software/Coding):</strong> Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.</li>
+        </ul>
+      </div>
+
+      <div class="modal-block">
+        <h4>Key Competencies</h4>
+        <p>Communication Skills, Teamwork and Collaboration, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn.</p>
+      </div>
+
+      <div class="modal-block">
+        <h4>Reference</h4>
+        <p><strong>Kenneth E. Abaja</strong> — College Instructor • 09218889227 • kenneth.abaja08@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ORBS = [
+      {
+        id: 'profile',
+        short: '1. Profile',
+        tag: 'Player Identity & Objective',
+        title: 'Maribel R. Ramosa',
+        meta: '09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City',
+        x: 115, y: 115, color: '#38bdf8',
+        bullets: [
+          'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
+        ],
+        chips: ['BS CpE Student', 'Las Piñas City', 'Adaptable & Responsible']
+      },
+      {
+        id: 'education',
+        short: '2. Education',
+        tag: 'Academic Background',
+        title: 'Education Milestones',
+        meta: 'Tertiary & Senior High School',
+        x: 685, y: 115, color: '#c084fc',
+        bullets: [
+          'Bachelor of Science in Computer Engineering (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus',
+          'Senior High School (2022 – 2024) — Holy Rosary Academy Of Las Piñas City'
+        ],
+        chips: ['PUP Parañaque Campus', '2024–Present', 'Holy Rosary Academy']
+      },
+      {
+        id: 'internship',
+        short: '3. OJT',
+        tag: 'Work Experience',
+        title: 'IT Intern (On-the-Job Trainee)',
+        meta: 'Oneworld Alliance Logistics Corporation • Parañaque City, Philippines',
+        x: 125, y: 390, color: '#22c55e',
+        bullets: [
+          'Performed data encoding and data entry tasks to maintain accurate records.',
+          'Provided basic technical assistance with computer hardware and software-related tasks.'
+        ],
+        chips: ['Data Encoding', 'Record Accuracy', 'Hardware & Software Support']
+      },
+      {
+        id: 'projects',
+        short: '4. Projects',
+        tag: 'Hardware & Coding Labs',
+        title: 'Academic Projects',
+        meta: 'Arduino, Electronics Hardware & Software Simulation',
+        x: 675, y: 385, color: '#f59e0b',
+        bullets: [
+          'Fire Detector and Alarm System (Hardware/Arduino): Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.',
+          'Rectifier - AC to DC Converter (Electronics Hardware): Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.',
+          'Numerical Methods Final Project (Software/Coding): Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.',
+          'Operating System Final Project (Software/Coding): Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.'
+        ],
+        chips: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Simulation']
+      },
+      {
+        id: 'skills',
+        short: '5. Skills & Ref',
+        tag: 'Competencies & Reference',
+        title: 'Key Competencies & Reference',
+        meta: 'Core Strengths & Character Reference',
+        x: 400, y: 250, color: '#ec4899',
+        bullets: [
+          'Reference: Kenneth E. Abaja (College Instructor) — 09218889227 • kenneth.abaja08@gmail.com'
+        ],
+        chips: [
+          'Communication Skills', 'Teamwork and Collaboration', 'Problem-Solving',
+          'Critical Thinking', 'Adaptability', 'Time Management',
+          'Organizational Skills', 'Attention to Detail', 'Willingness to Learn'
+        ]
+      }
+    ];
+
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
+
+    const keys = {};
+    let player, bugs, collected, activeOrbId, score, lives, invulnTimer, gameOver, victory;
+
+    function createBugs() {
+      return [
+        { x: 400, y: 110, r: 14, vx: 2.6, vy: 1.7 },
+        { x: 260, y: 250, r: 14, vx: -2.2, vy: 2.3 },
+        { x: 540, y: 250, r: 14, vx: 2.3, vy: -2.1 },
+        { x: 400, y: 390, r: 14, vx: -2.5, vy: -1.8 }
+      ];
+    }
+
+    function restartGame() {
+      player = { x: 115, y: 115, r: 16, speed: 4.5 };
+      bugs = createBugs();
+      collected = new Set(['profile']);
+      activeOrbId = 'profile';
+      score = 100;
+      lives = 3;
+      invulnTimer = 0;
+      gameOver = false;
+      victory = false;
+      syncHud();
+      renderTabs();
+      renderDossier();
+    }
+
+    function syncHud() {
+      document.getElementById('scoreHud').textContent = score;
+      document.getElementById('livesHud').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
+      document.getElementById('orbsHud').textContent = `${collected.size} / ${ORBS.length}`;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('orbTabs');
+      container.innerHTML = ORBS.map(o => {
+        const isCol = collected.has(o.id);
+        const isAct = o.id === activeOrbId;
+        return `
+          <button class="orb-tab ${isCol ? 'collected' : ''} ${isAct ? 'active' : ''}" onclick="inspectOrb('${o.id}')">
+            ${isCol ? '✦ ' : '○ '}${o.short}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDossier() {
+      const orb = ORBS.find(o => o.id === activeOrbId) || ORBS[0];
+      const box = document.getElementById('dossier');
+      let banner = '';
+      if (victory) {
+        banner = `<div class="status-banner">Victory! All 5 Resume Orbs collected! Final Score: ${score} pts.</div>`;
+      } else if (gameOver) {
+        banner = `<div class="status-banner" style="background:rgba(244,63,94,0.14);border-color:rgba(244,63,94,0.4);color:#fecdd3;">Game Over — Click Restart to try again, or open Full Resume anytime.</div>`;
+      }
+
+      box.innerHTML = `
+        ${banner}
+        <span class="tag">${orb.tag}</span>
+        <h2>${orb.title}</h2>
+        <p class="meta">${orb.meta}</p>
+        <div class="card-section">
+          <ul>${orb.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          <div class="chips">${orb.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    window.inspectOrb = function(id) {
+      activeOrbId = id;
+      renderTabs();
+      renderDossier();
+    };
+
+    window.stepMove = function(dx, dy) {
+      if (gameOver || victory) return;
+      player.x = Math.max(26, Math.min(canvas.width - 26, player.x + dx));
+      player.y = Math.max(26, Math.min(canvas.height - 26, player.y + dy));
+      checkCollisions();
+    };
+
+    window.openModal = () => document.getElementById('fullModal').classList.add('open');
+    window.closeModal = () => document.getElementById('fullModal').classList.remove('open');
+
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+      keys[e.key.toLowerCase()] = true;
+    });
+    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+    function checkCollisions() {
+      for (const orb of ORBS) {
+        if (Math.hypot(player.x - orb.x, player.y - orb.y) < player.r + 22) {
+          activeOrbId = orb.id;
+          if (!collected.has(orb.id)) {
+            collected.add(orb.id);
+            score += 150;
+            if (collected.size === ORBS.length) {
+              victory = true;
+              score += lives * 100;
+            }
+            syncHud();
+          }
+          renderTabs();
+          renderDossier();
+        }
+      }
+
+      if (invulnTimer <= 0 && !victory && !gameOver) {
+        for (const bug of bugs) {
+          if (Math.hypot(player.x - bug.x, player.y - bug.y) < player.r + bug.r - 2) {
+            lives -= 1;
+            score = Math.max(0, score - 50);
+            invulnTimer = 75;
+            if (lives <= 0) gameOver = true;
+            syncHud();
+            renderDossier();
+            break;
+          }
+        }
+      }
+    }
+
+    function update() {
+      if (invulnTimer > 0) invulnTimer -= 1;
+
+      if (!gameOver && !victory) {
+        if (keys['arrowup'] || keys['w']) player.y -= player.speed;
+        if (keys['arrowdown'] || keys['s']) player.y += player.speed;
+        if (keys['arrowleft'] || keys['a']) player.x -= player.speed;
+        if (keys['arrowright'] || keys['d']) player.x += player.speed;
+
+        player.x = Math.max(26, Math.min(canvas.width - 26, player.x));
+        player.y = Math.max(26, Math.min(canvas.height - 26, player.y));
+
+        for (const bug of bugs) {
+          bug.x += bug.vx;
+          bug.y += bug.vy;
+          if (bug.x < 24 || bug.x > canvas.width - 24) bug.vx *= -1;
+          if (bug.y < 24 || bug.y > canvas.height - 24) bug.vy *= -1;
+        }
+
+        checkCollisions();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // Orbs
+      for (const orb of ORBS) {
+        const isCol = collected.has(orb.id);
+        const isAct = orb.id === activeOrbId;
+        ctx.beginPath();
+        ctx.arc(orb.x, orb.y, isAct ? 25 : 21, 0, Math.PI * 2);
+        ctx.fillStyle = isCol ? `${orb.color}33` : 'rgba(15, 23, 42, 0.9)';
+        ctx.fill();
+        ctx.lineWidth = isAct ? 3 : 2;
+        ctx.strokeStyle = orb.color;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isCol ? '★' : 'ORB', orb.x, orb.y);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText(orb.short, orb.x, orb.y + 34);
+      }
+
+      // Glitch bugs
+      for (const bug of bugs) {
+        ctx.beginPath();
+        ctx.arc(bug.x, bug.y, bug.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#f43f5e';
+        ctx.stroke();
+
+        ctx.fillStyle = '#fecdd3';
+        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('BUG', bug.x, bug.y);
+      }
+
+      // Player
+      if (invulnTimer <= 0 || Math.floor(invulnTimer / 5) % 2 === 0) {
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = '#090d16';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('MR', player.x, player.y);
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    restartGame();
+    loop();
+  </script>
+</body>
+</html>
