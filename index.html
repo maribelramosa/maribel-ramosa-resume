@@ -3,230 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — Arcade Resume Game</title>
+  <title>Maribel R. Ramosa — CpE Arcade Resume</title>
   <style>
     :root {
-      --bg: #070b17;
-      --panel: #10182e;
-      --panel-2: #172342;
-      --accent: #38bdf8;
-      --accent-2: #c084fc;
-      --good: #22c55e;
-      --warn: #facc15;
-      --danger: #f43f5e;
+      --bg: #050814;
+      --panel: rgba(15, 23, 48, 0.92);
+      --panel-2: rgba(24, 36, 74, 0.9);
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
+      --border: rgba(148, 163, 184, 0.2);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #192852 0%, var(--bg) 68%);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.16), transparent 42%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
-      gap: 14px;
+      padding: 14px;
+      gap: 12px;
     }
 
-    .topbar {
+    .header {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1080px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
+      border-radius: 16px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      backdrop-filter: blur(10px);
     }
 
-    .title-wrap h1 {
-      font-size: 1.15rem;
+    .brand h1 {
+      font-size: 1.12rem;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .pill-badge {
-      font-size: 0.7rem;
+    .pro-tag {
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #050b18;
-      padding: 2px 8px;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
       border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      color: #04101d;
     }
 
-    .title-wrap p {
-      font-size: 0.84rem;
+    .brand p {
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    .hud-group {
+    .hud {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .hud-chip {
+    .hud-pill {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .hud-chip span { color: var(--warn); }
+    .hud-pill span { color: var(--amber); }
 
     button {
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-weight: 700;
-      font-size: 0.84rem;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      font-size: 0.82rem;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
-    button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    button:hover { transform: translateY(-1px); filter: brightness(1.07); }
     button:active { transform: translateY(0); }
 
-    .btn-primary {
-      background: linear-gradient(90deg, var(--accent), #60a5fa);
-      color: #041024;
+    .btn-cyan {
+      background: linear-gradient(90deg, var(--cyan), #60a5fa);
+      color: #041022;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
     }
 
-    .btn-secondary {
+    .btn-dark {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .layout {
+    .grid {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1080px;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 14px;
     }
 
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
-    .arena-box, .dossier-box {
+    .stage, .inspector {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     canvas {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #060a14;
+      background: #040711;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(34, 211, 238, 0.22);
       display: block;
+      touch-action: none;
     }
 
-    .controls-bar {
+    .action-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel-2);
-      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 0.82rem;
+      padding: 9px 12px;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
-    .pad {
+    .action-btns {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .pad button {
-      background: #243563;
-      color: var(--text);
+    .action-btns button {
       padding: 6px 10px;
+      font-size: 0.78rem;
+      background: #233463;
+      color: var(--text);
     }
 
-    .orb-tabs {
+    .action-btns button.shoot-btn {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #fff;
+    }
+
+    .module-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
-    @media (max-width: 540px) {
-      .orb-tabs { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 560px) {
+      .module-tabs { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .orb-tab {
+    .m-tab {
       background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 7px 6px;
-      font-size: 0.76rem;
-      border-radius: 9px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-align: center;
     }
 
-    .orb-tab.collected {
+    .m-tab.unlocked {
       color: var(--text);
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(34, 211, 238, 0.12);
     }
 
-    .orb-tab.active {
-      outline: 2px solid var(--warn);
+    .m-tab.active {
+      outline: 2px solid var(--amber);
       color: #fff;
     }
 
-    .dossier-box {
+    .inspector {
       padding: 18px;
-      max-height: 555px;
+      max-height: 575px;
       overflow-y: auto;
     }
 
-    .tag {
-      font-size: 0.74rem;
+    .badge {
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.32);
       padding: 3px 9px;
       border-radius: 999px;
       width: fit-content;
     }
 
-    .dossier-box h2 {
-      font-size: 1.25rem;
+    .inspector h2 {
+      font-size: 1.24rem;
       line-height: 1.25;
     }
 
-    .meta {
-      font-size: 0.86rem;
+    .subline {
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .card-section {
+    .box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -234,61 +252,70 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
-    .card-section ul {
+    .box ul {
       padding-left: 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .chips {
+    .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .chip {
-      background: rgba(192, 132, 252, 0.15);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      color: #f3e8ff;
-      font-size: 0.77rem;
+    .tag {
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: #f3e8ff;
     }
 
-    .status-banner {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #bbf7d0;
+    .banner {
       padding: 10px 12px;
       border-radius: 11px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
-    /* Modal */
-    .modal-bg {
+    .banner.win {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    .banner.lose {
+      background: rgba(251, 113, 133, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    /* Full Resume Modal */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 18, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 80;
     }
 
-    .modal-bg.open { display: flex; }
+    .overlay.open { display: flex; }
 
-    .modal {
-      background: var(--panel);
+    .sheet {
+      background: #0f1730;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 720px;
+      border-radius: 18px;
+      max-width: 740px;
       width: 100%;
       max-height: 86vh;
       overflow-y: auto;
@@ -298,7 +325,7 @@
       gap: 14px;
     }
 
-    .modal-top {
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -307,73 +334,78 @@
       padding-bottom: 12px;
     }
 
-    .modal-block h4 {
-      color: var(--accent);
-      font-size: 0.88rem;
+    .sec h4 {
+      color: var(--cyan);
+      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       margin-bottom: 4px;
     }
 
-    .modal-block p, .modal-block li {
+    .sec p, .sec li {
       font-size: 0.88rem;
-      line-height: 1.45;
+      line-height: 1.48;
+      color: #e2e8f0;
     }
 
-    .modal-block ul { padding-left: 18px; }
+    .sec ul { padding-left: 18px; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="title-wrap">
-      <h1>Maribel R. Ramosa <span class="pill-badge">Arcade Resume</span></h1>
-      <p>Collect all 5 Resume Orbs while dodging Glitch Bugs • BS Computer Engineering (PUP Parañaque)</p>
+  <header class="header">
+    <div class="brand">
+      <h1>Maribel R. Ramosa <span class="pro-tag">CpE Arcade Resume</span></h1>
+      <p>Move: WASD / Arrows • Shoot: Space / Click • Dash: Shift • Collect all 5 Resume Cores</p>
     </div>
-    <div class="hud-group">
-      <div class="hud-chip">Score: <span id="scoreHud">0</span></div>
-      <div class="hud-chip">Lives: <span id="livesHud">♥♥♥</span></div>
-      <div class="hud-chip">Orbs: <span id="orbsHud">1 / 5</span></div>
-      <button class="btn-primary" onclick="openModal()">Full Resume</button>
-      <button class="btn-secondary" onclick="restartGame()">Restart</button>
+    <div class="hud">
+      <div class="hud-pill">Score: <span id="hudScore">0</span></div>
+      <div class="hud-pill">Combo: <span id="hudCombo">x1</span></div>
+      <div class="hud-pill">HP: <span id="hudHp">♥♥♥</span></div>
+      <div class="hud-pill">Cores: <span id="hudCores">1/5</span></div>
+      <button class="btn-dark" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
+      <button class="btn-cyan" onclick="openResume()">Full Resume</button>
+      <button class="btn-dark" onclick="startNewGame()">Restart</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="arena-box">
-      <canvas id="arena" width="800" height="500"></canvas>
+  <main class="grid">
+    <section class="stage">
+      <canvas id="game" width="820" height="505"></canvas>
 
-      <div class="controls-bar">
-        <span>Move with <strong>WASD / Arrow Keys</strong> or buttons:</span>
-        <div class="pad">
-          <button onclick="stepMove(0, -32)">↑</button>
-          <button onclick="stepMove(-32, 0)">←</button>
-          <button onclick="stepMove(0, 32)">↓</button>
-          <button onclick="stepMove(32, 0)">→</button>
+      <div class="action-bar">
+        <span>Destroy <strong>GLITCH</strong> drones & collect <strong>CORE</strong> nodes to unlock resume data.</span>
+        <div class="action-btns">
+          <button onclick="nudgePlayer(0, -34)">↑</button>
+          <button onclick="nudgePlayer(-34, 0)">←</button>
+          <button onclick="nudgePlayer(0, 34)">↓</button>
+          <button onclick="nudgePlayer(34, 0)">→</button>
+          <button class="shoot-btn" onclick="fireLaser()">FIRE</button>
+          <button onclick="triggerDash()">DASH</button>
         </div>
       </div>
 
-      <div class="orb-tabs" id="orbTabs"></div>
+      <div class="module-tabs" id="moduleTabs"></div>
     </section>
 
-    <aside class="dossier-box" id="dossier"></aside>
+    <aside class="inspector" id="inspector"></aside>
   </main>
 
-  <div class="modal-bg" id="fullModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-top">
+  <div class="overlay" id="resumeOverlay" onclick="if(event.target===this) closeResume()">
+    <div class="sheet">
+      <div class="sheet-head">
         <div>
           <h3>Maribel R. Ramosa</h3>
-          <p class="meta">09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City</p>
+          <p class="subline">09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City</p>
         </div>
-        <button class="btn-secondary" onclick="closeModal()">Close ✕</button>
+        <button class="btn-dark" onclick="closeResume()">Close ✕</button>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Career Objective</h4>
         <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Education</h4>
         <ul>
           <li><strong>Bachelor of Science in Computer Engineering</strong> (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
@@ -381,14 +413,14 @@
         </ul>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Work Experience</h4>
         <ul>
           <li><strong>IT Intern (On-the-Job Trainee)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City, Philippines: Performed data encoding and data entry tasks to maintain accurate records; provided basic technical assistance with computer hardware and software-related tasks.</li>
         </ul>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Academic Projects</h4>
         <ul>
           <li><strong>Fire Detector and Alarm System (Hardware/Arduino):</strong> Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.</li>
@@ -398,12 +430,12 @@
         </ul>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Key Competencies</h4>
         <p>Communication Skills, Teamwork and Collaboration, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn.</p>
       </div>
 
-      <div class="modal-block">
+      <div class="sec">
         <h4>Reference</h4>
         <p><strong>Kenneth E. Abaja</strong> — College Instructor • 09218889227 • kenneth.abaja08@gmail.com</p>
       </div>
@@ -411,71 +443,71 @@
   </div>
 
   <script>
-    const ORBS = [
+    const CORES = [
       {
         id: 'profile',
-        short: '1. Profile',
-        tag: 'Player Identity & Objective',
+        tab: '1. Profile',
+        badge: 'Identity & Objective',
         title: 'Maribel R. Ramosa',
-        meta: '09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City',
-        x: 115, y: 115, color: '#38bdf8',
+        sub: '09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City',
+        x: 120, y: 110, color: '#22d3ee',
         bullets: [
           'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
         ],
-        chips: ['BS CpE Student', 'Las Piñas City', 'Adaptable & Responsible']
+        tags: ['BS Computer Engineering', 'Las Piñas City', 'Responsible & Adaptable']
       },
       {
         id: 'education',
-        short: '2. Education',
-        tag: 'Academic Background',
-        title: 'Education Milestones',
-        meta: 'Tertiary & Senior High School',
-        x: 685, y: 115, color: '#c084fc',
+        tab: '2. Education',
+        badge: 'Academic Path',
+        title: 'Education Background',
+        sub: 'PUP Parañaque Campus & Holy Rosary Academy of Las Piñas City',
+        x: 700, y: 110, color: '#a855f7',
         bullets: [
           'Bachelor of Science in Computer Engineering (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus',
           'Senior High School (2022 – 2024) — Holy Rosary Academy Of Las Piñas City'
         ],
-        chips: ['PUP Parañaque Campus', '2024–Present', 'Holy Rosary Academy']
+        tags: ['PUP Parañaque Campus', '2024–Present', 'Holy Rosary Academy']
       },
       {
-        id: 'internship',
-        short: '3. OJT',
-        tag: 'Work Experience',
+        id: 'ojt',
+        tab: '3. OJT',
+        badge: 'Work Experience',
         title: 'IT Intern (On-the-Job Trainee)',
-        meta: 'Oneworld Alliance Logistics Corporation • Parañaque City, Philippines',
-        x: 125, y: 390, color: '#22c55e',
+        sub: 'Oneworld Alliance Logistics Corporation • Parañaque City, Philippines',
+        x: 125, y: 395, color: '#34d399',
         bullets: [
           'Performed data encoding and data entry tasks to maintain accurate records.',
           'Provided basic technical assistance with computer hardware and software-related tasks.'
         ],
-        chips: ['Data Encoding', 'Record Accuracy', 'Hardware & Software Support']
+        tags: ['Data Encoding', 'Accurate Records', 'Hardware & Software Support']
       },
       {
         id: 'projects',
-        short: '4. Projects',
-        tag: 'Hardware & Coding Labs',
+        tab: '4. Projects',
+        badge: 'Hardware & Coding Labs',
         title: 'Academic Projects',
-        meta: 'Arduino, Electronics Hardware & Software Simulation',
-        x: 675, y: 385, color: '#f59e0b',
+        sub: 'Arduino Systems, Electronics Circuits & Software Simulation',
+        x: 695, y: 390, color: '#fbbf24',
         bullets: [
           'Fire Detector and Alarm System (Hardware/Arduino): Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.',
           'Rectifier - AC to DC Converter (Electronics Hardware): Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.',
           'Numerical Methods Final Project (Software/Coding): Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.',
           'Operating System Final Project (Software/Coding): Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.'
         ],
-        chips: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Simulation']
+        tags: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Simulation']
       },
       {
         id: 'skills',
-        short: '5. Skills & Ref',
-        tag: 'Competencies & Reference',
+        tab: '5. Skills & Ref',
+        badge: 'Competencies & Reference',
         title: 'Key Competencies & Reference',
-        meta: 'Core Strengths & Character Reference',
-        x: 400, y: 250, color: '#ec4899',
+        sub: 'Core Strengths & Character Reference',
+        x: 410, y: 252, color: '#fb7185',
         bullets: [
           'Reference: Kenneth E. Abaja (College Instructor) — 09218889227 • kenneth.abaja08@gmail.com'
         ],
-        chips: [
+        tags: [
           'Communication Skills', 'Teamwork and Collaboration', 'Problem-Solving',
           'Critical Thinking', 'Adaptability', 'Time Management',
           'Organizational Skills', 'Attention to Detail', 'Willingness to Learn'
@@ -483,224 +515,442 @@
       }
     ];
 
-    const canvas = document.getElementById('arena');
+    // Retro Web Audio Synthesizer (no external audio files needed)
+    let soundOn = true;
+    let audioCtx = null;
+    function playTone(freq, duration = 0.09, type = 'square', gainVal = 0.05) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    window.toggleSound = function() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = `Sound: ${soundOn ? 'ON' : 'OFF'}`;
+    };
+
+    const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
-
     const keys = {};
-    let player, bugs, collected, activeOrbId, score, lives, invulnTimer, gameOver, victory;
 
-    function createBugs() {
+    let player, lasers, enemies, particles, popups, unlockedSet, activeId, score, combo, hp, invuln, dashCooldown, dashActive, shake, statusState, fireCooldown;
+
+    function spawnEnemies() {
       return [
-        { x: 400, y: 110, r: 14, vx: 2.6, vy: 1.7 },
-        { x: 260, y: 250, r: 14, vx: -2.2, vy: 2.3 },
-        { x: 540, y: 250, r: 14, vx: 2.3, vy: -2.1 },
-        { x: 400, y: 390, r: 14, vx: -2.5, vy: -1.8 }
+        { x: 410, y: 95, r: 16, vx: 2.3, vy: 1.5, hp: 1 },
+        { x: 250, y: 250, r: 16, vx: -2.0, vy: 2.1, hp: 1 },
+        { x: 570, y: 250, r: 16, vx: 2.1, vy: -1.9, hp: 1 },
+        { x: 410, y: 410, r: 16, vx: -2.2, vy: -1.6, hp: 1 }
       ];
     }
 
-    function restartGame() {
-      player = { x: 115, y: 115, r: 16, speed: 4.5 };
-      bugs = createBugs();
-      collected = new Set(['profile']);
-      activeOrbId = 'profile';
-      score = 100;
-      lives = 3;
-      invulnTimer = 0;
-      gameOver = false;
-      victory = false;
-      syncHud();
-      renderTabs();
-      renderDossier();
+    function addPopup(x, y, text, color = '#fbbf24') {
+      popups.push({ x, y, text, color, life: 42 });
     }
 
-    function syncHud() {
-      document.getElementById('scoreHud').textContent = score;
-      document.getElementById('livesHud').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
-      document.getElementById('orbsHud').textContent = `${collected.size} / ${ORBS.length}`;
+    function addBurst(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 1.5 + Math.random() * 3.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 2 + Math.random() * 2.5,
+          color,
+          life: 28 + Math.random() * 14
+        });
+      }
+    }
+
+    function startNewGame() {
+      player = { x: 120, y: 110, r: 17, speed: 4.6, aimAngle: 0 };
+      lasers = [];
+      enemies = spawnEnemies();
+      particles = [];
+      popups = [];
+      unlockedSet = new Set(['profile']);
+      activeId = 'profile';
+      score = 100;
+      combo = 1;
+      hp = 3;
+      invuln = 0;
+      dashCooldown = 0;
+      dashActive = 0;
+      fireCooldown = 0;
+      shake = 0;
+      statusState = 'playing';
+      updateHud();
+      renderTabs();
+      renderInspector();
+    }
+
+    function updateHud() {
+      document.getElementById('hudScore').textContent = score;
+      document.getElementById('hudCombo').textContent = `x${combo}`;
+      document.getElementById('hudHp').textContent = '♥'.repeat(Math.max(0, hp)) || '0';
+      document.getElementById('hudCores').textContent = `${unlockedSet.size}/5`;
     }
 
     function renderTabs() {
-      const container = document.getElementById('orbTabs');
-      container.innerHTML = ORBS.map(o => {
-        const isCol = collected.has(o.id);
-        const isAct = o.id === activeOrbId;
-        return `
-          <button class="orb-tab ${isCol ? 'collected' : ''} ${isAct ? 'active' : ''}" onclick="inspectOrb('${o.id}')">
-            ${isCol ? '✦ ' : '○ '}${o.short}
-          </button>
-        `;
+      const el = document.getElementById('moduleTabs');
+      el.innerHTML = CORES.map(c => {
+        const isUnl = unlockedSet.has(c.id);
+        const isAct = c.id === activeId;
+        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="selectModule('${c.id}')">${isUnl ? '✦ ' : '🔒 '}${c.tab}</button>`;
       }).join('');
     }
 
-    function renderDossier() {
-      const orb = ORBS.find(o => o.id === activeOrbId) || ORBS[0];
-      const box = document.getElementById('dossier');
-      let banner = '';
-      if (victory) {
-        banner = `<div class="status-banner">Victory! All 5 Resume Orbs collected! Final Score: ${score} pts.</div>`;
-      } else if (gameOver) {
-        banner = `<div class="status-banner" style="background:rgba(244,63,94,0.14);border-color:rgba(244,63,94,0.4);color:#fecdd3;">Game Over — Click Restart to try again, or open Full Resume anytime.</div>`;
+    function renderInspector() {
+      const core = CORES.find(c => c.id === activeId) || CORES[0];
+      const panel = document.getElementById('inspector');
+
+      let bannerHtml = '';
+      if (statusState === 'win') {
+        bannerHtml = `<div class="banner win">MISSION COMPLETE! All 5 Resume Cores unlocked • Score: ${score}</div>`;
+      } else if (statusState === 'lose') {
+        bannerHtml = `<div class="banner lose">SYSTEM OFFLINE — Click Restart to play again, or open Full Resume anytime.</div>`;
       }
 
-      box.innerHTML = `
-        ${banner}
-        <span class="tag">${orb.tag}</span>
-        <h2>${orb.title}</h2>
-        <p class="meta">${orb.meta}</p>
-        <div class="card-section">
-          <ul>${orb.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-          <div class="chips">${orb.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+      panel.innerHTML = `
+        ${bannerHtml}
+        <span class="badge">${core.badge}</span>
+        <h2>${core.title}</h2>
+        <p class="subline">${core.sub}</p>
+        <div class="box">
+          <ul>${core.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          <div class="tags">${core.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
         </div>
       `;
     }
 
-    window.inspectOrb = function(id) {
-      activeOrbId = id;
+    window.selectModule = function(id) {
+      activeId = id;
       renderTabs();
-      renderDossier();
+      renderInspector();
     };
 
-    window.stepMove = function(dx, dy) {
-      if (gameOver || victory) return;
+    window.nudgePlayer = function(dx, dy) {
+      if (statusState !== 'playing') return;
       player.x = Math.max(26, Math.min(canvas.width - 26, player.x + dx));
       player.y = Math.max(26, Math.min(canvas.height - 26, player.y + dy));
-      checkCollisions();
+      checkCorePickup();
     };
 
-    window.openModal = () => document.getElementById('fullModal').classList.add('open');
-    window.closeModal = () => document.getElementById('fullModal').classList.remove('open');
+    window.fireLaser = function(targetX, targetY) {
+      if (statusState !== 'playing' || fireCooldown > 0) return;
+      fireCooldown = 11;
+      let angle = player.aimAngle;
+      if (typeof targetX === 'number' && typeof targetY === 'number') {
+        angle = Math.atan2(targetY - player.y, targetX - player.x);
+        player.aimAngle = angle;
+      }
+      const speed = 9.5;
+      lasers.push({
+        x: player.x + Math.cos(angle) * 20,
+        y: player.y + Math.sin(angle) * 20,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 65
+      });
+      playTone(760, 0.06, 'triangle', 0.045);
+    };
+
+    window.triggerDash = function() {
+      if (statusState !== 'playing' || dashCooldown > 0) return;
+      dashActive = 11;
+      dashCooldown = 55;
+      invuln = Math.max(invuln, 18);
+      addBurst(player.x, player.y, '#22d3ee', 10);
+      playTone(440, 0.08, 'sine', 0.05);
+    };
+
+    window.openResume = () => document.getElementById('resumeOverlay').classList.add('open');
+    window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      player.aimAngle = Math.atan2(my - player.y, mx - player.x);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      fireLaser(mx, my);
+    });
 
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-      keys[e.key.toLowerCase()] = true;
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (k === ' ' || k === 'j') fireLaser();
+      if (k === 'shift' || k === 'k') triggerDash();
     });
-    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
-    function checkCollisions() {
-      for (const orb of ORBS) {
-        if (Math.hypot(player.x - orb.x, player.y - orb.y) < player.r + 22) {
-          activeOrbId = orb.id;
-          if (!collected.has(orb.id)) {
-            collected.add(orb.id);
-            score += 150;
-            if (collected.size === ORBS.length) {
-              victory = true;
-              score += lives * 100;
+    window.addEventListener('keyup', (e) => {
+      keys[e.key.toLowerCase()] = false;
+    });
+
+    function checkCorePickup() {
+      for (const c of CORES) {
+        if (Math.hypot(player.x - c.x, player.y - c.y) < player.r + 24) {
+          activeId = c.id;
+          if (!unlockedSet.has(c.id)) {
+            unlockedSet.add(c.id);
+            const pts = 150 * combo;
+            score += pts;
+            combo = Math.min(5, combo + 1);
+            addPopup(c.x, c.y - 22, `+${pts} CORE!`, c.color);
+            addBurst(c.x, c.y, c.color, 18);
+            playTone(620, 0.12, 'triangle', 0.06);
+            if (unlockedSet.size === CORES.length) {
+              statusState = 'win';
+              score += hp * 100;
+              playTone(880, 0.2, 'triangle', 0.07);
             }
-            syncHud();
+            updateHud();
           }
           renderTabs();
-          renderDossier();
-        }
-      }
-
-      if (invulnTimer <= 0 && !victory && !gameOver) {
-        for (const bug of bugs) {
-          if (Math.hypot(player.x - bug.x, player.y - bug.y) < player.r + bug.r - 2) {
-            lives -= 1;
-            score = Math.max(0, score - 50);
-            invulnTimer = 75;
-            if (lives <= 0) gameOver = true;
-            syncHud();
-            renderDossier();
-            break;
-          }
+          renderInspector();
         }
       }
     }
 
     function update() {
-      if (invulnTimer > 0) invulnTimer -= 1;
+      if (fireCooldown > 0) fireCooldown--;
+      if (dashCooldown > 0) dashCooldown--;
+      if (dashActive > 0) dashActive--;
+      if (invuln > 0) invuln--;
+      if (shake > 0) shake--;
 
-      if (!gameOver && !victory) {
-        if (keys['arrowup'] || keys['w']) player.y -= player.speed;
-        if (keys['arrowdown'] || keys['s']) player.y += player.speed;
-        if (keys['arrowleft'] || keys['a']) player.x -= player.speed;
-        if (keys['arrowright'] || keys['d']) player.x += player.speed;
+      if (statusState === 'playing') {
+        let dx = 0, dy = 0;
+        if (keys['arrowup'] || keys['w']) dy -= 1;
+        if (keys['arrowdown'] || keys['s']) dy += 1;
+        if (keys['arrowleft'] || keys['a']) dx -= 1;
+        if (keys['arrowright'] || keys['d']) dx += 1;
 
-        player.x = Math.max(26, Math.min(canvas.width - 26, player.x));
-        player.y = Math.max(26, Math.min(canvas.height - 26, player.y));
-
-        for (const bug of bugs) {
-          bug.x += bug.vx;
-          bug.y += bug.vy;
-          if (bug.x < 24 || bug.x > canvas.width - 24) bug.vx *= -1;
-          if (bug.y < 24 || bug.y > canvas.height - 24) bug.vy *= -1;
+        if (dx !== 0 || dy !== 0) {
+          const len = Math.hypot(dx, dy);
+          dx /= len; dy /= len;
+          player.aimAngle = Math.atan2(dy, dx);
+          const spd = dashActive > 0 ? player.speed * 2.5 : player.speed;
+          player.x += dx * spd;
+          player.y += dy * spd;
+          player.x = Math.max(26, Math.min(canvas.width - 26, player.x));
+          player.y = Math.max(26, Math.min(canvas.height - 26, player.y));
+          checkCorePickup();
         }
 
-        checkCollisions();
+        // Update lasers
+        for (let i = lasers.length - 1; i >= 0; i--) {
+          const l = lasers[i];
+          l.x += l.vx;
+          l.y += l.vy;
+          l.life--;
+          if (l.life <= 0 || l.x < 0 || l.x > canvas.width || l.y < 0 || l.y > canvas.height) {
+            lasers.splice(i, 1);
+          }
+        }
+
+        // Update enemies & laser hits
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const en = enemies[i];
+          en.x += en.vx;
+          en.y += en.vy;
+          if (en.x < 24 || en.x > canvas.width - 24) en.vx *= -1;
+          if (en.y < 24 || en.y > canvas.height - 24) en.vy *= -1;
+
+          // Laser vs Enemy
+          let destroyed = false;
+          for (let j = lasers.length - 1; j >= 0; j--) {
+            const l = lasers[j];
+            if (Math.hypot(l.x - en.x, l.y - en.y) < en.r + 7) {
+              lasers.splice(j, 1);
+              const pts = 75 * combo;
+              score += pts;
+              combo = Math.min(5, combo + 1);
+              addPopup(en.x, en.y, `+${pts}`, '#34d399');
+              addBurst(en.x, en.y, '#fb7185', 14);
+              playTone(260, 0.1, 'sawtooth', 0.04);
+              updateHud();
+
+              // Respawn another bug after brief delay
+              enemies.splice(i, 1);
+              setTimeout(() => {
+                if (statusState === 'playing' && enemies.length < 4) {
+                  enemies.push({
+                    x: 180 + Math.random() * 460,
+                    y: 70 + Math.random() * 360,
+                    r: 16,
+                    vx: (Math.random() > 0.5 ? 1 : -1) * (2.0 + Math.random() * 0.8),
+                    vy: (Math.random() > 0.5 ? 1 : -1) * (1.6 + Math.random() * 0.8),
+                    hp: 1
+                  });
+                }
+              }, 1100);
+              destroyed = true;
+              break;
+            }
+          }
+          if (destroyed) continue;
+
+          // Player vs Enemy
+          if (invuln <= 0 && Math.hypot(player.x - en.x, player.y - en.y) < player.r + en.r - 2) {
+            hp -= 1;
+            combo = 1;
+            invuln = 80;
+            shake = 10;
+            addBurst(player.x, player.y, '#fb7185', 16);
+            addPopup(player.x, player.y - 18, '-1 HP', '#fb7185');
+            playTone(150, 0.16, 'sawtooth', 0.06);
+            if (hp <= 0) statusState = 'lose';
+            updateHud();
+            renderInspector();
+          }
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.7;
+        popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
       }
     }
 
     function draw() {
+      ctx.save();
+      if (shake > 0) {
+        ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle grid
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
+      // Circuit / grid background
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.06)';
       ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 40) {
+      for (let x = 0; x < canvas.width; x += 41) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
       }
-      for (let y = 0; y < canvas.height; y += 40) {
+      for (let y = 0; y < canvas.height; y += 41) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      // Orbs
-      for (const orb of ORBS) {
-        const isCol = collected.has(orb.id);
-        const isAct = orb.id === activeOrbId;
+      // Resume Cores
+      for (const c of CORES) {
+        const isUnl = unlockedSet.has(c.id);
+        const isAct = c.id === activeId;
         ctx.beginPath();
-        ctx.arc(orb.x, orb.y, isAct ? 25 : 21, 0, Math.PI * 2);
-        ctx.fillStyle = isCol ? `${orb.color}33` : 'rgba(15, 23, 42, 0.9)';
+        ctx.arc(c.x, c.y, isAct ? 26 : 22, 0, Math.PI * 2);
+        ctx.fillStyle = isUnl ? `${c.color}30` : 'rgba(15, 23, 42, 0.92)';
         ctx.fill();
         ctx.lineWidth = isAct ? 3 : 2;
-        ctx.strokeStyle = orb.color;
+        ctx.strokeStyle = c.color;
         ctx.stroke();
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = 'bold 11px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(isCol ? '★' : 'ORB', orb.x, orb.y);
+        ctx.fillText(isUnl ? '✦' : 'CORE', c.x, c.y);
 
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '11px system-ui, sans-serif';
-        ctx.fillText(orb.short, orb.x, orb.y + 34);
+        ctx.fillText(c.tab, c.x, c.y + 35);
       }
 
-      // Glitch bugs
-      for (const bug of bugs) {
+      // Lasers
+      for (const l of lasers) {
         ctx.beginPath();
-        ctx.arc(bug.x, bug.y, bug.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+        ctx.arc(l.x, l.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+      }
+
+      // Glitch enemies
+      for (const en of enemies) {
+        ctx.beginPath();
+        ctx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.24)';
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = '#f43f5e';
+        ctx.strokeStyle = '#fb7185';
         ctx.stroke();
 
-        ctx.fillStyle = '#fecdd3';
-        ctx.font = 'bold 10px system-ui, sans-serif';
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = 'bold 9.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('BUG', bug.x, bug.y);
+        ctx.fillText('GLITCH', en.x, en.y);
       }
 
-      // Player
-      if (invulnTimer <= 0 || Math.floor(invulnTimer / 5) % 2 === 0) {
+      // Player ship/avatar
+      if (invuln <= 0 || Math.floor(invuln / 5) % 2 === 0) {
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-        ctx.fillStyle = '#facc15';
+        ctx.fillStyle = '#22d3ee';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
 
-        ctx.fillStyle = '#090d16';
+        ctx.fillStyle = '#04101d';
         ctx.font = 'bold 11px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('MR', player.x, player.y);
+
+        // Aim pointer
+        const px = player.x + Math.cos(player.aimAngle) * (player.r + 7);
+        const py = player.y + Math.sin(player.aimAngle) * (player.r + 7);
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
       }
+
+      // Particles
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / 35);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Floating popups
+      for (const pop of popups) {
+        ctx.globalAlpha = Math.max(0, pop.life / 42);
+        ctx.fillStyle = pop.color;
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pop.text, pop.x, pop.y);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
     }
 
     function loop() {
@@ -709,7 +959,7 @@
       requestAnimationFrame(loop);
     }
 
-    restartGame();
+    startNewGame();
     loop();
   </script>
 </body>
