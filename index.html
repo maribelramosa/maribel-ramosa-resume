@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — Super Mario × BLACKPINK Resume</title>
+  <title>Maribel R. Ramosa — BLACKPINK Stage Resume</title>
   <style>
     :root {
-      --bg: #07040c;
-      --panel: rgba(21, 10, 30, 0.94);
-      --panel-2: rgba(35, 17, 48, 0.94);
+      --bg: #07040d;
+      --panel: rgba(22, 10, 32, 0.94);
+      --panel-2: rgba(36, 17, 50, 0.94);
       --pink: #ff2e93;
       --pink-soft: #ff77ba;
       --gold: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
+      --cyan: #22d3ee;
       --text: #fff7fb;
-      --muted: #d1bce0;
+      --muted: #d5c0e4;
       --border: rgba(255, 46, 147, 0.3);
     }
 
@@ -24,8 +23,8 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.12), transparent 40%),
+        radial-gradient(circle at 20% 8%, rgba(255, 46, 147, 0.25), transparent 42%),
+        radial-gradient(circle at 82% 14%, rgba(34, 211, 238, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -36,9 +35,25 @@
       gap: 12px;
     }
 
-    .header {
+    .app-shell {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-shell:fullscreen,
+    .app-shell:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      padding: 14px;
+      background: var(--bg);
+      overflow-y: auto;
+    }
+
+    .header {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -61,11 +76,11 @@
     .bp-tag {
       font-size: 0.68rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       padding: 3px 9px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--pink), var(--gold));
+      background: var(--pink);
       color: #09050c;
     }
 
@@ -118,9 +133,45 @@
       border: 1px solid var(--border);
     }
 
+    .member-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .member-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .member-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .m-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .m-btn.active {
+      background: linear-gradient(90deg, var(--pink), #ff77ba);
+      color: #09050c;
+      border-color: transparent;
+    }
+
     .grid {
-      width: 100%;
-      max-width: 1080px;
       display: grid;
       grid-template-columns: 1.48fr 1fr;
       gap: 14px;
@@ -143,7 +194,7 @@
     canvas {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #0b0514;
+      background: #090412;
       border-radius: 12px;
       border: 1px solid rgba(255, 46, 147, 0.35);
       display: block;
@@ -175,11 +226,6 @@
       font-size: 0.78rem;
       background: #301742;
       color: var(--text);
-    }
-
-    .action-btns button.jump-btn {
-      background: var(--gold);
-      color: #130b18;
     }
 
     .action-btns button.shoot-btn {
@@ -221,7 +267,7 @@
 
     .inspector {
       padding: 18px;
-      max-height: 575px;
+      max-height: 615px;
       overflow-y: auto;
     }
 
@@ -287,18 +333,9 @@
       border-radius: 11px;
       font-size: 0.84rem;
       font-weight: 700;
-    }
-
-    .banner.win {
       background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.45);
       color: #a7f3d0;
-    }
-
-    .banner.lose {
-      background: rgba(251, 113, 133, 0.15);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
     }
 
     .overlay {
@@ -315,7 +352,7 @@
     .overlay.open { display: flex; }
 
     .sheet {
-      background: #150a1e;
+      background: #160a20;
       border: 1px solid var(--border);
       border-radius: 18px;
       max-width: 740px;
@@ -355,41 +392,49 @@
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="brand">
-      <h1>Maribel R. Ramosa <span class="bp-tag">Super Mario × BLACKPINK</span></h1>
-      <p>Move: A/D or ←/→ • Jump: W / ↑ / Space • Lightstick Beam: J or Click • Hit ? Blocks & Defeat HATERS</p>
-    </div>
-    <div class="hud">
-      <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-      <div class="hud-pill">Haters KO: <span id="hudKo">0/5</span></div>
-      <div class="hud-pill">HP: <span id="hudHp">♥♥♥</span></div>
-      <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
-      <button class="btn-dark" id="beatBtn" onclick="toggleBeat()">Beat: OFF</button>
-      <button class="btn-pink" onclick="openResume()">Full Resume</button>
-      <button class="btn-dark" onclick="startNewGame()">Restart</button>
-    </div>
-  </header>
-
-  <main class="grid">
-    <section class="stage">
-      <canvas id="game" width="820" height="505"></canvas>
-
-      <div class="action-bar">
-        <span>Hit <strong>?</strong> blocks or blast <strong>HATER</strong> mobs with your <strong>BP Lightstick</strong>!</span>
-        <div class="action-btns">
-          <button onclick="nudgeX(-32)">←</button>
-          <button onclick="nudgeX(32)">→</button>
-          <button class="jump-btn" onclick="tryJump()">JUMP</button>
-          <button class="shoot-btn" onclick="fireBeam()">LIGHTSTICK</button>
-        </div>
+  <div class="app-shell" id="appShell">
+    <header class="header">
+      <div class="brand">
+        <h1>Maribel R. Ramosa <span class="bp-tag">BLACKPINK Concert Stage</span></h1>
+        <p>Move: WASD / Arrows • Lightstick Beam: Space / Click • Full Screen: F • Defeat HATERS to unlock info</p>
       </div>
+      <div class="hud">
+        <div class="hud-pill">Score: <span id="hudScore">0</span></div>
+        <div class="hud-pill">Haters KO: <span id="hudKo">0/5</span></div>
+        <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
+        <button class="btn-dark" id="beatBtn" onclick="toggleBeat()">Beat: OFF</button>
+        <button class="btn-dark" id="fsBtn" onclick="toggleFullscreen()">Full Screen</button>
+        <button class="btn-pink" onclick="openResume()">Full Resume</button>
+        <button class="btn-dark" onclick="startNewGame()">Reset Stage</button>
+      </div>
+    </header>
 
-      <div class="module-tabs" id="moduleTabs"></div>
-    </section>
+    <div class="member-bar">
+      <span class="member-label">Choose BLACKPINK Member on Stage:</span>
+      <div class="member-btns" id="memberBtns"></div>
+    </div>
 
-    <aside class="inspector" id="inspector"></aside>
-  </main>
+    <main class="grid">
+      <section class="stage">
+        <canvas id="game" width="820" height="505"></canvas>
+
+        <div class="action-bar">
+          <span>No game-over death! Respawn with pink shield if hit • Blast <strong>HATERS</strong> with your <strong>Lightstick</strong>.</span>
+          <div class="action-btns">
+            <button onclick="nudgePlayer(0, -34)">↑</button>
+            <button onclick="nudgePlayer(-34, 0)">←</button>
+            <button onclick="nudgePlayer(0, 34)">↓</button>
+            <button onclick="nudgePlayer(34, 0)">→</button>
+            <button class="shoot-btn" onclick="fireBeam()">LIGHTSTICK</button>
+          </div>
+        </div>
+
+        <div class="module-tabs" id="moduleTabs"></div>
+      </section>
+
+      <aside class="inspector" id="inspector"></aside>
+    </main>
+  </div>
 
   <div class="overlay" id="resumeOverlay" onclick="if(event.target===this) closeResume()">
     <div class="sheet">
@@ -444,6 +489,13 @@
   </div>
 
   <script>
+    const MEMBERS = [
+      { id: 'jisoo', name: 'JISOO', hair: '#181422', bangType: 'parted', accent: '#ff2e93', skin: '#f7d6c4' },
+      { id: 'jennie', name: 'JENNIE', hair: '#14111c', bangType: 'fullbangs', accent: '#ff77ba', skin: '#f6d2be' },
+      { id: 'rose', name: 'ROSÉ', hair: '#eab308', bangType: 'side', accent: '#f472b6', skin: '#f8dccb' },
+      { id: 'lisa', name: 'LISA', hair: '#2a1d17', bangType: 'fullbangs', accent: '#fb7185', skin: '#f3cbb4' }
+    ];
+
     const INFO_MODULES = [
       {
         id: 'profile',
@@ -536,7 +588,7 @@
       osc.stop(audioCtx.currentTime + dur);
     }
 
-    const synthPattern = [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 392.0];
+    const synthPattern = [220, 261.63, 329.63, 440, 392, 329.63, 293.66, 329.63];
 
     window.toggleBeat = function() {
       ensureAudio();
@@ -549,76 +601,77 @@
             playNote(synthPattern[stepIdx % synthPattern.length], 0.11, 'sawtooth', 0.022);
             stepIdx++;
           }
-        }, 200);
+        }, 205);
       } else if (beatTimer) {
         clearInterval(beatTimer);
         beatTimer = null;
       }
     };
 
+    window.toggleFullscreen = function() {
+      const shell = document.getElementById('appShell');
+      if (!document.fullscreenElement) {
+        if (shell.requestFullscreen) shell.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    document.addEventListener('fullscreenchange', () => {
+      document.getElementById('fsBtn').textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
+    });
+
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
     const keys = {};
 
-    const GROUND_Y = 445;
-    const PLATFORMS = [
-      { x: 140, y: 345, w: 170, h: 16 },
-      { x: 375, y: 270, w: 175, h: 16 },
-      { x: 585, y: 345, w: 165, h: 16 }
-    ];
+    let selectedMemberId = 'jisoo';
+    let player, beams, enemies, particles, popups, unlockedSet, activeId, score, koCount, shieldTimer, fireCooldown, shake;
 
-    let player, qBlocks, beams, enemies, particles, popups, unlockedSet, activeId, score, koCount, hp, invuln, fireCooldown, shake, statusState;
-
-    function makeBlocks() {
-      const coords = [
-        { x: 195, y: 245, modId: 'education' },
-        { x: 345, y: 175, modId: 'ojt' },
-        { x: 465, y: 175, modId: 'projects' },
-        { x: 635, y: 245, modId: 'skills' }
-      ];
-      return coords.map(c => ({
-        x: c.x, y: c.y, size: 34, modId: c.modId, hit: false, bounce: 0
-      }));
+    function renderMemberButtons() {
+      const wrap = document.getElementById('memberBtns');
+      wrap.innerHTML = MEMBERS.map(m =>
+        `<button class="m-btn ${m.id === selectedMemberId ? 'active' : ''}" onclick="setMember('${m.id}')">${m.name}</button>`
+      ).join('');
     }
 
+    window.setMember = function(id) {
+      selectedMemberId = id;
+      renderMemberButtons();
+    };
+
     function makeHaters() {
-      const list = [
-        { x: 240, y: GROUND_Y - 18, vx: 1.5, minX: 110, maxX: 350 },
-        { x: 430, y: GROUND_Y - 18, vx: -1.7, minX: 320, maxX: 560 },
-        { x: 650, y: GROUND_Y - 18, vx: 1.6, minX: 540, maxX: 780 },
-        { x: 215, y: 345 - 18, vx: 1.2, minX: 145, maxX: 295 },
-        { x: 655, y: 345 - 18, vx: -1.3, minX: 590, maxX: 735 }
+      const spots = [
+        { x: 560, y: 120, vx: -1.6, vy: 1.2 },
+        { x: 675, y: 245, vx: -1.8, vy: -1.1 },
+        { x: 550, y: 375, vx: 1.5, vy: -1.3 },
+        { x: 355, y: 385, vx: 1.4, vy: 1.2 },
+        { x: 700, y: 350, vx: -1.5, vy: -1.4 }
       ];
-      return list.map(e => ({ ...e, r: 18 }));
+      return spots.map((s, idx) => ({ id: idx, x: s.x, y: s.y, r: 20, vx: s.vx, vy: s.vy }));
     }
 
     function addPopup(x, y, text, color = '#ff77ba') {
       popups.push({ x, y, text, color, life: 48 });
     }
 
-    function addBurst(x, y, color, count = 16) {
+    function addBurst(x, y, color, count = 18) {
       for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-        const spd = 1.5 + Math.random() * 3.4;
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 1.6 + Math.random() * 3.5;
         particles.push({
           x, y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          r: 2.2 + Math.random() * 2.4,
+          r: 2.2 + Math.random() * 2.5,
           color,
-          life: 28 + Math.random() * 14
+          life: 30 + Math.random() * 14
         });
       }
     }
 
     function startNewGame() {
-      player = {
-        x: 70, y: GROUND_Y - 22,
-        vx: 0, vy: 0,
-        r: 18, facing: 1,
-        onGround: true
-      };
-      qBlocks = makeBlocks();
+      player = { x: 155, y: 255, r: 22, speed: 4.8, aimAngle: 0 };
       beams = [];
       enemies = makeHaters();
       particles = [];
@@ -627,12 +680,11 @@
       activeId = 'profile';
       score = 100;
       koCount = 0;
-      hp = 3;
-      invuln = 0;
+      shieldTimer = 45;
       fireCooldown = 0;
       shake = 0;
-      statusState = 'playing';
       updateHud();
+      renderMemberButtons();
       renderTabs();
       renderInspector();
     }
@@ -640,7 +692,6 @@
     function updateHud() {
       document.getElementById('hudScore').textContent = score;
       document.getElementById('hudKo').textContent = `${koCount}/5`;
-      document.getElementById('hudHp').textContent = '♥'.repeat(Math.max(0, hp)) || '0';
       document.getElementById('hudInfo').textContent = `${unlockedSet.size}/5`;
     }
 
@@ -657,12 +708,10 @@
       const mod = INFO_MODULES.find(m => m.id === activeId) || INFO_MODULES[0];
       const panel = document.getElementById('inspector');
 
-      let bannerHtml = '';
-      if (statusState === 'win') {
-        bannerHtml = `<div class="banner win">STAGE CLEAR! All 5 Resume Modules Unlocked • Score: ${score}</div>`;
-      } else if (statusState === 'lose') {
-        bannerHtml = `<div class="banner lose">KO! Click Restart to play again, or open Full Resume anytime.</div>`;
-      }
+      const allDone = unlockedSet.size === INFO_MODULES.length && enemies.length === 0;
+      const bannerHtml = allDone
+        ? `<div class="banner">STAGE SHOWCASE COMPLETE! All 5 Resume Modules Unlocked • Score: ${score}</div>`
+        : '';
 
       panel.innerHTML = `
         ${bannerHtml}
@@ -682,31 +731,27 @@
       renderInspector();
     };
 
-    window.nudgeX = function(dx) {
-      if (statusState !== 'playing') return;
-      player.facing = dx >= 0 ? 1 : -1;
-      player.x = Math.max(26, Math.min(canvas.width - 26, player.x + dx));
+    window.nudgePlayer = function(dx, dy) {
+      player.x = Math.max(32, Math.min(canvas.width - 32, player.x + dx));
+      player.y = Math.max(58, Math.min(canvas.height - 32, player.y + dy));
     };
 
-    window.tryJump = function() {
-      if (statusState !== 'playing') return;
-      if (player.onGround) {
-        ensureAudio();
-        player.vy = -11.5;
-        player.onGround = false;
-        playNote(587.33, 0.08, 'square', 0.035);
-      }
-    };
-
-    window.fireBeam = function() {
-      if (statusState !== 'playing' || fireCooldown > 0) return;
+    window.fireBeam = function(tx, ty) {
+      if (fireCooldown > 0) return;
       ensureAudio();
-      fireCooldown = 12;
+      fireCooldown = 11;
+      let angle = player.aimAngle;
+      if (typeof tx === 'number' && typeof ty === 'number') {
+        angle = Math.atan2(ty - player.y, tx - player.x);
+        player.aimAngle = angle;
+      }
+      const spd = 9.5;
       beams.push({
-        x: player.x + player.facing * 24,
-        y: player.y - 2,
-        vx: player.facing * 9.5,
-        life: 68
+        x: player.x + Math.cos(angle) * 28,
+        y: player.y + Math.sin(angle) * 28,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        life: 72
       });
       playNote(880, 0.06, 'sine', 0.05);
     };
@@ -714,34 +759,42 @@
     window.openResume = () => document.getElementById('resumeOverlay').classList.add('open');
     window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
 
-    canvas.addEventListener('click', () => fireBeam());
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      player.aimAngle = Math.atan2(my - player.y, mx - player.x);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      fireBeam(mx, my);
+    });
 
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === 'w' || k === 'arrowup' || k === ' ') tryJump();
-      if (k === 'j' || k === 'f') fireBeam();
+      if (k === ' ' || k === 'j') fireBeam();
+      if (k === 'f') toggleFullscreen();
     });
 
     window.addEventListener('keyup', (e) => {
       keys[e.key.toLowerCase()] = false;
     });
 
-    function unlockModule(modId, x, y, bonus = 150) {
-      activeId = modId;
-      if (!unlockedSet.has(modId)) {
-        unlockedSet.add(modId);
-        score += bonus;
-        const found = INFO_MODULES.find(m => m.id === modId);
-        addPopup(x, y - 16, `UNLOCKED: ${found ? found.tab : modId}!`, '#ff77ba');
+    function unlockNextInfo(haterX, haterY) {
+      koCount += 1;
+      score += 200;
+      const nextMod = INFO_MODULES.find(m => !unlockedSet.has(m.id));
+      if (nextMod) {
+        unlockedSet.add(nextMod.id);
+        activeId = nextMod.id;
+        addPopup(haterX, haterY - 16, `UNLOCKED: ${nextMod.tab}!`, '#ff77ba');
       } else {
-        score += 50;
-        addPopup(x, y - 16, '+50', '#fbbf24');
-      }
-      if (unlockedSet.size === INFO_MODULES.length && enemies.length === 0) {
-        statusState = 'win';
-        score += hp * 100;
+        addPopup(haterX, haterY - 16, '+200 HATER KO!', '#34d399');
       }
       updateHud();
       renderTabs();
@@ -750,149 +803,66 @@
 
     function update() {
       if (fireCooldown > 0) fireCooldown--;
-      if (invuln > 0) invuln--;
+      if (shieldTimer > 0) shieldTimer--;
       if (shake > 0) shake--;
 
-      for (const b of qBlocks) {
-        if (b.bounce > 0) b.bounce--;
+      let dx = 0, dy = 0;
+      if (keys['arrowup'] || keys['w']) dy -= 1;
+      if (keys['arrowdown'] || keys['s']) dy += 1;
+      if (keys['arrowleft'] || keys['a']) dx -= 1;
+      if (keys['arrowright'] || keys['d']) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        dx /= len; dy /= len;
+        player.aimAngle = Math.atan2(dy, dx);
+        player.x += dx * player.speed;
+        player.y += dy * player.speed;
+        player.x = Math.max(32, Math.min(canvas.width - 32, player.x));
+        player.y = Math.max(58, Math.min(canvas.height - 32, player.y));
       }
 
-      if (statusState === 'playing') {
-        let moveDir = 0;
-        if (keys['arrowleft'] || keys['a']) moveDir -= 1;
-        if (keys['arrowright'] || keys['d']) moveDir += 1;
-
-        if (moveDir !== 0) {
-          player.facing = moveDir;
-          player.x += moveDir * 4.4;
-          player.x = Math.max(26, Math.min(canvas.width - 26, player.x));
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const b = beams[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life--;
+        if (b.life <= 0 || b.x < 0 || b.x > canvas.width || b.y < 0 || b.y > canvas.height) {
+          beams.splice(i, 1);
         }
+      }
 
-        const prevY = player.y;
-        player.vy += 0.56; // gravity
-        player.y += player.vy;
-        player.onGround = false;
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const en = enemies[i];
+        en.x += en.vx;
+        en.y += en.vy;
+        if (en.x < 34 || en.x > canvas.width - 34) en.vx *= -1;
+        if (en.y < 64 || en.y > canvas.height - 34) en.vy *= -1;
 
-        // Platform landing (moving downward)
-        if (player.vy >= 0) {
-          for (const p of PLATFORMS) {
-            const withinX = player.x + 12 > p.x && player.x - 12 < p.x + p.w;
-            if (withinX && prevY + player.r <= p.y + 6 && player.y + player.r >= p.y) {
-              player.y = p.y - player.r;
-              player.vy = 0;
-              player.onGround = true;
-            }
-          }
-        }
-
-        // Ground landing
-        if (player.y + player.r >= GROUND_Y) {
-          player.y = GROUND_Y - player.r;
-          player.vy = 0;
-          player.onGround = true;
-        }
-
-        // Hit ? blocks from below (Mario style)
-        for (const qb of qBlocks) {
-          const hitX = Math.abs(player.x - (qb.x + qb.size / 2)) < qb.size / 2 + 12;
-          const hitY = player.y - player.r <= qb.y + qb.size && player.y - player.r >= qb.y + qb.size - 14;
-          if (player.vy < 0 && hitX && hitY) {
-            player.vy = 1.5;
-            qb.bounce = 8;
-            qb.hit = true;
-            addBurst(qb.x + qb.size / 2, qb.y, '#fbbf24', 10);
-            playNote(784, 0.08, 'triangle', 0.045);
-            unlockModule(qb.modId, qb.x + qb.size / 2, qb.y, 150);
+        let hit = false;
+        for (let j = beams.length - 1; j >= 0; j--) {
+          const b = beams[j];
+          if (Math.hypot(b.x - en.x, b.y - en.y) < en.r + 9) {
+            beams.splice(j, 1);
+            addBurst(en.x, en.y, '#ff2e93', 20);
+            playNote(390, 0.12, 'triangle', 0.06);
+            enemies.splice(i, 1);
+            unlockNextInfo(en.x, en.y);
+            hit = true;
+            break;
           }
         }
+        if (hit) continue;
 
-        // Lightstick beams
-        for (let i = beams.length - 1; i >= 0; i--) {
-          const bm = beams[i];
-          bm.x += bm.vx;
-          bm.life--;
-
-          // Beam vs ? Block
-          for (const qb of qBlocks) {
-            if (bm.x > qb.x && bm.x < qb.x + qb.size && bm.y > qb.y && bm.y < qb.y + qb.size) {
-              qb.bounce = 8;
-              qb.hit = true;
-              addBurst(qb.x + qb.size / 2, qb.y + qb.size / 2, '#ff77ba', 12);
-              unlockModule(qb.modId, qb.x + qb.size / 2, qb.y, 150);
-              bm.life = 0;
-              break;
-            }
-          }
-
-          if (bm.life <= 0 || bm.x < 0 || bm.x > canvas.width) {
-            beams.splice(i, 1);
-          }
-        }
-
-        // Hater enemies
-        for (let i = enemies.length - 1; i >= 0; i--) {
-          const en = enemies[i];
-          en.x += en.vx;
-          if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
-
-          // Beam vs Hater
-          let defeated = false;
-          for (let j = beams.length - 1; j >= 0; j--) {
-            const bm = beams[j];
-            if (Math.hypot(bm.x - en.x, bm.y - en.y) < en.r + 8) {
-              beams.splice(j, 1);
-              koCount += 1;
-              addBurst(en.x, en.y, '#ff2e93', 18);
-              playNote(392, 0.11, 'triangle', 0.055);
-              enemies.splice(i, 1);
-
-              const nextLocked = INFO_MODULES.find(m => !unlockedSet.has(m.id));
-              if (nextLocked) {
-                unlockModule(nextLocked.id, en.x, en.y, 200);
-              } else {
-                score += 200;
-                addPopup(en.x, en.y - 16, '+200 HATER KO!', '#34d399');
-                if (unlockedSet.size === INFO_MODULES.length && enemies.length === 0) {
-                  statusState = 'win';
-                  score += hp * 100;
-                }
-                updateHud();
-                renderInspector();
-              }
-              defeated = true;
-              break;
-            }
-          }
-          if (defeated) continue;
-
-          // Mario stomp on top of Hater OR damage
-          const dist = Math.hypot(player.x - en.x, player.y - en.y);
-          if (dist < player.r + en.r - 2) {
-            if (player.vy > 0 && player.y < en.y - 6) {
-              player.vy = -8.5;
-              koCount += 1;
-              addBurst(en.x, en.y, '#fbbf24', 16);
-              enemies.splice(i, 1);
-              const nextLocked = INFO_MODULES.find(m => !unlockedSet.has(m.id));
-              if (nextLocked) {
-                unlockModule(nextLocked.id, en.x, en.y, 200);
-              } else {
-                score += 200;
-                addPopup(en.x, en.y - 16, '+200 STOMP KO!', '#fbbf24');
-                updateHud();
-              }
-            } else if (invuln <= 0) {
-              hp -= 1;
-              invuln = 80;
-              shake = 10;
-              addBurst(player.x, player.y, '#fb7185', 16);
-              addPopup(player.x, player.y - 16, '-1 HP', '#fb7185');
-              playNote(150, 0.16, 'sawtooth', 0.06);
-              if (hp <= 0) statusState = 'lose';
-              updateHud();
-              renderInspector();
-            }
-          }
+        // No death! Respawn smoothly with pink shield if touched while unshielded
+        if (shieldTimer <= 0 && Math.hypot(player.x - en.x, player.y - en.y) < player.r + en.r - 2) {
+          shieldTimer = 65;
+          shake = 7;
+          player.x = 120;
+          player.y = 255;
+          addBurst(player.x, player.y, '#ff77ba', 14);
+          addPopup(player.x, player.y - 22, 'PINK SHIELD RESPAWN!', '#ff77ba');
+          playNote(330, 0.12, 'sine', 0.05);
         }
       }
 
@@ -911,77 +881,133 @@
       }
     }
 
-    function drawLightstick(x, y, facing) {
+    function drawMemberPortrait(cx, cy, r, member, showNameBelow = true) {
       ctx.save();
-      ctx.translate(x, y - 2);
-      ctx.scale(facing, 1);
 
-      ctx.fillStyle = '#241830';
-      ctx.fillRect(10, -2.5, 13, 5);
+      // Back hair
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
+      ctx.fillStyle = member.hair;
+      ctx.fill();
+
+      // Face circle
+      ctx.beginPath();
+      ctx.arc(cx, cy + 1, r - 3, 0, Math.PI * 2);
+      ctx.fillStyle = member.skin;
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#140b1c';
+      ctx.beginPath();
+      ctx.arc(cx - 5.5, cy + 1, 2, 0, Math.PI * 2);
+      ctx.arc(cx + 5.5, cy + 1, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rosy blush & cute smile
+      ctx.fillStyle = '#ff69b4';
+      ctx.beginPath();
+      ctx.arc(cx - 8.5, cy + 5, 2.2, 0, Math.PI * 2);
+      ctx.arc(cx + 8.5, cy + 5, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#be185d';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy + 5, 4, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Hair bangs styling
+      ctx.fillStyle = member.hair;
+      if (member.bangType === 'fullbangs') {
+        ctx.fillRect(cx - r + 2, cy - r + 1, (r - 2) * 2, 8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(cx, cy - 1, r - 2, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.fill();
+      }
+
+      // Pink/gold ring border
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = member.accent;
+      ctx.stroke();
+
+      if (showNameBelow) {
+        ctx.fillStyle = '#ffd6eb';
+        ctx.font = 'bold 9.5px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(member.name, cx, cy + r + 14);
+      }
+
+      ctx.restore();
+    }
+
+    function drawLightstick(x, y, angle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = '#1e1626';
+      ctx.fillRect(18, -3, 14, 6);
 
       ctx.beginPath();
-      ctx.arc(26, 0, 7.5, 0, Math.PI * 2);
+      ctx.arc(35, 0, 8.5, 0, Math.PI * 2);
       ctx.fillStyle = '#ff2e93';
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#ffd6eb';
+      ctx.strokeStyle = '#ffffff';
       ctx.stroke();
 
       ctx.restore();
     }
 
+    function drawStageVenue() {
+      // Concert spotlights from top
+      const spots = [150, 410, 670];
+      for (const sx of spots) {
+        const grad = ctx.createLinearGradient(sx, 0, sx, canvas.height);
+        grad.addColorStop(0, 'rgba(255, 46, 147, 0.16)');
+        grad.addColorStop(1, 'rgba(255, 46, 147, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(sx - 24, 0);
+        ctx.lineTo(sx + 24, 0);
+        ctx.lineTo(sx + 105, canvas.height);
+        ctx.lineTo(sx - 105, canvas.height);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Stage runway border & top banner
+      ctx.strokeStyle = 'rgba(255, 119, 186, 0.18)';
+      ctx.strokeRect(14, 48, canvas.width - 28, canvas.height - 62);
+
+      ctx.fillStyle = '#ffb3d9';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('BLACKPINK ARENA STAGE • LIVE RESUME SHOWCASE', 20, 26);
+
+      // Mini member portraits along top-right stage
+      MEMBERS.forEach((m, idx) => {
+        const px = 560 + idx * 58;
+        drawMemberPortrait(px, 23, 10, m, false);
+      });
+    }
+
     function draw() {
       ctx.save();
       if (shake > 0) {
-        ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
+        ctx.translate((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 5);
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle stage grid
-      ctx.strokeStyle = 'rgba(255, 46, 147, 0.07)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 41) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, GROUND_Y); ctx.stroke();
-      }
-      for (let y = 0; y < GROUND_Y; y += 41) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-      }
-
-      // Ground
-      ctx.fillStyle = '#2a1138';
-      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
-      ctx.fillStyle = '#ff2e93';
-      ctx.fillRect(0, GROUND_Y, canvas.width, 4);
-
-      // Platforms
-      for (const p of PLATFORMS) {
-        ctx.fillStyle = '#38184a';
-        ctx.fillRect(p.x, p.y, p.w, p.h);
-        ctx.strokeStyle = '#ff77ba';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(p.x, p.y, p.w, p.h);
-      }
-
-      // ? Blocks
-      for (const qb of qBlocks) {
-        const offsetY = qb.bounce > 0 ? -4 : 0;
-        ctx.fillStyle = qb.hit ? '#4b3b5c' : '#fbbf24';
-        ctx.fillRect(qb.x, qb.y + offsetY, qb.size, qb.size);
-        ctx.strokeStyle = '#fff3c4';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(qb.x, qb.y + offsetY, qb.size, qb.size);
-
-        ctx.fillStyle = qb.hit ? '#cbd5e1' : '#1b0d24';
-        ctx.font = 'bold 16px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(qb.hit ? '♥' : '?', qb.x + qb.size / 2, qb.y + offsetY + qb.size / 2 + 1);
-      }
+      drawStageVenue();
 
       // Lightstick beams
-      for (const bm of beams) {
+      for (const b of beams) {
         ctx.beginPath();
-        ctx.arc(bm.x, bm.y, 5, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, 5.5, 0, Math.PI * 2);
         ctx.fillStyle = '#ff77ba';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
@@ -995,34 +1021,28 @@
         ctx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(251, 113, 133, 0.25)';
         ctx.fill();
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.strokeStyle = '#fb7185';
         ctx.stroke();
 
         ctx.fillStyle = '#ffe4e6';
-        ctx.font = 'bold 9px system-ui, sans-serif';
+        ctx.font = 'bold 9.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('HATER', en.x, en.y);
       }
 
-      // Player + Lightstick
-      if (invuln <= 0 || Math.floor(invuln / 5) % 2 === 0) {
-        drawLightstick(player.x, player.y, player.facing);
+      // Active BLACKPINK member portrait + Lightstick
+      const activeMember = MEMBERS.find(m => m.id === selectedMemberId) || MEMBERS[0];
+      drawLightstick(player.x, player.y, player.aimAngle);
+      drawMemberPortrait(player.x, player.y, player.r, activeMember, true);
 
+      if (shieldTimer > 0) {
         ctx.beginPath();
-        ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-        ctx.fillStyle = '#ff2e93';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#ffffff';
+        ctx.arc(player.x, player.y, player.r + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 119, 186, 0.75)';
+        ctx.lineWidth = 2;
         ctx.stroke();
-
-        ctx.fillStyle = '#09050c';
-        ctx.font = 'bold 10.5px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('BP', player.x, player.y);
       }
 
       // Particles
