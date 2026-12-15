@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — BLINK Rooftop Showdown</title>
+  <title>Maribel R. Ramosa — Sawadee Ka BLACKPINK Walk Resume</title>
   <style>
     :root {
-      --bg: #06040d;
-      --panel: rgba(19, 9, 29, 0.95);
-      --panel-2: rgba(33, 15, 48, 0.95);
+      --bg: #08040e;
+      --panel: rgba(22, 10, 34, 0.95);
+      --panel-2: rgba(36, 16, 54, 0.95);
       --pink: #ff2e93;
       --pink-soft: #ff77ba;
-      --cyan: #22d3ee;
       --gold: #fbbf24;
       --emerald: #34d399;
       --text: #fff8fc;
-      --muted: #d6c0e6;
-      --border: rgba(255, 46, 147, 0.32);
+      --muted: #dac2eb;
+      --border: rgba(255, 46, 147, 0.34);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,8 +23,8 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.14), transparent 40%),
+        radial-gradient(circle at 18% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
+        radial-gradient(circle at 84% 12%, rgba(251, 191, 36, 0.16), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -73,14 +72,14 @@
       flex-wrap: wrap;
     }
 
-    .bp-pill {
+    .bp-tag {
       font-size: 0.68rem;
       font-weight: 900;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--pink), #ff77ba);
+      background: linear-gradient(90deg, var(--pink), var(--gold));
       color: #09040c;
     }
 
@@ -97,7 +96,7 @@
       gap: 8px;
     }
 
-    .hud-box {
+    .hud-pill {
       background: var(--panel-2);
       border: 1px solid var(--border);
       padding: 6px 10px;
@@ -106,7 +105,7 @@
       font-weight: 700;
     }
 
-    .hud-box span { color: var(--pink-soft); }
+    .hud-pill span { color: var(--pink-soft); }
 
     button {
       cursor: pointer;
@@ -156,7 +155,7 @@
     canvas {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #070410;
+      background: #090412;
       border-radius: 12px;
       border: 1px solid rgba(255, 46, 147, 0.35);
       display: block;
@@ -186,7 +185,7 @@
     .ctrl-btns button {
       padding: 6px 10px;
       font-size: 0.78rem;
-      background: #2f1642;
+      background: #301644;
       color: #fff;
     }
 
@@ -314,7 +313,7 @@
     .overlay.open { display: flex; }
 
     .sheet {
-      background: #14091e;
+      background: #150920;
       border: 1px solid var(--border);
       border-radius: 18px;
       max-width: 740px;
@@ -357,32 +356,32 @@
   <div class="shell" id="shell">
     <header class="header">
       <div class="brand">
-        <h1>Maribel R. Ramosa <span class="bp-pill">BLINK Neon Rooftop</span></h1>
-        <p>Move: WASD / Arrows • Lightstick Blast: Space / Click • Full Screen: F • Clear HATERS to reveal resume</p>
+        <h1>Maribel R. Ramosa <span class="bp-tag">Sawadee Ka × BLACKPINK</span></h1>
+        <p>Walk: WASD / Arrows • Lightstick Beam: Space / Click • Full Screen: F • Defeat HATERS to reveal resume</p>
       </div>
       <div class="hud">
-        <div class="hud-box">Score: <span id="hudScore">0</span></div>
-        <div class="hud-box">Haters KO: <span id="hudKo">0/5</span></div>
-        <div class="hud-box">Info: <span id="hudInfo">1/5</span></div>
+        <div class="hud-pill">Score: <span id="hudScore">0</span></div>
+        <div class="hud-pill">Haters KO: <span id="hudKo">0/5</span></div>
+        <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
         <button class="btn-dark" id="musicBtn" onclick="toggleMusic()">Music: OFF</button>
         <button class="btn-dark" id="fsBtn" onclick="toggleFullscreen()">Full Screen</button>
         <button class="btn-pink" onclick="openResume()">Full Resume</button>
-        <button class="btn-dark" onclick="resetRooftop()">Reset</button>
+        <button class="btn-dark" onclick="resetWalk()">Reset</button>
       </div>
     </header>
 
     <main class="grid">
       <section class="stage-card">
-        <canvas id="rooftopCanvas" width="840" height="510"></canvas>
+        <canvas id="walkCanvas" width="840" height="510"></canvas>
 
         <div class="ctrl-bar">
-          <span><strong>Neon Rooftop Venue</strong> — No death/game-over • Blast <strong>HATERS</strong> to unlock your resume info.</span>
+          <span><strong>Sawadee Ka BLINK Walk</strong> — Walking character with BLACKPINK sticker & lightstick • No death!</span>
           <div class="ctrl-btns">
             <button onclick="nudge(0, -34)">↑</button>
             <button onclick="nudge(-34, 0)">←</button>
             <button onclick="nudge(0, 34)">↓</button>
             <button onclick="nudge(34, 0)">→</button>
-            <button class="blast-btn" onclick="shootBlast()">LIGHTSTICK BLAST</button>
+            <button class="blast-btn" onclick="shootBeam()">LIGHTSTICK</button>
           </div>
         </div>
 
@@ -456,7 +455,7 @@
         bullets: [
           'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
         ],
-        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK Rooftop']
+        tags: ['BS Computer Engineering', 'Las Piñas City', 'Sawadee Ka BLINK']
       },
       {
         id: 'education',
@@ -516,7 +515,7 @@
     let audioCtx = null;
     let musicOn = false;
     let musicTimer = null;
-    let beatIdx = 0;
+    let beatStep = 0;
 
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -537,18 +536,18 @@
       osc.stop(audioCtx.currentTime + dur);
     }
 
-    const rooftopNotes = [246.94, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 392.0];
+    const tune = [293.66, 369.99, 440.0, 587.33, 523.25, 440.0, 369.99, 440.0];
 
     window.toggleMusic = function() {
       ensureAudio();
       musicOn = !musicOn;
       document.getElementById('musicBtn').textContent = `Music: ${musicOn ? 'ON' : 'OFF'}`;
       if (musicOn) {
-        beatIdx = 0;
+        beatStep = 0;
         musicTimer = setInterval(() => {
           if (musicOn && audioCtx) {
-            playTone(rooftopNotes[beatIdx % rooftopNotes.length], 0.11, 'sawtooth', 0.02);
-            beatIdx++;
+            playTone(tune[beatStep % tune.length], 0.11, 'sawtooth', 0.02);
+            beatStep++;
           }
         }, 215);
       } else if (musicTimer) {
@@ -570,19 +569,19 @@
       document.getElementById('fsBtn').textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
     });
 
-    const canvas = document.getElementById('rooftopCanvas');
+    const canvas = document.getElementById('walkCanvas');
     const ctx = canvas.getContext('2d');
     const keys = {};
 
-    let player, blasts, haters, sparks, popups, unlocked, activeTab, score, koCount, shieldTimer, cooldown, stepAnim;
+    let player, beams, haters, sparks, popups, unlocked, activeTab, score, koCount, shieldTimer, cooldown, walkCycle, isWalking;
 
-    function makeRooftopHaters() {
+    function makeHaters() {
       const spots = [
-        { x: 560, y: 150, vx: -1.5, vy: 1.1 },
-        { x: 675, y: 265, vx: -1.6, vy: -1.2 },
-        { x: 540, y: 395, vx: 1.4, vy: -1.1 },
-        { x: 360, y: 410, vx: 1.3, vy: 1.2 },
-        { x: 700, y: 375, vx: -1.4, vy: -1.3 }
+        { x: 560, y: 225, vx: -1.4, vy: 0.9 },
+        { x: 675, y: 295, vx: -1.5, vy: -1.0 },
+        { x: 545, y: 395, vx: 1.3, vy: -0.9 },
+        { x: 365, y: 410, vx: 1.2, vy: 1.0 },
+        { x: 700, y: 380, vx: -1.3, vy: -1.1 }
       ];
       return spots.map(s => ({ ...s, r: 19 }));
     }
@@ -606,10 +605,10 @@
       popups.push({ x, y, text, color, life: 45 });
     }
 
-    function resetRooftop() {
-      player = { x: 150, y: 310, r: 20, speed: 4.7, angle: 0 };
-      blasts = [];
-      haters = makeRooftopHaters();
+    function resetWalk() {
+      player = { x: 165, y: 335, r: 20, speed: 4.5, angle: 0, facing: 1 };
+      beams = [];
+      haters = makeHaters();
       sparks = [];
       popups = [];
       unlocked = new Set(['profile']);
@@ -618,7 +617,8 @@
       koCount = 0;
       shieldTimer = 40;
       cooldown = 0;
-      stepAnim = 0;
+      walkCycle = 0;
+      isWalking = false;
       updateHud();
       renderTabs();
       renderInfo();
@@ -644,7 +644,7 @@
       const panel = document.getElementById('infoPanel');
       const allDone = unlocked.size === RESUME_SECTIONS.length && haters.length === 0;
       const banner = allDone
-        ? `<div class="banner">ROOFTOP CLEAR! All 5 Resume Sections Unlocked • Open Full Resume anytime.</div>`
+        ? `<div class="banner">SAWADEE KA COMPLETE! All 5 Resume Sections Unlocked • Open Full Resume anytime.</div>`
         : '';
 
       panel.innerHTML = `
@@ -666,11 +666,13 @@
     };
 
     window.nudge = function(dx, dy) {
-      player.x = Math.max(40, Math.min(canvas.width - 40, player.x + dx));
-      player.y = Math.max(195, Math.min(canvas.height - 36, player.y + dy));
+      if (dx !== 0) player.facing = dx >= 0 ? 1 : -1;
+      walkCycle += 0.35;
+      player.x = Math.max(45, Math.min(canvas.width - 45, player.x + dx));
+      player.y = Math.max(210, Math.min(canvas.height - 34, player.y + dy));
     };
 
-    window.shootBlast = function(tx, ty) {
+    window.shootBeam = function(tx, ty) {
       if (cooldown > 0) return;
       ensureAudio();
       cooldown = 11;
@@ -681,8 +683,8 @@
       }
       const spd = 9.2;
       blasts.push({
-        x: player.x + Math.cos(ang) * 24,
-        y: player.y + Math.sin(ang) * 24,
+        x: player.x + Math.cos(ang) * 26,
+        y: player.y + Math.sin(ang) * 26,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
         life: 68
@@ -698,20 +700,21 @@
       const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
       const my = (e.clientY - rect.top) * (canvas.height / rect.height);
       player.angle = Math.atan2(my - player.y, mx - player.x);
+      player.facing = mx >= player.x ? 1 : -1;
     });
 
     canvas.addEventListener('click', (e) => {
       const rect = canvas.getBoundingClientRect();
       const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
       const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      shootBlast(mx, my);
+      shootBeam(mx, my);
     });
 
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === ' ' || k === 'j') shootBlast();
+      if (k === ' ' || k === 'j') shootBeam();
       if (k === 'f') toggleFullscreen();
     });
 
@@ -738,7 +741,6 @@
     function update() {
       if (cooldown > 0) cooldown--;
       if (shieldTimer > 0) shieldTimer--;
-      stepAnim += 0.1;
 
       let dx = 0, dy = 0;
       if (keys['arrowup'] || keys['w']) dy -= 1;
@@ -746,22 +748,25 @@
       if (keys['arrowleft'] || keys['a']) dx -= 1;
       if (keys['arrowright'] || keys['d']) dx += 1;
 
-      if (dx !== 0 || dy !== 0) {
+      isWalking = dx !== 0 || dy !== 0;
+      if (isWalking) {
         const len = Math.hypot(dx, dy);
         dx /= len; dy /= len;
+        if (Math.abs(dx) > 0.05) player.facing = dx >= 0 ? 1 : -1;
         player.angle = Math.atan2(dy, dx);
+        walkCycle += 0.22;
         player.x += dx * player.speed;
         player.y += dy * player.speed;
-        player.x = Math.max(40, Math.min(canvas.width - 40, player.x));
-        player.y = Math.max(195, Math.min(canvas.height - 36, player.y));
+        player.x = Math.max(45, Math.min(canvas.width - 45, player.x));
+        player.y = Math.max(210, Math.min(canvas.height - 34, player.y));
       }
 
-      for (let i = blasts.length - 1; i >= 0; i--) {
-        const b = blasts[i];
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const b = beams[i];
         b.x += b.vx;
         b.y += b.vy;
         b.life--;
-        if (b.life <= 0 || b.x < 0 || b.x > canvas.width || b.y < 170 || b.y > canvas.height) {
+        if (b.life <= 0 || b.x < 0 || b.x > canvas.width || b.y < 185 || b.y > canvas.height) {
           blasts.splice(i, 1);
         }
       }
@@ -770,14 +775,14 @@
         const h = haters[i];
         h.x += h.vx;
         h.y += h.vy;
-        if (h.x < 46 || h.x > canvas.width - 46) h.vx *= -1;
-        if (h.y < 200 || h.y > canvas.height - 40) h.vy *= -1;
+        if (h.x < 50 || h.x > canvas.width - 50) h.vx *= -1;
+        if (h.y < 215 || h.y > canvas.height - 38) h.vy *= -1;
 
         let hit = false;
-        for (let j = blasts.length - 1; j >= 0; j--) {
-          const b = blasts[j];
+        for (let j = beams.length - 1; j >= 0; j--) {
+          const b = beams[j];
           if (Math.hypot(b.x - h.x, b.y - h.y) < h.r + 8) {
-            blasts.splice(j, 1);
+            beams.splice(j, 1);
             addSpark(h.x, h.y, '#ff2e93', 18);
             playTone(392, 0.11, 'triangle', 0.055);
             haters.splice(i, 1);
@@ -788,12 +793,13 @@
         }
         if (hit) continue;
 
+        // No death: pink shield bounce & keep walking
         if (shieldTimer <= 0 && Math.hypot(player.x - h.x, player.y - h.y) < player.r + h.r - 2) {
-          shieldTimer = 60;
-          player.x = 130;
-          player.y = 310;
+          shieldTimer = 55;
+          player.x = 150;
+          player.y = 335;
           addSpark(player.x, player.y, '#ff77ba', 12);
-          addPopup(player.x, player.y - 20, 'SHIELD BOUNCE!', '#ff77ba');
+          addPopup(player.x, player.y - 22, 'SAWADEE SHIELD!', '#fbbf24');
           playTone(330, 0.1, 'sine', 0.045);
         }
       }
@@ -813,97 +819,120 @@
       }
     }
 
-    function drawRooftopVenue() {
-      // Night skyline buildings at top
-      const buildings = [
-        { x: 20, y: 48, w: 90, h: 122 },
-        { x: 122, y: 74, w: 78, h: 96 },
-        { x: 215, y: 36, w: 105, h: 134 },
-        { x: 335, y: 65, w: 85, h: 105 },
-        { x: 438, y: 42, w: 112, h: 128 },
-        { x: 565, y: 72, w: 84, h: 98 },
-        { x: 662, y: 38, w: 155, h: 132 }
-      ];
+    function drawSawadeeWalkway() {
+      // Night festival sky & golden arch/lantern accents
+      ctx.fillStyle = '#10071a';
+      ctx.fillRect(0, 0, canvas.width, 190);
 
-      for (const b of buildings) {
-        ctx.fillStyle = '#150a22';
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-        ctx.strokeStyle = 'rgba(255, 46, 147, 0.25)';
-        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      // Golden lanterns across top
+      const lanternX = [90, 230, 420, 610, 750];
+      for (const lx of lanternX) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx, 52); ctx.stroke();
 
-        // Glowing tiny windows
-        ctx.fillStyle = 'rgba(255, 119, 186, 0.35)';
-        for (let wy = b.y + 12; wy < b.y + b.h - 14; wy += 18) {
-          for (let wx = b.x + 10; wx < b.x + b.w - 14; wx += 18) {
-            ctx.fillRect(wx, wy, 6, 8);
-          }
-        }
+        ctx.fillStyle = '#ff2e93';
+        ctx.beginPath();
+        ctx.ellipse(lx, 66, 13, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
 
-      // Rooftop deck floor
-      ctx.fillStyle = '#201032';
-      ctx.fillRect(0, 170, canvas.width, canvas.height - 170);
+      // Sawadee Ka banner
+      ctx.fillStyle = 'rgba(255, 46, 147, 0.16)';
+      ctx.fillRect(220, 108, 400, 34);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(220, 108, 400, 34);
 
-      // Neon rooftop railing & title
-      ctx.strokeStyle = '#ff2e93';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, 170);
-      ctx.lineTo(canvas.width, 170);
-      ctx.stroke();
+      ctx.fillStyle = '#fff0f7';
+      ctx.font = 'bold 13px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SAWADEE KA • BLACKPINK WALKWAY', 420, 130);
 
-      ctx.fillStyle = '#ffb3d9';
-      ctx.font = 'bold 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('BLINK NEON ROOFTOP • NIGHT SHOWDOWN', 20, 24);
+      // Walkway promenade floor
+      ctx.fillStyle = '#221034';
+      ctx.fillRect(0, 190, canvas.width, canvas.height - 190);
+
+      // Pink & gold promenade stripes
+      ctx.fillStyle = '#ff2e93';
+      ctx.fillRect(0, 190, canvas.width, 3);
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.25)';
+      ctx.fillRect(0, 285, canvas.width, 2);
+      ctx.fillRect(0, 405, canvas.width, 2);
     }
 
-    function drawRunner(x, y, angle) {
-      const bob = Math.sin(stepAnim * 1.4) * 2.5;
+    function drawWalkingLisaCharacter(x, y, angle, facing) {
+      const legSwing = isWalking ? Math.sin(walkCycle * 2) * 9 : 0;
+      const bob = isWalking ? Math.abs(Math.cos(walkCycle * 2)) * -3.5 : Math.sin(Date.now() * 0.004) * 1.5;
+
       ctx.save();
       ctx.translate(x, y + bob);
+
+      // Walking legs
+      ctx.strokeStyle = '#181024';
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-6, 14);
+      ctx.lineTo(-6 + legSwing, 31);
+      ctx.moveTo(6, 14);
+      ctx.lineTo(6 - legSwing, 31);
+      ctx.stroke();
+
+      // Outfit torso with pink/gold Sawadee style
+      ctx.fillStyle = '#ff2e93';
+      ctx.beginPath();
+      ctx.roundRect(-13, -4, 26, 20, 7);
+      ctx.fill();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // BLACKPINK sticker badge right on outfit/chest
+      ctx.fillStyle = '#09040c';
+      ctx.fillRect(-10, 2, 20, 9);
+      ctx.fillStyle = '#ff77ba';
+      ctx.font = 'bold 6.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BP STICKER', 0, 8.5);
+
+      // Head & Lisa-style hair + bangs
+      ctx.fillStyle = '#2d1d16';
+      ctx.beginPath();
+      ctx.arc(0, -16, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f7d5c2';
+      ctx.beginPath();
+      ctx.arc(0, -15, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bangs
+      ctx.fillStyle = '#2d1d16';
+      ctx.fillRect(-10.5, -25, 21, 6.5);
+
+      // Cute eyes
+      ctx.fillStyle = '#140b1c';
+      ctx.beginPath();
+      ctx.arc(-4.2, -15, 1.8, 0, Math.PI * 2);
+      ctx.arc(4.2, -15, 1.8, 0, Math.PI * 2);
+      ctx.fill();
 
       // Lightstick held out toward aim angle
       ctx.save();
       ctx.rotate(angle);
       ctx.fillStyle = '#241830';
-      ctx.fillRect(14, -2.5, 13, 5);
+      ctx.fillRect(15, -2.5, 13, 5);
       ctx.beginPath();
-      ctx.arc(30, 0, 7.5, 0, Math.PI * 2);
+      ctx.arc(31, 0, 7.5, 0, Math.PI * 2);
       ctx.fillStyle = '#ff2e93';
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1.8;
       ctx.stroke();
       ctx.restore();
-
-      // Character body + head
-      ctx.fillStyle = '#ff2e93';
-      ctx.beginPath();
-      ctx.roundRect(-12, 2, 24, 18, 7);
-      ctx.fill();
-
-      ctx.fillStyle = '#1b1126';
-      ctx.beginPath();
-      ctx.arc(0, -10, 14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#f7d5c2';
-      ctx.beginPath();
-      ctx.arc(0, -8, 10.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#140b1c';
-      ctx.beginPath();
-      ctx.arc(-4, -8, 1.8, 0, Math.PI * 2);
-      ctx.arc(4, -8, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(0, 0, 18, 0, Math.PI * 2);
-      ctx.stroke();
 
       ctx.restore();
     }
@@ -942,7 +971,7 @@
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawRooftopVenue();
+      drawSawadeeWalkway();
 
       for (const b of blasts) {
         ctx.beginPath();
@@ -958,12 +987,12 @@
         drawHater(h.x, h.y);
       }
 
-      drawRunner(player.x, player.y, player.angle);
+      drawWalkingLisaCharacter(player.x, player.y, player.angle, player.facing);
 
       if (shieldTimer > 0) {
         ctx.beginPath();
-        ctx.arc(player.x, player.y, player.r + 8, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 119, 186, 0.75)';
+        ctx.arc(player.x, player.y, player.r + 10, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
@@ -993,7 +1022,7 @@
       requestAnimationFrame(loop);
     }
 
-    resetRooftop();
+    resetWalk();
     loop();
   </script>
 </body>
