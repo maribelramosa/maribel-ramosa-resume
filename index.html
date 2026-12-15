@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — BLINK Subway Surfers Resume</title>
+  <title>Maribel R. Ramosa — BLACKPINK Subway Train Resume</title>
   <style>
     :root {
-      --bg: #07030d;
-      --panel: rgba(21, 9, 32, 0.95);
-      --panel-2: rgba(35, 16, 52, 0.95);
+      --bg: #07040d;
+      --panel: rgba(20, 10, 31, 0.95);
+      --panel-2: rgba(34, 16, 51, 0.95);
       --pink: #ff2e93;
       --pink-soft: #ff77ba;
       --gold: #fbbf24;
       --emerald: #34d399;
+      --rose: #fb7185;
       --text: #fff8fc;
       --muted: #d7c0e8;
       --border: rgba(255, 46, 147, 0.34);
@@ -23,7 +24,7 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 10%, rgba(255, 46, 147, 0.25), transparent 42%),
+        radial-gradient(circle at 18% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
         radial-gradient(circle at 84% 12%, rgba(251, 191, 36, 0.14), transparent 40%),
         var(--bg);
       color: var(--text);
@@ -152,6 +153,11 @@
       gap: 10px;
     }
 
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+    }
+
     canvas {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -160,6 +166,34 @@
       border: 1px solid rgba(255, 46, 147, 0.35);
       display: block;
       touch-action: none;
+    }
+
+    .dead-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: rgba(9, 4, 18, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .dead-overlay.show { display: flex; }
+
+    .dead-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--rose);
+    }
+
+    .dead-stats {
+      font-size: 0.92rem;
+      color: var(--text);
     }
 
     .ctrl-bar {
@@ -356,26 +390,35 @@
   <div class="shell" id="shell">
     <header class="header">
       <div class="brand">
-        <h1>Maribel R. Ramosa <span class="bp-tag">BLINK Subway Surfers</span></h1>
-        <p>Switch Lanes: A/D or ←/→ • Jump: W / ↑ / Space • Full Screen: F • Collect Lightsticks for resume info</p>
+        <h1>Maribel R. Ramosa <span class="bp-tag">BLACKPINK Subway Train</span></h1>
+        <p>Switch Lanes: A/D or ←/→ • Jump: W / ↑ / Space • Full Screen: F • Collect Lightsticks for points & info</p>
       </div>
       <div class="hud">
         <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-        <div class="hud-pill">Lightsticks: <span id="hudSticks">0</span></div>
+        <div class="hud-pill">Best: <span id="hudBest">0</span></div>
+        <div class="hud-pill">Combo: <span id="hudCombo">x1</span></div>
+        <div class="hud-pill">Lives: <span id="hudLives">♥♥♥</span></div>
         <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
         <button class="btn-dark" id="musicBtn" onclick="toggleMusic()">Music: OFF</button>
         <button class="btn-dark" id="fsBtn" onclick="toggleFullscreen()">Full Screen</button>
         <button class="btn-pink" onclick="openResume()">Full Resume</button>
-        <button class="btn-dark" onclick="resetRun()">Reset Run</button>
+        <button class="btn-dark" onclick="resetRun()">Back to Start</button>
       </div>
     </header>
 
     <main class="grid">
       <section class="stage-card">
-        <canvas id="subwayCanvas" width="840" height="510"></canvas>
+        <div class="canvas-wrap">
+          <canvas id="subwayCanvas" width="840" height="510"></canvas>
+          <div class="dead-overlay" id="deadOverlay">
+            <div class="dead-title">YOU ARE DEAD!</div>
+            <div class="dead-stats" id="deadStats">Score: 0 • Lightsticks: 0</div>
+            <button class="btn-pink" onclick="resetRun()">Play Again (Back to Start)</button>
+          </div>
+        </div>
 
         <div class="ctrl-bar">
-          <span><strong>3-Lane Subway Chase</strong> — Hater is chasing behind! Grab <strong>BLACKPINK Lightsticks</strong>.</span>
+          <span><strong>3 Lives</strong> — Hit Haters = -1 ♥ • 0 ♥ = DEAD • Grab <strong>Lightsticks</strong> for combo points & resume info!</span>
           <div class="ctrl-btns">
             <button onclick="shiftLane(-1)">← LEFT</button>
             <button onclick="shiftLane(1)">RIGHT →</button>
@@ -453,7 +496,7 @@
         bullets: [
           'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
         ],
-        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK Surfer']
+        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK Subway']
       },
       {
         id: 'education',
@@ -571,9 +614,10 @@
     const ctx = canvas.getContext('2d');
 
     const LANES = [265, 420, 575];
-    const RUNNER_Y = 395;
+    const RUNNER_Y = 390;
 
-    let laneIdx, xPos, jumpY, jumpVy, trackScroll, items, sparks, popups, unlocked, activeTab, score, stickCount, shieldTimer, spawnCounter, runPhase;
+    let laneIdx, xPos, jumpY, jumpVy, trackScroll, trainX, trainActiveTimer, items, sparks, popups, unlocked, activeTab, score, bestScore, combo, lives, stickCount, shieldTimer, spawnCounter, runPhase, isDead;
+    bestScore = 100;
 
     function addSpark(x, y, color, n = 16) {
       for (let i = 0; i < n; i++) {
@@ -600,24 +644,33 @@
       jumpY = 0;
       jumpVy = 0;
       trackScroll = 0;
+      trainX = -520;
+      trainActiveTimer = 0;
       items = [];
       sparks = [];
       popups = [];
       unlocked = new Set(['profile']);
       activeTab = 'profile';
       score = 100;
+      combo = 1;
+      lives = 3;
       stickCount = 0;
       shieldTimer = 35;
-      spawnCounter = 15;
+      spawnCounter = 14;
       runPhase = 0;
+      isDead = false;
+      document.getElementById('deadOverlay').classList.remove('show');
       updateHud();
       renderTabs();
       renderInfo();
     }
 
     function updateHud() {
+      if (score > bestScore) bestScore = score;
       document.getElementById('hudScore').textContent = score;
-      document.getElementById('hudSticks').textContent = stickCount;
+      document.getElementById('hudBest').textContent = bestScore;
+      document.getElementById('hudCombo').textContent = `x${combo}`;
+      document.getElementById('hudLives').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
       document.getElementById('hudInfo').textContent = `${unlocked.size}/5`;
     }
 
@@ -635,7 +688,7 @@
       const panel = document.getElementById('infoPanel');
       const allDone = unlocked.size === RESUME_SECTIONS.length;
       const banner = allDone
-        ? `<div class="banner">ALL 5 RESUME SECTIONS UNLOCKED! Keep running or open Full Resume anytime.</div>`
+        ? `<div class="banner">ALL 5 RESUME SECTIONS UNLOCKED! Keep running for higher points or open Full Resume.</div>`
         : '';
 
       panel.innerHTML = `
@@ -657,12 +710,14 @@
     };
 
     window.shiftLane = function(dir) {
+      if (isDead) return;
       laneIdx = Math.max(0, Math.min(2, laneIdx + dir));
       ensureAudio();
       playTone(520, 0.05, 'sine', 0.035);
     };
 
     window.jumpRunner = function() {
+      if (isDead) return;
       if (jumpY === 0) {
         ensureAudio();
         jumpVy = -11.5;
@@ -674,6 +729,7 @@
     window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
 
     canvas.addEventListener('click', (e) => {
+      if (isDead) return;
       const rect = canvas.getBoundingClientRect();
       const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
       if (cx < 340) shiftLane(-1);
@@ -692,14 +748,17 @@
 
     function collectLightstick(x, y) {
       stickCount += 1;
-      score += 200;
+      const gained = 200 * combo;
+      score += gained;
+      combo = Math.min(5, combo + 1);
+
       const next = RESUME_SECTIONS.find(m => !unlocked.has(m.id));
       if (next) {
         unlocked.add(next.id);
         activeTab = next.id;
-        addPopup(x, y - 18, `INFO UNLOCKED: ${next.tab}!`, '#ff77ba');
+        addPopup(x, y - 18, `+${gained} • ${next.tab}!`, '#ff77ba');
       } else {
-        addPopup(x, y - 18, '+200 LIGHTSTICK!', '#34d399');
+        addPopup(x, y - 18, `+${gained} PTS!`, '#34d399');
       }
       playTone(880, 0.1, 'triangle', 0.055);
       updateHud();
@@ -707,16 +766,33 @@
       renderInfo();
     }
 
+    function triggerDead() {
+      isDead = true;
+      updateHud();
+      playTone(150, 0.22, 'sawtooth', 0.06);
+      document.getElementById('deadStats').textContent = `Final Score: ${score} • Best: ${bestScore} • Lightsticks: ${stickCount}`;
+      document.getElementById('deadOverlay').classList.add('show');
+    }
+
     function update() {
-      runPhase += 0.25;
-      trackScroll = (trackScroll + 6.2) % 44;
+      if (isDead) return;
+
+      runPhase += 0.26;
+      trackScroll = (trackScroll + 6.5) % 44;
       if (shieldTimer > 0) shieldTimer--;
 
-      // Smoothly move to target lane
+      trainActiveTimer++;
+      if (trainActiveTimer > 210) {
+        trainX += 11.5;
+        if (trainX > canvas.width + 120) {
+          trainX = -540;
+          trainActiveTimer = 0;
+        }
+      }
+
       const targetX = LANES[laneIdx];
       xPos += (targetX - xPos) * 0.26;
 
-      // Jump physics
       if (jumpY < 0 || jumpVy < 0) {
         jumpY += jumpVy;
         jumpVy += 0.62;
@@ -726,17 +802,16 @@
         }
       }
 
-      // Spawn Lightsticks & Hater obstacles down the subway tracks
       spawnCounter--;
       if (spawnCounter <= 0) {
-        spawnCounter = 34;
+        spawnCounter = 32;
         const lane = Math.floor(Math.random() * 3);
         const kind = Math.random() < 0.58 ? 'lightstick' : 'hater';
         items.push({
           lane,
           x: LANES[lane],
-          y: 120,
-          vy: 5.4,
+          y: 155,
+          vy: 5.7,
           kind
         });
       }
@@ -745,7 +820,6 @@
         const it = items[i];
         it.y += it.vy;
 
-        // Check pickup / hit near runner
         const inSameLane = it.lane === laneIdx;
         const nearRunnerY = Math.abs(it.y - RUNNER_Y) < 28;
 
@@ -756,12 +830,18 @@
             collectLightstick(it.x, it.y);
             continue;
           } else if (it.kind === 'hater' && jumpY > -22 && shieldTimer <= 0) {
-            // No death: pink shield bump & keep running
-            shieldTimer = 50;
             items.splice(i, 1);
-            addSpark(xPos, RUNNER_Y + jumpY, '#fb7185', 14);
-            addPopup(xPos, RUNNER_Y + jumpY - 22, 'HATER BUMP! KEEP RUNNING', '#fbbf24');
-            playTone(240, 0.1, 'sawtooth', 0.045);
+            lives -= 1;
+            combo = 1;
+            shieldTimer = 45;
+            addSpark(xPos, RUNNER_Y + jumpY, '#fb7185', 16);
+            addPopup(xPos, RUNNER_Y + jumpY - 22, '-1 ♥', '#fb7185');
+            playTone(210, 0.12, 'sawtooth', 0.05);
+            updateHud();
+            if (lives <= 0) {
+              triggerDead();
+              return;
+            }
             continue;
           }
         }
@@ -786,49 +866,79 @@
       }
     }
 
-    function drawSubwayTracks() {
-      // Subway tunnel & skyline backdrop
-      ctx.fillStyle = '#12081c';
-      ctx.fillRect(0, 0, canvas.width, 125);
+    function drawSubwayScene() {
+      ctx.fillStyle = '#12081d';
+      ctx.fillRect(0, 0, canvas.width, 155);
+
+      for (let ax = 60; ax <= 780; ax += 180) {
+        ctx.strokeStyle = 'rgba(255, 119, 186, 0.18)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(ax, 155, 75, Math.PI, 0);
+        ctx.stroke();
+      }
 
       ctx.fillStyle = '#ffb3d9';
       ctx.font = 'bold 11px system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('BLACKPINK SUBWAY SURFERS • COLLECT LIGHTSTICKS FOR RESUME INFO', 20, 26);
+      ctx.fillText('BLINK SUBWAY LINE • ACTUAL SUBWAY TRAIN & HUMAN RUNNER', 20, 26);
 
-      // 3 Subway lanes
-      ctx.fillStyle = '#1d0d2e';
-      ctx.fillRect(195, 125, 450, canvas.height - 125);
+      const ty = 78;
+      const carW = 148;
+      const carH = 44;
+      for (let c = 0; c < 2; c++) {
+        const cx = trainX + c * (carW + 8);
+        ctx.fillStyle = '#261438';
+        ctx.beginPath();
+        ctx.roundRect(cx, ty, carW, carH, 8);
+        ctx.fill();
+        ctx.strokeStyle = '#ff2e93';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff2e93';
+        ctx.fillRect(cx, ty + 27, carW, 5);
+
+        ctx.fillStyle = '#fde68a';
+        for (let wx = cx + 12; wx < cx + carW - 22; wx += 28) {
+          ctx.fillRect(wx, ty + 8, 18, 13);
+        }
+
+        if (c === 1) {
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(cx + carW - 6, ty + 36, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.fillStyle = '#1c0d2d';
+      ctx.fillRect(195, 155, 450, canvas.height - 155);
 
       for (const lx of LANES) {
         ctx.strokeStyle = 'rgba(255, 119, 186, 0.25)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(lx - 24, 125); ctx.lineTo(lx - 24, canvas.height);
-        ctx.moveTo(lx + 24, 125); ctx.lineTo(lx + 24, canvas.height);
+        ctx.moveTo(lx - 24, 155); ctx.lineTo(lx - 24, canvas.height);
+        ctx.moveTo(lx + 24, 155); ctx.lineTo(lx + 24, canvas.height);
         ctx.stroke();
 
-        // Moving railway ties
         ctx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
         ctx.lineWidth = 2;
-        for (let ty = 125 + (trackScroll % 44); ty < canvas.height; ty += 44) {
+        for (let t = 155 + (trackScroll % 44); t < canvas.height; t += 44) {
           ctx.beginPath();
-          ctx.moveTo(lx - 28, ty);
-          ctx.lineTo(lx + 28, ty);
+          ctx.moveTo(lx - 28, t);
+          ctx.lineTo(lx + 28, t);
           ctx.stroke();
         }
       }
     }
 
-    function drawLightstickItem(x, y) {
+    function drawLightstickPickup(x, y) {
       ctx.save();
       ctx.translate(x, y);
-
-      // Stick handle
       ctx.fillStyle = '#241830';
       ctx.fillRect(-2.5, 4, 5, 13);
-
-      // Glowing BLACKPINK pink lightstick top
       ctx.beginPath();
       ctx.arc(0, -2, 10, 0, Math.PI * 2);
       ctx.fillStyle = '#ff2e93';
@@ -836,14 +946,12 @@
       ctx.lineWidth = 2.2;
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
-
       ctx.restore();
     }
 
     function drawHaterObstacle(x, y) {
       ctx.save();
       ctx.translate(x, y);
-
       ctx.fillStyle = '#3b2c4a';
       ctx.beginPath();
       ctx.roundRect(-16, -12, 32, 24, 7);
@@ -851,91 +959,113 @@
       ctx.strokeStyle = '#fb7185';
       ctx.lineWidth = 2;
       ctx.stroke();
-
       ctx.fillStyle = '#ffe4e6';
       ctx.font = 'bold 8.5px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('HATER', 0, 1);
-
       ctx.restore();
     }
 
-    function drawRunnerAndChaser() {
-      const legStride = Math.sin(runPhase) * 8;
+    function drawHumanRunner() {
+      const stride = Math.sin(runPhase) * 9;
+      const armSwing = Math.cos(runPhase) * 7;
       const py = RUNNER_Y + jumpY;
 
-      // Hater chasing behind on the track
-      const chaserX = xPos;
-      const chaserY = RUNNER_Y + 62 + Math.sin(runPhase * 0.8) * 3;
+      const chaserY = RUNNER_Y + 62 + Math.sin(runPhase * 0.8) * 2.5;
       ctx.save();
-      ctx.translate(chaserX, chaserY);
+      ctx.translate(xPos, chaserY);
+      ctx.strokeStyle = '#2b1838';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-5, 8); ctx.lineTo(-5 - stride * 0.7, 22);
+      ctx.moveTo(5, 8); ctx.lineTo(5 + stride * 0.7, 22);
+      ctx.stroke();
       ctx.fillStyle = '#4a253a';
       ctx.beginPath();
-      ctx.roundRect(-15, -14, 30, 22, 7);
+      ctx.roundRect(-11, -8, 22, 17, 6);
       ctx.fill();
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
+      ctx.fillStyle = '#e7bfa8';
+      ctx.beginPath();
+      ctx.arc(0, -16, 9, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = '#fecdd3';
       ctx.font = 'bold 8px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('CHASER', 0, 2);
       ctx.restore();
 
-      // Main BLACKPINK Surfer running
       ctx.save();
       ctx.translate(xPos, py);
 
-      // Running legs
-      ctx.strokeStyle = '#140b1c';
-      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#181024';
+      ctx.lineWidth = 6.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(-6, 12);
-      ctx.lineTo(-6 + legStride, 28);
+      ctx.lineTo(-6 + stride, 29);
       ctx.moveTo(6, 12);
-      ctx.lineTo(6 - legStride, 28);
+      ctx.lineTo(6 - stride, 29);
       ctx.stroke();
 
-      // Pink & black outfit
+      ctx.strokeStyle = '#f7d5c2';
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(-12, -3);
+      ctx.lineTo(-18, 7 - armSwing * 0.5);
+      ctx.stroke();
+
       ctx.fillStyle = '#ff2e93';
       ctx.beginPath();
-      ctx.roundRect(-13, -6, 26, 19, 7);
+      ctx.roundRect(-12, -7, 24, 21, 7);
       ctx.fill();
 
-      // Head & hair
+      ctx.fillStyle = '#f7d5c2';
+      ctx.fillRect(-3, -11, 6, 5);
+
       ctx.fillStyle = '#1b1126';
       ctx.beginPath();
-      ctx.arc(0, -18, 13.5, 0, Math.PI * 2);
+      ctx.arc(0, -21, 14, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#f7d5c2';
       ctx.beginPath();
-      ctx.arc(0, -17, 10, 0, Math.PI * 2);
+      ctx.arc(0, -19, 10.5, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#140b1c';
       ctx.beginPath();
-      ctx.arc(-4, -17, 1.7, 0, Math.PI * 2);
-      ctx.arc(4, -17, 1.7, 0, Math.PI * 2);
+      ctx.arc(-4, -19, 1.8, 0, Math.PI * 2);
+      ctx.arc(4, -19, 1.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Lightstick held up in hand
-      ctx.fillStyle = '#241830';
-      ctx.fillRect(14, -12, 4, 10);
+      ctx.strokeStyle = '#be185d';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(16, -16, 6.5, 0, Math.PI * 2);
+      ctx.arc(0, -15.5, 3, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#f7d5c2';
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(12, -3);
+      ctx.lineTo(18, -11 + armSwing * 0.4);
+      ctx.stroke();
+
+      ctx.fillStyle = '#241830';
+      ctx.fillRect(17, -19, 4, 10);
+      ctx.beginPath();
+      ctx.arc(19, -23, 7, 0, Math.PI * 2);
       ctx.fillStyle = '#ff77ba';
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
       if (shieldTimer > 0) {
         ctx.beginPath();
-        ctx.arc(0, 2, 26, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+        ctx.arc(0, 2, 28, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
@@ -945,14 +1075,14 @@
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawSubwayTracks();
+      drawSubwayScene();
 
       for (const it of items) {
-        if (it.kind === 'lightstick') drawLightstickItem(it.x, it.y);
+        if (it.kind === 'lightstick') drawLightstickPickup(it.x, it.y);
         else drawHaterObstacle(it.x, it.y);
       }
 
-      drawRunnerAndChaser();
+      drawHumanRunner();
 
       for (const s of sparks) {
         ctx.globalAlpha = Math.max(0, s.life / 35);
