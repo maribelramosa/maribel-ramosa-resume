@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — CpE Arcade Resume</title>
+  <title>Maribel R. Ramosa — Super Mario × BLACKPINK Resume</title>
   <style>
     :root {
-      --bg: #050814;
-      --panel: rgba(15, 23, 48, 0.92);
-      --panel-2: rgba(24, 36, 74, 0.9);
-      --cyan: #22d3ee;
-      --violet: #a855f7;
+      --bg: #07040c;
+      --panel: rgba(21, 10, 30, 0.94);
+      --panel-2: rgba(35, 17, 48, 0.94);
+      --pink: #ff2e93;
+      --pink-soft: #ff77ba;
+      --gold: #fbbf24;
       --emerald: #34d399;
-      --amber: #fbbf24;
       --rose: #fb7185;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
+      --text: #fff7fb;
+      --muted: #d1bce0;
+      --border: rgba(255, 46, 147, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,8 +24,8 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.16), transparent 42%),
+        radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -48,7 +48,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      backdrop-filter: blur(10px);
     }
 
     .brand h1 {
@@ -59,15 +58,15 @@
       flex-wrap: wrap;
     }
 
-    .pro-tag {
+    .bp-tag {
       font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
+      font-weight: 900;
       letter-spacing: 0.6px;
-      padding: 3px 8px;
+      text-transform: uppercase;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--violet));
-      color: #04101d;
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      color: #09050c;
     }
 
     .brand p {
@@ -92,7 +91,7 @@
       font-weight: 700;
     }
 
-    .hud-pill span { color: var(--amber); }
+    .hud-pill span { color: var(--pink-soft); }
 
     button {
       cursor: pointer;
@@ -101,16 +100,16 @@
       padding: 8px 12px;
       font-weight: 700;
       font-size: 0.82rem;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    button:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    button:hover { transform: translateY(-1px); filter: brightness(1.08); }
     button:active { transform: translateY(0); }
 
-    .btn-cyan {
-      background: linear-gradient(90deg, var(--cyan), #60a5fa);
-      color: #041022;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+    .btn-pink {
+      background: linear-gradient(90deg, var(--pink), #ff77ba);
+      color: #09050c;
+      box-shadow: 0 0 18px rgba(255, 46, 147, 0.35);
     }
 
     .btn-dark {
@@ -144,9 +143,9 @@
     canvas {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #040711;
+      background: #0b0514;
       border-radius: 12px;
-      border: 1px solid rgba(34, 211, 238, 0.22);
+      border: 1px solid rgba(255, 46, 147, 0.35);
       display: block;
       touch-action: none;
     }
@@ -174,13 +173,18 @@
     .action-btns button {
       padding: 6px 10px;
       font-size: 0.78rem;
-      background: #233463;
+      background: #301742;
       color: var(--text);
     }
 
+    .action-btns button.jump-btn {
+      background: var(--gold);
+      color: #130b18;
+    }
+
     .action-btns button.shoot-btn {
-      background: linear-gradient(90deg, #f59e0b, #ef4444);
-      color: #fff;
+      background: linear-gradient(90deg, var(--pink), #ff77ba);
+      color: #09050c;
     }
 
     .module-tabs {
@@ -206,12 +210,12 @@
 
     .m-tab.unlocked {
       color: var(--text);
-      border-color: rgba(34, 211, 238, 0.45);
-      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(255, 46, 147, 0.55);
+      background: rgba(255, 46, 147, 0.16);
     }
 
     .m-tab.active {
-      outline: 2px solid var(--amber);
+      outline: 2px solid var(--pink-soft);
       color: #fff;
     }
 
@@ -226,9 +230,9 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.32);
+      color: var(--pink-soft);
+      background: rgba(255, 46, 147, 0.15);
+      border: 1px solid rgba(255, 46, 147, 0.4);
       padding: 3px 9px;
       border-radius: 999px;
       width: fit-content;
@@ -273,9 +277,9 @@
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.38);
-      color: #f3e8ff;
+      background: rgba(255, 46, 147, 0.18);
+      border: 1px solid rgba(255, 46, 147, 0.42);
+      color: #ffe4f2;
     }
 
     .banner {
@@ -297,11 +301,10 @@
       color: #fecdd3;
     }
 
-    /* Full Resume Modal */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 18, 0.84);
+      background: rgba(5, 3, 10, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -312,7 +315,7 @@
     .overlay.open { display: flex; }
 
     .sheet {
-      background: #0f1730;
+      background: #150a1e;
       border: 1px solid var(--border);
       border-radius: 18px;
       max-width: 740px;
@@ -335,7 +338,7 @@
     }
 
     .sec h4 {
-      color: var(--cyan);
+      color: var(--pink-soft);
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -345,7 +348,7 @@
     .sec p, .sec li {
       font-size: 0.88rem;
       line-height: 1.48;
-      color: #e2e8f0;
+      color: #f8e8f2;
     }
 
     .sec ul { padding-left: 18px; }
@@ -354,16 +357,16 @@
 <body>
   <header class="header">
     <div class="brand">
-      <h1>Maribel R. Ramosa <span class="pro-tag">CpE Arcade Resume</span></h1>
-      <p>Move: WASD / Arrows • Shoot: Space / Click • Dash: Shift • Collect all 5 Resume Cores</p>
+      <h1>Maribel R. Ramosa <span class="bp-tag">Super Mario × BLACKPINK</span></h1>
+      <p>Move: A/D or ←/→ • Jump: W / ↑ / Space • Lightstick Beam: J or Click • Hit ? Blocks & Defeat HATERS</p>
     </div>
     <div class="hud">
       <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-      <div class="hud-pill">Combo: <span id="hudCombo">x1</span></div>
+      <div class="hud-pill">Haters KO: <span id="hudKo">0/5</span></div>
       <div class="hud-pill">HP: <span id="hudHp">♥♥♥</span></div>
-      <div class="hud-pill">Cores: <span id="hudCores">1/5</span></div>
-      <button class="btn-dark" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
-      <button class="btn-cyan" onclick="openResume()">Full Resume</button>
+      <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
+      <button class="btn-dark" id="beatBtn" onclick="toggleBeat()">Beat: OFF</button>
+      <button class="btn-pink" onclick="openResume()">Full Resume</button>
       <button class="btn-dark" onclick="startNewGame()">Restart</button>
     </div>
   </header>
@@ -373,14 +376,12 @@
       <canvas id="game" width="820" height="505"></canvas>
 
       <div class="action-bar">
-        <span>Destroy <strong>GLITCH</strong> drones & collect <strong>CORE</strong> nodes to unlock resume data.</span>
+        <span>Hit <strong>?</strong> blocks or blast <strong>HATER</strong> mobs with your <strong>BP Lightstick</strong>!</span>
         <div class="action-btns">
-          <button onclick="nudgePlayer(0, -34)">↑</button>
-          <button onclick="nudgePlayer(-34, 0)">←</button>
-          <button onclick="nudgePlayer(0, 34)">↓</button>
-          <button onclick="nudgePlayer(34, 0)">→</button>
-          <button class="shoot-btn" onclick="fireLaser()">FIRE</button>
-          <button onclick="triggerDash()">DASH</button>
+          <button onclick="nudgeX(-32)">←</button>
+          <button onclick="nudgeX(32)">→</button>
+          <button class="jump-btn" onclick="tryJump()">JUMP</button>
+          <button class="shoot-btn" onclick="fireBeam()">LIGHTSTICK</button>
         </div>
       </div>
 
@@ -443,31 +444,29 @@
   </div>
 
   <script>
-    const CORES = [
+    const INFO_MODULES = [
       {
         id: 'profile',
         tab: '1. Profile',
-        badge: 'Identity & Objective',
+        badge: 'Personal & Career Objective',
         title: 'Maribel R. Ramosa',
         sub: '09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City',
-        x: 120, y: 110, color: '#22d3ee',
         bullets: [
           'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
         ],
-        tags: ['BS Computer Engineering', 'Las Piñas City', 'Responsible & Adaptable']
+        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK Squad']
       },
       {
         id: 'education',
         tab: '2. Education',
-        badge: 'Academic Path',
-        title: 'Education Background',
+        badge: 'Academic Background',
+        title: 'Education',
         sub: 'PUP Parañaque Campus & Holy Rosary Academy of Las Piñas City',
-        x: 700, y: 110, color: '#a855f7',
         bullets: [
           'Bachelor of Science in Computer Engineering (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus',
           'Senior High School (2022 – 2024) — Holy Rosary Academy Of Las Piñas City'
         ],
-        tags: ['PUP Parañaque Campus', '2024–Present', 'Holy Rosary Academy']
+        tags: ['PUP Parañaque', '2024–Present', 'Holy Rosary Academy']
       },
       {
         id: 'ojt',
@@ -475,7 +474,6 @@
         badge: 'Work Experience',
         title: 'IT Intern (On-the-Job Trainee)',
         sub: 'Oneworld Alliance Logistics Corporation • Parañaque City, Philippines',
-        x: 125, y: 395, color: '#34d399',
         bullets: [
           'Performed data encoding and data entry tasks to maintain accurate records.',
           'Provided basic technical assistance with computer hardware and software-related tasks.'
@@ -485,25 +483,23 @@
       {
         id: 'projects',
         tab: '4. Projects',
-        badge: 'Hardware & Coding Labs',
+        badge: 'Hardware & Coding Projects',
         title: 'Academic Projects',
-        sub: 'Arduino Systems, Electronics Circuits & Software Simulation',
-        x: 695, y: 390, color: '#fbbf24',
+        sub: 'Arduino, Electronics Circuits & Software Development',
         bullets: [
           'Fire Detector and Alarm System (Hardware/Arduino): Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.',
           'Rectifier - AC to DC Converter (Electronics Hardware): Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.',
           'Numerical Methods Final Project (Software/Coding): Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.',
           'Operating System Final Project (Software/Coding): Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.'
         ],
-        tags: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Simulation']
+        tags: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Project']
       },
       {
         id: 'skills',
         tab: '5. Skills & Ref',
-        badge: 'Competencies & Reference',
+        badge: 'Key Competencies & Reference',
         title: 'Key Competencies & Reference',
-        sub: 'Core Strengths & Character Reference',
-        x: 410, y: 252, color: '#fb7185',
+        sub: 'Strengths & Character Reference',
         bullets: [
           'Reference: Kenneth E. Abaja (College Instructor) — 09218889227 • kenneth.abaja08@gmail.com'
         ],
@@ -515,59 +511,100 @@
       }
     ];
 
-    // Retro Web Audio Synthesizer (no external audio files needed)
-    let soundOn = true;
+    // Synth beat & SFX
     let audioCtx = null;
-    function playTone(freq, duration = 0.09, type = 'square', gainVal = 0.05) {
-      if (!soundOn) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
+    let beatOn = false;
+    let beatTimer = null;
+    let stepIdx = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    window.toggleSound = function() {
-      soundOn = !soundOn;
-      document.getElementById('soundBtn').textContent = `Sound: ${soundOn ? 'ON' : 'OFF'}`;
+    function playNote(freq, dur = 0.08, type = 'triangle', vol = 0.045) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    const synthPattern = [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 392.0];
+
+    window.toggleBeat = function() {
+      ensureAudio();
+      beatOn = !beatOn;
+      document.getElementById('beatBtn').textContent = `Beat: ${beatOn ? 'ON' : 'OFF'}`;
+      if (beatOn) {
+        stepIdx = 0;
+        beatTimer = setInterval(() => {
+          if (beatOn && audioCtx) {
+            playNote(synthPattern[stepIdx % synthPattern.length], 0.11, 'sawtooth', 0.022);
+            stepIdx++;
+          }
+        }, 200);
+      } else if (beatTimer) {
+        clearInterval(beatTimer);
+        beatTimer = null;
+      }
     };
 
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
     const keys = {};
 
-    let player, lasers, enemies, particles, popups, unlockedSet, activeId, score, combo, hp, invuln, dashCooldown, dashActive, shake, statusState, fireCooldown;
+    const GROUND_Y = 445;
+    const PLATFORMS = [
+      { x: 140, y: 345, w: 170, h: 16 },
+      { x: 375, y: 270, w: 175, h: 16 },
+      { x: 585, y: 345, w: 165, h: 16 }
+    ];
 
-    function spawnEnemies() {
-      return [
-        { x: 410, y: 95, r: 16, vx: 2.3, vy: 1.5, hp: 1 },
-        { x: 250, y: 250, r: 16, vx: -2.0, vy: 2.1, hp: 1 },
-        { x: 570, y: 250, r: 16, vx: 2.1, vy: -1.9, hp: 1 },
-        { x: 410, y: 410, r: 16, vx: -2.2, vy: -1.6, hp: 1 }
+    let player, qBlocks, beams, enemies, particles, popups, unlockedSet, activeId, score, koCount, hp, invuln, fireCooldown, shake, statusState;
+
+    function makeBlocks() {
+      const coords = [
+        { x: 195, y: 245, modId: 'education' },
+        { x: 345, y: 175, modId: 'ojt' },
+        { x: 465, y: 175, modId: 'projects' },
+        { x: 635, y: 245, modId: 'skills' }
       ];
+      return coords.map(c => ({
+        x: c.x, y: c.y, size: 34, modId: c.modId, hit: false, bounce: 0
+      }));
     }
 
-    function addPopup(x, y, text, color = '#fbbf24') {
-      popups.push({ x, y, text, color, life: 42 });
+    function makeHaters() {
+      const list = [
+        { x: 240, y: GROUND_Y - 18, vx: 1.5, minX: 110, maxX: 350 },
+        { x: 430, y: GROUND_Y - 18, vx: -1.7, minX: 320, maxX: 560 },
+        { x: 650, y: GROUND_Y - 18, vx: 1.6, minX: 540, maxX: 780 },
+        { x: 215, y: 345 - 18, vx: 1.2, minX: 145, maxX: 295 },
+        { x: 655, y: 345 - 18, vx: -1.3, minX: 590, maxX: 735 }
+      ];
+      return list.map(e => ({ ...e, r: 18 }));
     }
 
-    function addBurst(x, y, color, count = 14) {
+    function addPopup(x, y, text, color = '#ff77ba') {
+      popups.push({ x, y, text, color, life: 48 });
+    }
+
+    function addBurst(x, y, color, count = 16) {
       for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
         const spd = 1.5 + Math.random() * 3.4;
         particles.push({
           x, y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          r: 2 + Math.random() * 2.5,
+          r: 2.2 + Math.random() * 2.4,
           color,
           life: 28 + Math.random() * 14
         });
@@ -575,19 +612,23 @@
     }
 
     function startNewGame() {
-      player = { x: 120, y: 110, r: 17, speed: 4.6, aimAngle: 0 };
-      lasers = [];
-      enemies = spawnEnemies();
+      player = {
+        x: 70, y: GROUND_Y - 22,
+        vx: 0, vy: 0,
+        r: 18, facing: 1,
+        onGround: true
+      };
+      qBlocks = makeBlocks();
+      beams = [];
+      enemies = makeHaters();
       particles = [];
       popups = [];
       unlockedSet = new Set(['profile']);
       activeId = 'profile';
       score = 100;
-      combo = 1;
+      koCount = 0;
       hp = 3;
       invuln = 0;
-      dashCooldown = 0;
-      dashActive = 0;
       fireCooldown = 0;
       shake = 0;
       statusState = 'playing';
@@ -598,39 +639,39 @@
 
     function updateHud() {
       document.getElementById('hudScore').textContent = score;
-      document.getElementById('hudCombo').textContent = `x${combo}`;
+      document.getElementById('hudKo').textContent = `${koCount}/5`;
       document.getElementById('hudHp').textContent = '♥'.repeat(Math.max(0, hp)) || '0';
-      document.getElementById('hudCores').textContent = `${unlockedSet.size}/5`;
+      document.getElementById('hudInfo').textContent = `${unlockedSet.size}/5`;
     }
 
     function renderTabs() {
       const el = document.getElementById('moduleTabs');
-      el.innerHTML = CORES.map(c => {
-        const isUnl = unlockedSet.has(c.id);
-        const isAct = c.id === activeId;
-        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="selectModule('${c.id}')">${isUnl ? '✦ ' : '🔒 '}${c.tab}</button>`;
+      el.innerHTML = INFO_MODULES.map(m => {
+        const isUnl = unlockedSet.has(m.id);
+        const isAct = m.id === activeId;
+        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="selectModule('${m.id}')">${isUnl ? '♥ ' : '🔒 '}${m.tab}</button>`;
       }).join('');
     }
 
     function renderInspector() {
-      const core = CORES.find(c => c.id === activeId) || CORES[0];
+      const mod = INFO_MODULES.find(m => m.id === activeId) || INFO_MODULES[0];
       const panel = document.getElementById('inspector');
 
       let bannerHtml = '';
       if (statusState === 'win') {
-        bannerHtml = `<div class="banner win">MISSION COMPLETE! All 5 Resume Cores unlocked • Score: ${score}</div>`;
+        bannerHtml = `<div class="banner win">STAGE CLEAR! All 5 Resume Modules Unlocked • Score: ${score}</div>`;
       } else if (statusState === 'lose') {
-        bannerHtml = `<div class="banner lose">SYSTEM OFFLINE — Click Restart to play again, or open Full Resume anytime.</div>`;
+        bannerHtml = `<div class="banner lose">KO! Click Restart to play again, or open Full Resume anytime.</div>`;
       }
 
       panel.innerHTML = `
         ${bannerHtml}
-        <span class="badge">${core.badge}</span>
-        <h2>${core.title}</h2>
-        <p class="subline">${core.sub}</p>
+        <span class="badge">${mod.badge}</span>
+        <h2>${mod.title}</h2>
+        <p class="subline">${mod.sub}</p>
         <div class="box">
-          <ul>${core.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-          <div class="tags">${core.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <ul>${mod.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+          <div class="tags">${mod.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
         </div>
       `;
     }
@@ -641,186 +682,216 @@
       renderInspector();
     };
 
-    window.nudgePlayer = function(dx, dy) {
+    window.nudgeX = function(dx) {
       if (statusState !== 'playing') return;
+      player.facing = dx >= 0 ? 1 : -1;
       player.x = Math.max(26, Math.min(canvas.width - 26, player.x + dx));
-      player.y = Math.max(26, Math.min(canvas.height - 26, player.y + dy));
-      checkCorePickup();
     };
 
-    window.fireLaser = function(targetX, targetY) {
-      if (statusState !== 'playing' || fireCooldown > 0) return;
-      fireCooldown = 11;
-      let angle = player.aimAngle;
-      if (typeof targetX === 'number' && typeof targetY === 'number') {
-        angle = Math.atan2(targetY - player.y, targetX - player.x);
-        player.aimAngle = angle;
+    window.tryJump = function() {
+      if (statusState !== 'playing') return;
+      if (player.onGround) {
+        ensureAudio();
+        player.vy = -11.5;
+        player.onGround = false;
+        playNote(587.33, 0.08, 'square', 0.035);
       }
-      const speed = 9.5;
-      lasers.push({
-        x: player.x + Math.cos(angle) * 20,
-        y: player.y + Math.sin(angle) * 20,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 65
-      });
-      playTone(760, 0.06, 'triangle', 0.045);
     };
 
-    window.triggerDash = function() {
-      if (statusState !== 'playing' || dashCooldown > 0) return;
-      dashActive = 11;
-      dashCooldown = 55;
-      invuln = Math.max(invuln, 18);
-      addBurst(player.x, player.y, '#22d3ee', 10);
-      playTone(440, 0.08, 'sine', 0.05);
+    window.fireBeam = function() {
+      if (statusState !== 'playing' || fireCooldown > 0) return;
+      ensureAudio();
+      fireCooldown = 12;
+      beams.push({
+        x: player.x + player.facing * 24,
+        y: player.y - 2,
+        vx: player.facing * 9.5,
+        life: 68
+      });
+      playNote(880, 0.06, 'sine', 0.05);
     };
 
     window.openResume = () => document.getElementById('resumeOverlay').classList.add('open');
     window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
 
-    canvas.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      player.aimAngle = Math.atan2(my - player.y, mx - player.x);
-    });
-
-    canvas.addEventListener('click', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      fireLaser(mx, my);
-    });
+    canvas.addEventListener('click', () => fireBeam());
 
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === ' ' || k === 'j') fireLaser();
-      if (k === 'shift' || k === 'k') triggerDash();
+      if (k === 'w' || k === 'arrowup' || k === ' ') tryJump();
+      if (k === 'j' || k === 'f') fireBeam();
     });
 
     window.addEventListener('keyup', (e) => {
       keys[e.key.toLowerCase()] = false;
     });
 
-    function checkCorePickup() {
-      for (const c of CORES) {
-        if (Math.hypot(player.x - c.x, player.y - c.y) < player.r + 24) {
-          activeId = c.id;
-          if (!unlockedSet.has(c.id)) {
-            unlockedSet.add(c.id);
-            const pts = 150 * combo;
-            score += pts;
-            combo = Math.min(5, combo + 1);
-            addPopup(c.x, c.y - 22, `+${pts} CORE!`, c.color);
-            addBurst(c.x, c.y, c.color, 18);
-            playTone(620, 0.12, 'triangle', 0.06);
-            if (unlockedSet.size === CORES.length) {
-              statusState = 'win';
-              score += hp * 100;
-              playTone(880, 0.2, 'triangle', 0.07);
-            }
-            updateHud();
-          }
-          renderTabs();
-          renderInspector();
-        }
+    function unlockModule(modId, x, y, bonus = 150) {
+      activeId = modId;
+      if (!unlockedSet.has(modId)) {
+        unlockedSet.add(modId);
+        score += bonus;
+        const found = INFO_MODULES.find(m => m.id === modId);
+        addPopup(x, y - 16, `UNLOCKED: ${found ? found.tab : modId}!`, '#ff77ba');
+      } else {
+        score += 50;
+        addPopup(x, y - 16, '+50', '#fbbf24');
       }
+      if (unlockedSet.size === INFO_MODULES.length && enemies.length === 0) {
+        statusState = 'win';
+        score += hp * 100;
+      }
+      updateHud();
+      renderTabs();
+      renderInspector();
     }
 
     function update() {
       if (fireCooldown > 0) fireCooldown--;
-      if (dashCooldown > 0) dashCooldown--;
-      if (dashActive > 0) dashActive--;
       if (invuln > 0) invuln--;
       if (shake > 0) shake--;
 
-      if (statusState === 'playing') {
-        let dx = 0, dy = 0;
-        if (keys['arrowup'] || keys['w']) dy -= 1;
-        if (keys['arrowdown'] || keys['s']) dy += 1;
-        if (keys['arrowleft'] || keys['a']) dx -= 1;
-        if (keys['arrowright'] || keys['d']) dx += 1;
+      for (const b of qBlocks) {
+        if (b.bounce > 0) b.bounce--;
+      }
 
-        if (dx !== 0 || dy !== 0) {
-          const len = Math.hypot(dx, dy);
-          dx /= len; dy /= len;
-          player.aimAngle = Math.atan2(dy, dx);
-          const spd = dashActive > 0 ? player.speed * 2.5 : player.speed;
-          player.x += dx * spd;
-          player.y += dy * spd;
+      if (statusState === 'playing') {
+        let moveDir = 0;
+        if (keys['arrowleft'] || keys['a']) moveDir -= 1;
+        if (keys['arrowright'] || keys['d']) moveDir += 1;
+
+        if (moveDir !== 0) {
+          player.facing = moveDir;
+          player.x += moveDir * 4.4;
           player.x = Math.max(26, Math.min(canvas.width - 26, player.x));
-          player.y = Math.max(26, Math.min(canvas.height - 26, player.y));
-          checkCorePickup();
         }
 
-        // Update lasers
-        for (let i = lasers.length - 1; i >= 0; i--) {
-          const l = lasers[i];
-          l.x += l.vx;
-          l.y += l.vy;
-          l.life--;
-          if (l.life <= 0 || l.x < 0 || l.x > canvas.width || l.y < 0 || l.y > canvas.height) {
-            lasers.splice(i, 1);
+        const prevY = player.y;
+        player.vy += 0.56; // gravity
+        player.y += player.vy;
+        player.onGround = false;
+
+        // Platform landing (moving downward)
+        if (player.vy >= 0) {
+          for (const p of PLATFORMS) {
+            const withinX = player.x + 12 > p.x && player.x - 12 < p.x + p.w;
+            if (withinX && prevY + player.r <= p.y + 6 && player.y + player.r >= p.y) {
+              player.y = p.y - player.r;
+              player.vy = 0;
+              player.onGround = true;
+            }
           }
         }
 
-        // Update enemies & laser hits
-        for (let i = enemies.length - 1; i >= 0; i--) {
-          const en = enemies[i];
-          en.x += en.vx;
-          en.y += en.vy;
-          if (en.x < 24 || en.x > canvas.width - 24) en.vx *= -1;
-          if (en.y < 24 || en.y > canvas.height - 24) en.vy *= -1;
+        // Ground landing
+        if (player.y + player.r >= GROUND_Y) {
+          player.y = GROUND_Y - player.r;
+          player.vy = 0;
+          player.onGround = true;
+        }
 
-          // Laser vs Enemy
-          let destroyed = false;
-          for (let j = lasers.length - 1; j >= 0; j--) {
-            const l = lasers[j];
-            if (Math.hypot(l.x - en.x, l.y - en.y) < en.r + 7) {
-              lasers.splice(j, 1);
-              const pts = 75 * combo;
-              score += pts;
-              combo = Math.min(5, combo + 1);
-              addPopup(en.x, en.y, `+${pts}`, '#34d399');
-              addBurst(en.x, en.y, '#fb7185', 14);
-              playTone(260, 0.1, 'sawtooth', 0.04);
-              updateHud();
+        // Hit ? blocks from below (Mario style)
+        for (const qb of qBlocks) {
+          const hitX = Math.abs(player.x - (qb.x + qb.size / 2)) < qb.size / 2 + 12;
+          const hitY = player.y - player.r <= qb.y + qb.size && player.y - player.r >= qb.y + qb.size - 14;
+          if (player.vy < 0 && hitX && hitY) {
+            player.vy = 1.5;
+            qb.bounce = 8;
+            qb.hit = true;
+            addBurst(qb.x + qb.size / 2, qb.y, '#fbbf24', 10);
+            playNote(784, 0.08, 'triangle', 0.045);
+            unlockModule(qb.modId, qb.x + qb.size / 2, qb.y, 150);
+          }
+        }
 
-              // Respawn another bug after brief delay
-              enemies.splice(i, 1);
-              setTimeout(() => {
-                if (statusState === 'playing' && enemies.length < 4) {
-                  enemies.push({
-                    x: 180 + Math.random() * 460,
-                    y: 70 + Math.random() * 360,
-                    r: 16,
-                    vx: (Math.random() > 0.5 ? 1 : -1) * (2.0 + Math.random() * 0.8),
-                    vy: (Math.random() > 0.5 ? 1 : -1) * (1.6 + Math.random() * 0.8),
-                    hp: 1
-                  });
-                }
-              }, 1100);
-              destroyed = true;
+        // Lightstick beams
+        for (let i = beams.length - 1; i >= 0; i--) {
+          const bm = beams[i];
+          bm.x += bm.vx;
+          bm.life--;
+
+          // Beam vs ? Block
+          for (const qb of qBlocks) {
+            if (bm.x > qb.x && bm.x < qb.x + qb.size && bm.y > qb.y && bm.y < qb.y + qb.size) {
+              qb.bounce = 8;
+              qb.hit = true;
+              addBurst(qb.x + qb.size / 2, qb.y + qb.size / 2, '#ff77ba', 12);
+              unlockModule(qb.modId, qb.x + qb.size / 2, qb.y, 150);
+              bm.life = 0;
               break;
             }
           }
-          if (destroyed) continue;
 
-          // Player vs Enemy
-          if (invuln <= 0 && Math.hypot(player.x - en.x, player.y - en.y) < player.r + en.r - 2) {
-            hp -= 1;
-            combo = 1;
-            invuln = 80;
-            shake = 10;
-            addBurst(player.x, player.y, '#fb7185', 16);
-            addPopup(player.x, player.y - 18, '-1 HP', '#fb7185');
-            playTone(150, 0.16, 'sawtooth', 0.06);
-            if (hp <= 0) statusState = 'lose';
-            updateHud();
-            renderInspector();
+          if (bm.life <= 0 || bm.x < 0 || bm.x > canvas.width) {
+            beams.splice(i, 1);
+          }
+        }
+
+        // Hater enemies
+        for (let i = enemies.length - 1; i >= 0; i--) {
+          const en = enemies[i];
+          en.x += en.vx;
+          if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+
+          // Beam vs Hater
+          let defeated = false;
+          for (let j = beams.length - 1; j >= 0; j--) {
+            const bm = beams[j];
+            if (Math.hypot(bm.x - en.x, bm.y - en.y) < en.r + 8) {
+              beams.splice(j, 1);
+              koCount += 1;
+              addBurst(en.x, en.y, '#ff2e93', 18);
+              playNote(392, 0.11, 'triangle', 0.055);
+              enemies.splice(i, 1);
+
+              const nextLocked = INFO_MODULES.find(m => !unlockedSet.has(m.id));
+              if (nextLocked) {
+                unlockModule(nextLocked.id, en.x, en.y, 200);
+              } else {
+                score += 200;
+                addPopup(en.x, en.y - 16, '+200 HATER KO!', '#34d399');
+                if (unlockedSet.size === INFO_MODULES.length && enemies.length === 0) {
+                  statusState = 'win';
+                  score += hp * 100;
+                }
+                updateHud();
+                renderInspector();
+              }
+              defeated = true;
+              break;
+            }
+          }
+          if (defeated) continue;
+
+          // Mario stomp on top of Hater OR damage
+          const dist = Math.hypot(player.x - en.x, player.y - en.y);
+          if (dist < player.r + en.r - 2) {
+            if (player.vy > 0 && player.y < en.y - 6) {
+              player.vy = -8.5;
+              koCount += 1;
+              addBurst(en.x, en.y, '#fbbf24', 16);
+              enemies.splice(i, 1);
+              const nextLocked = INFO_MODULES.find(m => !unlockedSet.has(m.id));
+              if (nextLocked) {
+                unlockModule(nextLocked.id, en.x, en.y, 200);
+              } else {
+                score += 200;
+                addPopup(en.x, en.y - 16, '+200 STOMP KO!', '#fbbf24');
+                updateHud();
+              }
+            } else if (invuln <= 0) {
+              hp -= 1;
+              invuln = 80;
+              shake = 10;
+              addBurst(player.x, player.y, '#fb7185', 16);
+              addPopup(player.x, player.y - 16, '-1 HP', '#fb7185');
+              playNote(150, 0.16, 'sawtooth', 0.06);
+              if (hp <= 0) statusState = 'lose';
+              updateHud();
+              renderInspector();
+            }
           }
         }
       }
@@ -840,6 +911,25 @@
       }
     }
 
+    function drawLightstick(x, y, facing) {
+      ctx.save();
+      ctx.translate(x, y - 2);
+      ctx.scale(facing, 1);
+
+      ctx.fillStyle = '#241830';
+      ctx.fillRect(10, -2.5, 13, 5);
+
+      ctx.beginPath();
+      ctx.arc(26, 0, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ff2e93';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffd6eb';
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
     function draw() {
       ctx.save();
       if (shake > 0) {
@@ -847,87 +937,92 @@
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Circuit / grid background
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.06)';
+      // Subtle stage grid
+      ctx.strokeStyle = 'rgba(255, 46, 147, 0.07)';
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 41) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, GROUND_Y); ctx.stroke();
       }
-      for (let y = 0; y < canvas.height; y += 41) {
+      for (let y = 0; y < GROUND_Y; y += 41) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      // Resume Cores
-      for (const c of CORES) {
-        const isUnl = unlockedSet.has(c.id);
-        const isAct = c.id === activeId;
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, isAct ? 26 : 22, 0, Math.PI * 2);
-        ctx.fillStyle = isUnl ? `${c.color}30` : 'rgba(15, 23, 42, 0.92)';
-        ctx.fill();
-        ctx.lineWidth = isAct ? 3 : 2;
-        ctx.strokeStyle = c.color;
-        ctx.stroke();
+      // Ground
+      ctx.fillStyle = '#2a1138';
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.fillStyle = '#ff2e93';
+      ctx.fillRect(0, GROUND_Y, canvas.width, 4);
 
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 11px system-ui, sans-serif';
+      // Platforms
+      for (const p of PLATFORMS) {
+        ctx.fillStyle = '#38184a';
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        ctx.strokeStyle = '#ff77ba';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(p.x, p.y, p.w, p.h);
+      }
+
+      // ? Blocks
+      for (const qb of qBlocks) {
+        const offsetY = qb.bounce > 0 ? -4 : 0;
+        ctx.fillStyle = qb.hit ? '#4b3b5c' : '#fbbf24';
+        ctx.fillRect(qb.x, qb.y + offsetY, qb.size, qb.size);
+        ctx.strokeStyle = '#fff3c4';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(qb.x, qb.y + offsetY, qb.size, qb.size);
+
+        ctx.fillStyle = qb.hit ? '#cbd5e1' : '#1b0d24';
+        ctx.font = 'bold 16px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(isUnl ? '✦' : 'CORE', c.x, c.y);
-
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '11px system-ui, sans-serif';
-        ctx.fillText(c.tab, c.x, c.y + 35);
+        ctx.fillText(qb.hit ? '♥' : '?', qb.x + qb.size / 2, qb.y + offsetY + qb.size / 2 + 1);
       }
 
-      // Lasers
-      for (const l of lasers) {
+      // Lightstick beams
+      for (const bm of beams) {
         ctx.beginPath();
-        ctx.arc(l.x, l.y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fbbf24';
+        ctx.arc(bm.x, bm.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff77ba';
         ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
       }
 
-      // Glitch enemies
+      // HATER enemies
       for (const en of enemies) {
         ctx.beginPath();
         ctx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(251, 113, 133, 0.24)';
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.25)';
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = '#fb7185';
         ctx.stroke();
 
         ctx.fillStyle = '#ffe4e6';
-        ctx.font = 'bold 9.5px system-ui, sans-serif';
+        ctx.font = 'bold 9px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('GLITCH', en.x, en.y);
+        ctx.fillText('HATER', en.x, en.y);
       }
 
-      // Player ship/avatar
+      // Player + Lightstick
       if (invuln <= 0 || Math.floor(invuln / 5) % 2 === 0) {
+        drawLightstick(player.x, player.y, player.facing);
+
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-        ctx.fillStyle = '#22d3ee';
+        ctx.fillStyle = '#ff2e93';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
 
-        ctx.fillStyle = '#04101d';
-        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.fillStyle = '#09050c';
+        ctx.font = 'bold 10.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('MR', player.x, player.y);
-
-        // Aim pointer
-        const px = player.x + Math.cos(player.aimAngle) * (player.r + 7);
-        const py = player.y + Math.sin(player.aimAngle) * (player.r + 7);
-        ctx.beginPath();
-        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fill();
+        ctx.fillText('BP', player.x, player.y);
       }
 
       // Particles
@@ -940,9 +1035,9 @@
       }
       ctx.globalAlpha = 1;
 
-      // Floating popups
+      // Popups
       for (const pop of popups) {
-        ctx.globalAlpha = Math.max(0, pop.life / 42);
+        ctx.globalAlpha = Math.max(0, pop.life / 48);
         ctx.fillStyle = pop.color;
         ctx.font = 'bold 12px system-ui, sans-serif';
         ctx.textAlign = 'center';
