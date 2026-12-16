@@ -248,7 +248,6 @@
       }
     ];
 
-    // Brick platform row like the image's brick + ? block strip
     const brickRow = [
       { x: 137, y: 246, w: 38, h: 38 },
       { x: 213, y: 246, w: 38, h: 38 },
@@ -261,7 +260,6 @@
       { x: 577, y: 246, w: 38, h: 38 }
     ];
 
-    // Floating coins like the image
     const coinsList = [
       { x: 155, y: 132, collected: false, phase: 0 },
       { x: 195, y: 112, collected: false, phase: 1.1 },
@@ -270,7 +268,6 @@
       { x: 495, y: 108, collected: false, phase: 1.8 }
     ];
 
-    // Pipes with Piranha Plant on left pipe and Goomba on right pipe (inspired by image)
     const leftPipe = { x: 78, y: 298, w: 54, h: 70 };
     const rightPipe = { x: 642, y: 308, w: 54, h: 60 };
 
@@ -409,7 +406,6 @@
       const leftEdge = player.x - player.w * 0.42;
       const rightEdge = player.x + player.w * 0.42;
 
-      // Block collisions (top landing & bottom headbutt)
       const allBlocks = [...brickRow, ...infoBlocks];
       for (const blk of allBlocks) {
         const horizOverlap = rightEdge > blk.x && leftEdge < blk.x + blk.w;
@@ -445,7 +441,6 @@
         }
       }
 
-      // Coin pickup
       for (const c of coinsList) {
         if (c.collected) continue;
         const dist = Math.hypot(player.x - c.x, (player.y - player.h * 0.5) - c.y);
@@ -457,7 +452,6 @@
         }
       }
 
-      // Chill Goomba patrol & stomp
       if (goomba.stompedTimer > 0) {
         goomba.stompedTimer--;
       } else {
@@ -474,7 +468,6 @@
         }
       }
 
-      // Ground collision
       if (player.y >= groundY) {
         player.y = groundY;
         player.vy = 0;
@@ -491,7 +484,6 @@
     }
 
     function drawBackgroundScenery() {
-      // BLACKPINK sky gradient
       const sky = ctx.createLinearGradient(0, 0, 0, groundY);
       sky.addColorStop(0, "#1c081d");
       sky.addColorStop(0.55, "#431039");
@@ -499,7 +491,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, groundY);
 
-      // Soft pink clouds like top of image
       const drawCloud = (cx, cy, scale) => {
         ctx.fillStyle = "rgba(255, 182, 222, 0.24)";
         ctx.beginPath();
@@ -512,14 +503,12 @@
       drawCloud(370, 52, 1.15);
       drawCloud(585, 68, 0.95);
 
-      // Golden/pink scalloped hills & lush foliage inspired by the image
       ctx.fillStyle = "rgba(244, 114, 182, 0.22)";
       ctx.beginPath();
       ctx.arc(165, groundY, 92, Math.PI, 0);
       ctx.arc(445, groundY, 118, Math.PI, 0);
       ctx.fill();
 
-      // Foliage bushes along horizon
       ctx.fillStyle = "#290d27";
       for (let bx = 0; bx <= canvas.width; bx += 42) {
         ctx.beginPath();
@@ -527,7 +516,6 @@
         ctx.fill();
       }
 
-      // Wooden/black fence like bottom-left of image
       ctx.strokeStyle = "#f472b6";
       ctx.lineWidth = 2;
       for (let fx = 12; fx <= 58; fx += 14) {
@@ -552,7 +540,6 @@
         ctx.lineTo(pipe.x + pipe.w / 2, stemTop);
         ctx.stroke();
 
-        // Pink/black spotted Piranha head
         ctx.fillStyle = "#ff2e93";
         ctx.beginPath();
         ctx.arc(pipe.x + pipe.w / 2, stemTop - 10, 14, 0, Math.PI * 2);
@@ -564,12 +551,10 @@
         ctx.arc(pipe.x + pipe.w / 2 + 5, stemTop - 9, 2.5, 0, Math.PI * 2);
         ctx.fill();
 
-        // Mouth opening
         ctx.fillStyle = "#120612";
         ctx.fillRect(pipe.x + pipe.w / 2 - 9, stemTop - 4 + chomp * 0.3, 18, 5);
       }
 
-      // Pipe body (BLACKPINK dark plum + pink rim)
       ctx.fillStyle = "#260d29";
       ctx.strokeStyle = "#ff2e93";
       ctx.lineWidth = 2;
@@ -582,7 +567,6 @@
     }
 
     function drawStageObjects() {
-      // Floating spinning coins
       for (const c of coinsList) {
         if (c.collected) continue;
         const scaleX = Math.max(0.25, Math.abs(Math.cos(animTime + c.phase)));
@@ -603,7 +587,6 @@
         ctx.restore();
       }
 
-      // Brick blocks
       for (const br of brickRow) {
         ctx.fillStyle = "#230f29";
         ctx.strokeStyle = "#f472b6";
@@ -620,7 +603,6 @@
         ctx.stroke();
       }
 
-      // Info `?` blocks
       for (const b of infoBlocks) {
         const oy = -b.bounce;
         ctx.fillStyle = b.hit ? "#2d1638" : "#ff2e93";
@@ -641,7 +623,6 @@
       drawPipeAndPiranha(leftPipe, true);
       drawPipeAndPiranha(rightPipe, false);
 
-      // Goomba
       ctx.save();
       ctx.translate(goomba.x, goomba.y);
       if (goomba.stompedTimer > 0) {
@@ -670,13 +651,11 @@
       }
       ctx.restore();
 
-      // Ground
       ctx.fillStyle = "#120714";
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
       ctx.fillStyle = "#ff2e93";
       ctx.fillRect(0, groundY, canvas.width, 6);
 
-      // Floating popups
       for (const p of popups) {
         ctx.fillStyle = "#ff85c2";
         ctx.font = "bold 12px system-ui, sans-serif";
@@ -691,13 +670,11 @@
       ctx.save();
       ctx.translate(player.x, player.y);
 
-      // Long dark hair
       ctx.fillStyle = "#140f19";
       ctx.beginPath();
       ctx.roundRect(-12, -37, 24, 24, 9);
       ctx.fill();
 
-      // Legs
       ctx.strokeStyle = "#ff2e93";
       ctx.lineWidth = 4;
       ctx.lineCap = "round";
@@ -708,7 +685,6 @@
       ctx.lineTo(4 + stride * 0.5, -1);
       ctx.stroke();
 
-      // BLACKPINK outfit
       ctx.fillStyle = "#0b070e";
       ctx.strokeStyle = "#ff69b4";
       ctx.lineWidth = 1.6;
@@ -717,13 +693,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Head
       ctx.fillStyle = "#f4c7a1";
       ctx.beginPath();
       ctx.arc(0, -29, 9.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // BLACKPINK Mario Cap
       ctx.fillStyle = "#ff2e93";
       ctx.beginPath();
       ctx.arc(0, -31, 10, Math.PI, Math.PI * 2);
@@ -733,7 +707,6 @@
       const vx = player.facing === 1 ? 0 : -11;
       ctx.fillRect(vx, -32, 11, 4);
 
-      // Eyes & glasses
       const eo = player.facing * 1.4;
       ctx.fillStyle = "#09060c";
       ctx.beginPath();
@@ -746,7 +719,6 @@
       ctx.strokeRect(-6 + eo, -31, 5, 4.5);
       ctx.strokeRect(1 + eo, -31, 5, 4.5);
 
-      // Floating name tag
       ctx.fillStyle = "rgba(11, 7, 14, 0.85)";
       ctx.beginPath();
       ctx.roundRect(-25, -54, 50, 13, 6);
