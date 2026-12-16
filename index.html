@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super Maribel — BLACKPINK World</title>
+  <title>MARIBEL // NEON CORE</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #4a0d30, #09060c 74%);
+      background: radial-gradient(circle at 50% 0%, #3b0927, #060409 72%);
       color: #fdf2f8;
       min-height: 100vh;
       padding: 18px 14px 56px;
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
     .hud {
@@ -23,44 +23,45 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(22, 12, 27, 0.94);
-      border: 1.5px solid rgba(255, 46, 147, 0.5);
+      background: rgba(18, 9, 24, 0.95);
+      border: 1.5px solid rgba(255, 46, 147, 0.55);
       border-radius: 18px;
       padding: 13px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(255, 46, 147, 0.16);
+      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.18);
     }
     .stats {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
       font-size: 0.92rem;
+      letter-spacing: 0.02em;
     }
     .stats strong {
-      color: #ff69b4;
+      color: #ff5ca8;
     }
     .btn {
-      background: linear-gradient(135deg, #ff2e93, #db2777);
+      background: linear-gradient(135deg, #ff2e93, #c026d3);
       color: #fff;
       border: none;
       padding: 9px 15px;
       border-radius: 10px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn.dark {
-      background: #1d1224;
-      border: 1px solid rgba(244, 114, 182, 0.38);
+    .btn.ghost {
+      background: #190e22;
+      border: 1px solid rgba(255, 105, 180, 0.4);
       color: #fbcfe8;
     }
     .grid {
       display: grid;
-      grid-template-columns: 1.42fr 0.92fr;
+      grid-template-columns: 1.44fr 0.92fr;
       gap: 18px;
       align-items: start;
     }
-    .stage-panel, .info-panel {
-      background: rgba(19, 10, 24, 0.94);
+    .arena, .intel {
+      background: rgba(15, 8, 20, 0.95);
       border: 1.5px solid rgba(255, 46, 147, 0.38);
       border-radius: 20px;
       padding: 15px;
@@ -69,46 +70,60 @@
       display: block;
       width: 100%;
       height: 430px;
+      background: #07050c;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 105, 180, 0.4);
+      border: 1.5px solid rgba(255, 105, 180, 0.42);
       touch-action: none;
     }
-    .controls {
+    .pad {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-top: 12px;
     }
-    .move-group {
+    .group {
       display: flex;
       gap: 8px;
     }
-    .m-btn {
-      min-width: 56px;
+    .p-btn {
+      min-width: 54px;
       height: 46px;
       border-radius: 12px;
       border: 1px solid rgba(255, 105, 180, 0.42);
-      background: #23122d;
+      background: #20102a;
       color: #fdf2f8;
-      font-size: 1rem;
       font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
     }
-    .m-btn:active {
+    .p-btn:active {
       background: #ff2e93;
-      color: #09060c;
+      color: #07050c;
     }
-    .j-btn {
-      padding: 0 22px;
+    .act-btn {
+      padding: 0 16px;
       height: 46px;
       border-radius: 12px;
       border: none;
-      background: linear-gradient(135deg, #ff2e93, #f472b6);
-      color: #09060c;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
+    }
+    .jump-b {
+      background: linear-gradient(135deg, #ff2e93, #f472b6);
+      color: #07050c;
+    }
+    .dash-b {
+      background: #1d0e28;
+      color: #fbcfe8;
+      border: 1.5px solid #f472b6;
+    }
+    .zap-b {
+      background: #130819;
+      color: #ff5ca8;
+      border: 1.5px solid #ff2e93;
     }
     .tip {
       margin-top: 10px;
@@ -116,12 +131,12 @@
       color: #f9a8d4;
       text-align: center;
     }
-    .info-panel h2 {
+    .intel h2 {
       font-size: 1.12rem;
-      color: #ff69b4;
+      color: #ff5ca8;
       margin-bottom: 4px;
     }
-    .info-sub {
+    .intel-sub {
       font-size: 0.84rem;
       color: #e9d5ff;
       margin-bottom: 12px;
@@ -132,7 +147,7 @@
       gap: 10px;
     }
     .i-card {
-      background: #1b1024;
+      background: #180d21;
       border: 1px dashed rgba(244, 114, 182, 0.35);
       border-radius: 14px;
       padding: 11px 13px;
@@ -142,12 +157,12 @@
     .i-card.unlocked {
       border-style: solid;
       border-color: #ff2e93;
-      background: rgba(255, 46, 147, 0.15);
+      background: rgba(255, 46, 147, 0.16);
       color: #fdf2f8;
     }
     .i-card strong {
       display: block;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       margin-bottom: 3px;
       color: #ff85c2;
     }
@@ -162,515 +177,558 @@
   <div class="wrap">
     <div class="hud">
       <div class="stats">
-        <div><strong>WORLD:</strong> BLACKPINK 1-1</div>
-        <div><strong>INFO UNLOCKED:</strong> <span id="unlockedCount">0</span> / 5</div>
-        <div><strong>COINS:</strong> <span id="coinCount">0</span></div>
+        <div><strong>HP:</strong> <span id="hpDisplay">♥♥♥</span></div>
+        <div><strong>UNLOCKED:</strong> <span id="unlockedCount">0</span> / 5</div>
+        <div><strong>COMBO PTS:</strong> <span id="scoreVal">0</span></div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn dark" onclick="unlockAll()">Show All Info</button>
-        <button class="btn" onclick="resetWorld()">Restart Level</button>
+        <button class="btn ghost" onclick="unlockAll()">Show All Info</button>
+        <button class="btn" onclick="resetGame()">Restart Run</button>
       </div>
     </div>
 
     <div class="grid">
-      <div class="stage-panel">
-        <canvas id="gameCanvas" width="720" height="430"></canvas>
+      <div class="arena">
+        <canvas id="arenaCanvas" width="720" height="430"></canvas>
 
-        <div class="controls">
-          <div class="move-group">
-            <button class="m-btn" onpointerdown="setMove('left',true)" onpointerup="setMove('left',false)" onpointerleave="setMove('left',false)">←</button>
-            <button class="m-btn" onpointerdown="setMove('right',true)" onpointerup="setMove('right',false)" onpointerleave="setMove('right',false)">→</button>
+        <div class="pad">
+          <div class="group">
+            <button class="p-btn" onpointerdown="setDir('left',true)" onpointerup="setDir('left',false)" onpointerleave="setDir('left',false)">←</button>
+            <button class="p-btn" onpointerdown="setDir('right',true)" onpointerup="setDir('right',false)" onpointerleave="setDir('right',false)">→</button>
           </div>
-          <button class="j-btn" onpointerdown="doJump()">JUMP ▲</button>
+          <div class="group">
+            <button class="act-btn jump-b" onpointerdown="jump()">JUMP ▲</button>
+            <button class="act-btn dash-b" onpointerdown="doDash()">DASH »</button>
+            <button class="act-btn zap-b" onpointerdown="fireSlash()">PULSE ⚡</button>
+          </div>
         </div>
 
         <p class="tip">
-          Lakad: <strong>← / →</strong> o <strong>A / D</strong> • Talon: <strong>Space / W / ↑</strong> — I-bump ang mga <strong>PINK `?` BLOCK</strong> sa brick platform para lumabas ang info mo!
+          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Pulse: <strong>J / X / Enter</strong> • Respawn if KO: <strong>R</strong>
         </p>
       </div>
 
-      <div class="info-panel">
-        <h2>Unlocked Info (BLACKPINK Edition)</h2>
-        <p class="info-sub">Tumalon at tamaan ang mga `?` block para lumabas ang impormasyon mo.</p>
-        <div class="cards" id="infoCards"></div>
+      <div class="intel">
+        <h2>Unlocked Info</h2>
+        <p class="intel-sub">Tamaan o i-pulse ang mga NODE target para lumabas ang info mo. Iwasan ang mga HAZARD!</p>
+        <div class="cards" id="intelCards"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("gameCanvas");
+    const canvas = document.getElementById("arenaCanvas");
     const ctx = canvas.getContext("2d");
 
     const groundY = 368;
-    const gravity = 0.56;
-    const jumpVel = -12.3;
+    const gravity = 0.62;
+    const jumpPower = -13;
+    const maxHp = 3;
 
-    const infoBlocks = [
+    const initialNodes = [
       {
-        id: "profile",
-        tag: "BLOCK 1 • PROFILE & CAMPUS",
+        id: "identity",
+        tag: "NODE 01 • IDENTITY & CAMPUS",
         title: "Maribel R. Ramosa — BS CpE",
-        x: 175, y: 246, w: 38, h: 38,
-        hit: false, bounce: 0,
+        x: 180, y: 278, w: 50, h: 38, vx: 1.5,
         text: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); SHS at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
       },
       {
         id: "ojt",
-        tag: "BLOCK 2 • OJT INTERNSHIP",
+        tag: "NODE 02 • OJT INTERNSHIP",
         title: "Oneworld Alliance Logistics Corp.",
-        x: 285, y: 194, w: 38, h: 38,
-        hit: false, bounce: 0,
+        x: 315, y: 205, w: 50, h: 38, vx: -1.7,
         text: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
       },
       {
         id: "hardware",
-        tag: "BLOCK 3 • HARDWARE & CIRCUITS",
+        tag: "NODE 03 • HARDWARE & CIRCUITS",
         title: "Arduino Fire Alarm & Rectifier",
-        x: 395, y: 246, w: 38, h: 38,
-        hit: false, bounce: 0,
+        x: 450, y: 278, w: 50, h: 38, vx: 1.8,
         text: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
       },
       {
         id: "software",
-        tag: "BLOCK 4 • SOFTWARE PROJECTS",
+        tag: "NODE 04 • SOFTWARE PROJECTS",
         title: "Numerical Methods & OS",
-        x: 505, y: 194, w: 38, h: 38,
-        hit: false, bounce: 0,
+        x: 565, y: 205, w: 50, h: 38, vx: -1.9,
         text: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation)."
       },
       {
         id: "skillsRef",
-        tag: "BLOCK 5 • SKILLS & REFERENCE",
+        tag: "NODE 05 • SKILLS & REFERENCE",
         title: "Competencies & Reference",
-        x: 615, y: 246, w: 38, h: 38,
-        hit: false, bounce: 0,
+        x: 645, y: 312, w: 50, h: 38, vx: 1.6,
         text: "Competencies: Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn. Reference: Kenneth E. Abaja (College Instructor)."
       }
     ];
 
-    const brickRow = [
-      { x: 137, y: 246, w: 38, h: 38 },
-      { x: 213, y: 246, w: 38, h: 38 },
-      { x: 247, y: 194, w: 38, h: 38 },
-      { x: 323, y: 194, w: 38, h: 38 },
-      { x: 357, y: 246, w: 38, h: 38 },
-      { x: 433, y: 246, w: 38, h: 38 },
-      { x: 467, y: 194, w: 38, h: 38 },
-      { x: 543, y: 194, w: 38, h: 38 },
-      { x: 577, y: 246, w: 38, h: 38 }
+    const initialHazards = [
+      { x: 250, y: groundY - 22, w: 28, h: 22, vx: -2.2, minX: 120, maxX: 670, flying: false },
+      { x: 520, y: 255, w: 32, h: 24, vx: 2.5, minX: 160, maxX: 660, flying: true }
     ];
 
-    const coinsList = [
-      { x: 155, y: 132, collected: false, phase: 0 },
-      { x: 195, y: 112, collected: false, phase: 1.1 },
-      { x: 235, y: 132, collected: false, phase: 2.2 },
-      { x: 455, y: 126, collected: false, phase: 0.7 },
-      { x: 495, y: 108, collected: false, phase: 1.8 }
-    ];
-
-    const leftPipe = { x: 78, y: 298, w: 54, h: 70 };
-    const rightPipe = { x: 642, y: 308, w: 54, h: 60 };
-
-    const goomba = {
-      x: 420,
-      y: groundY,
-      w: 28,
-      h: 26,
-      vx: 1.15,
-      minX: 220,
-      maxX: 615,
-      stompedTimer: 0
-    };
+    let nodes = initialNodes.map((n) => ({ ...n, destroyed: false }));
+    let hazards = initialHazards.map((h) => ({ ...h }));
 
     const player = {
-      x: 44,
+      x: 68,
       y: groundY,
-      w: 26,
-      h: 40,
       vx: 0,
       vy: 0,
-      speed: 4.2,
+      speed: 5.1,
       onGround: true,
       facing: 1,
-      walkPhase: 0
+      walkPhase: 0,
+      dashTimer: 0,
+      dashCooldown: 0,
+      invulnTimer: 0,
+      hp: maxHp,
+      dead: false,
+      trail: []
     };
 
-    const moveState = { left: false, right: false };
-    let coinScore = 0;
+    const dirState = { left: false, right: false };
+    let pulses = [];
+    let shockwaves = [];
+    let sparks = [];
     let popups = [];
-    let animTime = 0;
+    let score = 0;
+    let tick = 0;
+    let flashAlpha = 0;
 
-    function setMove(dir, val) {
-      moveState[dir] = val;
+    function updateHpHud() {
+      const alive = "♥".repeat(Math.max(0, player.hp));
+      const lost = "♡".repeat(Math.max(0, maxHp - player.hp));
+      document.getElementById("hpDisplay").textContent = (alive + lost) || "KO";
     }
 
-    function doJump() {
+    function setDir(d, val) {
+      dirState[d] = val;
+    }
+
+    function jump() {
+      if (player.dead) return;
       if (player.onGround) {
-        player.vy = jumpVel;
+        player.vy = jumpPower;
         player.onGround = false;
       }
     }
 
+    function doDash() {
+      if (player.dead || player.dashCooldown > 0) return;
+      player.dashTimer = 11;
+      player.dashCooldown = 28;
+      player.invulnTimer = Math.max(player.invulnTimer, 15);
+      player.vy = 0;
+      shockwaves.push({ x: player.x, y: player.y - 20, r: 8, alpha: 0.85 });
+    }
+
+    function fireSlash() {
+      if (player.dead) return;
+      pulses.push({
+        x: player.x + player.facing * 20,
+        y: player.y - 22,
+        vx: player.facing * 12,
+        life: 50
+      });
+      shockwaves.push({ x: player.x + player.facing * 12, y: player.y - 22, r: 6, alpha: 0.7 });
+    }
+
+    function respawnPlayer() {
+      player.x = 68;
+      player.y = groundY;
+      player.vx = 0;
+      player.vy = 0;
+      player.onGround = true;
+      player.facing = 1;
+      player.dashTimer = 0;
+      player.dashCooldown = 0;
+      player.invulnTimer = 45;
+      player.hp = maxHp;
+      player.dead = false;
+      player.trail = [];
+      updateHpHud();
+    }
+
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
-      if (e.key === "ArrowLeft" || k === "a") moveState.left = true;
-      if (e.key === "ArrowRight" || k === "d") moveState.right = true;
+      if (player.dead && k === "r") {
+        e.preventDefault();
+        respawnPlayer();
+        return;
+      }
+      if (e.key === "ArrowLeft" || k === "a") dirState.left = true;
+      if (e.key === "ArrowRight" || k === "d") dirState.right = true;
       if (e.key === " " || e.key === "ArrowUp" || k === "w") {
         e.preventDefault();
-        doJump();
+        jump();
+      }
+      if (e.key === "Shift" || k === "k") {
+        e.preventDefault();
+        doDash();
+      }
+      if (k === "j" || k === "x" || e.key === "Enter") {
+        e.preventDefault();
+        fireSlash();
       }
     });
 
     window.addEventListener("keyup", (e) => {
       const k = e.key.toLowerCase();
-      if (e.key === "ArrowLeft" || k === "a") moveState.left = false;
-      if (e.key === "ArrowRight" || k === "d") moveState.right = false;
+      if (e.key === "ArrowLeft" || k === "a") dirState.left = false;
+      if (e.key === "ArrowRight" || k === "d") dirState.right = false;
     });
 
-    function renderCards() {
-      const wrap = document.getElementById("infoCards");
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!player.dead) return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      if (cx >= canvas.width / 2 - 80 && cx <= canvas.width / 2 + 80 && cy >= 235 && cy <= 278) {
+        respawnPlayer();
+      }
+    });
+
+    function renderIntel() {
+      const wrap = document.getElementById("intelCards");
       wrap.innerHTML = "";
       let count = 0;
-      infoBlocks.forEach((b) => {
-        if (b.hit) count++;
+      nodes.forEach((n, idx) => {
+        if (n.destroyed) count++;
         const div = document.createElement("div");
-        div.className = "i-card" + (b.hit ? " unlocked" : "");
-        div.innerHTML = b.hit
-          ? `<strong>${b.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${b.title}</div>${b.text}`
-          : `<strong>${b.tag}</strong>Tumalon at i-bump ang pink <em>?</em> block para lumabas ang info.`;
+        div.className = "i-card" + (n.destroyed ? " unlocked" : "");
+        div.innerHTML = n.destroyed
+          ? `<strong>${n.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${n.title}</div>${n.text}`
+          : `<strong>${n.tag}</strong>Tamaan o i-pulse ang target #${idx + 1} sa arena para lumabas ang info.`;
         wrap.appendChild(div);
       });
       document.getElementById("unlockedCount").textContent = count;
     }
 
     function unlockAll() {
-      infoBlocks.forEach((b) => {
-        if (!b.hit) {
-          b.hit = true;
-          coinScore += 1;
+      nodes.forEach((n) => {
+        if (!n.destroyed) {
+          n.destroyed = true;
+          score += 150;
         }
       });
-      document.getElementById("coinCount").textContent = coinScore;
-      renderCards();
+      document.getElementById("scoreVal").textContent = score;
+      renderIntel();
     }
 
-    function resetWorld() {
-      player.x = 44;
-      player.y = groundY;
-      player.vx = 0;
-      player.vy = 0;
-      player.onGround = true;
-      player.facing = 1;
-      coinScore = 0;
+    function resetGame() {
+      nodes = initialNodes.map((n) => ({ ...n, destroyed: false }));
+      hazards = initialHazards.map((h) => ({ ...h }));
+      pulses = [];
+      shockwaves = [];
+      sparks = [];
       popups = [];
-      goomba.x = 420;
-      goomba.vx = 1.15;
-      goomba.stompedTimer = 0;
-      coinsList.forEach((c) => (c.collected = false));
-      infoBlocks.forEach((b) => {
-        b.hit = false;
-        b.bounce = 0;
+      score = 0;
+      flashAlpha = 0;
+      document.getElementById("scoreVal").textContent = score;
+      respawnPlayer();
+      renderIntel();
+    }
+
+    function burstEffects(x, y) {
+      flashAlpha = 0.22;
+      shockwaves.push({ x, y, r: 10, alpha: 0.95 });
+      for (let i = 0; i < 18; i++) {
+        const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+        const spd = 2.4 + Math.random() * 5;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 28,
+          color: i % 2 === 0 ? "#ff2e93" : "#f9a8d4"
+        });
+      }
+    }
+
+    function breakNode(n) {
+      if (n.destroyed) return;
+      n.destroyed = true;
+      score += 150;
+      document.getElementById("scoreVal").textContent = score;
+      burstEffects(n.x + n.w / 2, n.y + n.h / 2);
+      popups.push({
+        x: n.x + n.w / 2,
+        y: n.y - 10,
+        label: "DATA UNLOCKED +150",
+        life: 48
       });
-      document.getElementById("coinCount").textContent = coinScore;
-      renderCards();
+      renderIntel();
+    }
+
+    function takeDamage(hx) {
+      if (player.dead || player.invulnTimer > 0) return;
+      player.hp -= 1;
+      player.invulnTimer = 50;
+      flashAlpha = 0.28;
+      updateHpHud();
+      burstEffects(player.x, player.y - 20);
+
+      if (player.hp <= 0) {
+        player.dead = true;
+        popups.push({ x: player.x, y: player.y - 45, label: "KO!", life: 60 });
+      } else {
+        player.vy = -8.5;
+        player.onGround = false;
+        player.x += player.x < hx ? -18 : 18;
+        popups.push({ x: player.x, y: player.y - 42, label: "-1 HP", life: 36 });
+      }
     }
 
     function update() {
-      animTime += 0.05;
+      tick++;
+      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.025);
 
-      player.vx = 0;
-      if (moveState.left) {
-        player.vx = -player.speed;
-        player.facing = -1;
-      }
-      if (moveState.right) {
-        player.vx = player.speed;
-        player.facing = 1;
-      }
-
-      player.x += player.vx;
-      player.x = Math.max(18, Math.min(canvas.width - 18, player.x));
-
-      if (player.vx !== 0 && player.onGround) {
-        player.walkPhase += 0.25;
-      } else if (player.onGround) {
-        player.walkPhase = 0;
+      // Move hazards even if player is KO so arena stays alive
+      for (const h of hazards) {
+        h.x += h.vx;
+        if (h.x < h.minX || h.x + h.w > h.maxX) {
+          h.vx *= -1;
+        }
       }
 
-      const prevTop = player.y - player.h;
-      const prevBottom = player.y;
+      if (!player.dead) {
+        if (player.dashCooldown > 0) player.dashCooldown--;
+        if (player.invulnTimer > 0) player.invulnTimer--;
 
-      player.vy += gravity;
-      player.y += player.vy;
+        if (player.dashTimer > 0) {
+          player.dashTimer--;
+          player.x += player.facing * 11.5;
+        } else {
+          player.vx = 0;
+          if (dirState.left) {
+            player.vx = -player.speed;
+            player.facing = -1;
+          }
+          if (dirState.right) {
+            player.vx = player.speed;
+            player.facing = 1;
+          }
+          player.x += player.vx;
+        }
 
-      const leftEdge = player.x - player.w * 0.42;
-      const rightEdge = player.x + player.w * 0.42;
+        player.x = Math.max(22, Math.min(canvas.width - 22, player.x));
 
-      const allBlocks = [...brickRow, ...infoBlocks];
-      for (const blk of allBlocks) {
-        const horizOverlap = rightEdge > blk.x && leftEdge < blk.x + blk.w;
-        if (!horizOverlap) continue;
+        if ((Math.abs(player.vx) > 0 || player.dashTimer > 0) && player.onGround) {
+          player.walkPhase += 0.36;
+        } else if (player.onGround) {
+          player.walkPhase = 0;
+        }
 
-        if (player.vy >= 0 && prevBottom <= blk.y + 6 && player.y >= blk.y) {
-          player.y = blk.y;
+        if (player.dashTimer <= 0) {
+          player.vy += gravity;
+          player.y += player.vy;
+        }
+
+        if (player.y >= groundY) {
+          player.y = groundY;
           player.vy = 0;
           player.onGround = true;
         }
 
-        const blkBottom = blk.y + blk.h;
-        const currTop = player.y - player.h;
-        if (player.vy < 0 && prevTop >= blkBottom - 6 && currTop <= blkBottom) {
-          player.y = blkBottom + player.h;
-          player.vy = 1.6;
+        if (Math.abs(player.vx) > 0 || player.dashTimer > 0 || !player.onGround) {
+          player.trail.push({
+            x: player.x,
+            y: player.y - 20,
+            alpha: player.dashTimer > 0 ? 0.7 : 0.42
+          });
+        }
 
-          if ("hit" in blk) {
-            blk.bounce = 8;
-            if (!blk.hit) {
-              blk.hit = true;
-              coinScore += 1;
-              document.getElementById("coinCount").textContent = coinScore;
-              popups.push({
-                x: blk.x + blk.w / 2,
-                y: blk.y - 8,
-                label: "INFO UNLOCKED!",
-                life: 48
-              });
-              renderCards();
-            }
+        const pLeft = player.x - 14;
+        const pRight = player.x + 14;
+        const pTop = player.y - 40;
+        const pBottom = player.y;
+
+        for (const n of nodes) {
+          if (n.destroyed) continue;
+          if (pRight > n.x && pLeft < n.x + n.w && pBottom > n.y && pTop < n.y + n.h) {
+            breakNode(n);
+            player.vy = -8.5;
+            player.onGround = false;
+          }
+        }
+
+        for (const h of hazards) {
+          const hy = h.flying ? h.y + Math.sin(tick * 0.09 + h.x) * 6 : h.y;
+          if (pRight > h.x + 3 && pLeft < h.x + h.w - 3 && pBottom > hy + 3 && pTop < hy + h.h) {
+            takeDamage(h.x + h.w / 2);
           }
         }
       }
 
-      for (const c of coinsList) {
-        if (c.collected) continue;
-        const dist = Math.hypot(player.x - c.x, (player.y - player.h * 0.5) - c.y);
-        if (dist < 24) {
-          c.collected = true;
-          coinScore += 1;
-          document.getElementById("coinCount").textContent = coinScore;
-          popups.push({ x: c.x, y: c.y - 10, label: "+1 COIN", life: 32 });
+      player.trail = player.trail
+        .map((t) => ({ ...t, alpha: t.alpha - 0.055 }))
+        .filter((t) => t.alpha > 0);
+
+      const nextPulses = [];
+      for (const p of pulses) {
+        p.x += p.vx;
+        p.life--;
+        let hit = false;
+        for (const n of nodes) {
+          if (n.destroyed) continue;
+          if (p.x + 12 > n.x && p.x - 12 < n.x + n.w && p.y + 8 > n.y && p.y - 8 < n.y + n.h) {
+            breakNode(n);
+            hit = true;
+            break;
+          }
+        }
+        if (!hit && p.life > 0 && p.x > -24 && p.x < canvas.width + 24) {
+          nextPulses.push(p);
         }
       }
+      pulses = nextPulses;
 
-      if (goomba.stompedTimer > 0) {
-        goomba.stompedTimer--;
-      } else {
-        goomba.x += goomba.vx;
-        if (goomba.x < goomba.minX || goomba.x > goomba.maxX) {
-          goomba.vx *= -1;
-        }
-        const dx = Math.abs(player.x - goomba.x);
-        if (dx < 22 && player.y <= goomba.y - goomba.h + 8 && player.y >= goomba.y - goomba.h - 14 && player.vy >= 0) {
-          goomba.stompedTimer = 90;
-          player.vy = -8.5;
-          player.onGround = false;
-          popups.push({ x: goomba.x, y: goomba.y - 26, label: "BOOP!", life: 32 });
-        }
-      }
+      shockwaves = shockwaves
+        .map((sw) => ({ ...sw, r: sw.r + 3.6, alpha: sw.alpha - 0.045 }))
+        .filter((sw) => sw.alpha > 0);
 
-      if (player.y >= groundY) {
-        player.y = groundY;
-        player.vy = 0;
-        player.onGround = true;
-      }
-
-      for (const b of infoBlocks) {
-        if (b.bounce > 0) b.bounce = Math.max(0, b.bounce - 1.2);
-      }
+      sparks = sparks
+        .map((s) => ({ ...s, x: s.x + s.vx, y: s.y + s.vy, life: s.life - 1 }))
+        .filter((s) => s.life > 0);
 
       popups = popups
-        .map((p) => ({ ...p, y: p.y - 0.85, life: p.life - 1 }))
-        .filter((p) => p.life > 0);
+        .map((pop) => ({ ...pop, y: pop.y - 0.9, life: pop.life - 1 }))
+        .filter((pop) => pop.life > 0);
     }
 
-    function drawBackgroundScenery() {
-      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-      sky.addColorStop(0, "#1c081d");
-      sky.addColorStop(0.55, "#431039");
-      sky.addColorStop(1, "#20091e");
-      ctx.fillStyle = sky;
+    function drawArena() {
+      const bg = ctx.createLinearGradient(0, 0, 0, groundY);
+      bg.addColorStop(0, "#09060e");
+      bg.addColorStop(0.55, "#260824");
+      bg.addColorStop(1, "#110514");
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, groundY);
 
-      const drawCloud = (cx, cy, scale) => {
-        ctx.fillStyle = "rgba(255, 182, 222, 0.24)";
+      ctx.strokeStyle = "rgba(255, 46, 147, 0.16)";
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 10; i++) {
+        const sx = ((tick * 7 + i * 90) % (canvas.width + 90)) - 45;
+        const sy = 42 + i * 31;
         ctx.beginPath();
-        ctx.arc(cx, cy, 18 * scale, 0, Math.PI * 2);
-        ctx.arc(cx + 16 * scale, cy - 5 * scale, 21 * scale, 0, Math.PI * 2);
-        ctx.arc(cx + 34 * scale, cy, 17 * scale, 0, Math.PI * 2);
-        ctx.fill();
-      };
-      drawCloud(110, 62, 1);
-      drawCloud(370, 52, 1.15);
-      drawCloud(585, 68, 0.95);
-
-      ctx.fillStyle = "rgba(244, 114, 182, 0.22)";
-      ctx.beginPath();
-      ctx.arc(165, groundY, 92, Math.PI, 0);
-      ctx.arc(445, groundY, 118, Math.PI, 0);
-      ctx.fill();
-
-      ctx.fillStyle = "#290d27";
-      for (let bx = 0; bx <= canvas.width; bx += 42) {
-        ctx.beginPath();
-        ctx.arc(bx, groundY - 6, 26, Math.PI, 0);
-        ctx.fill();
-      }
-
-      ctx.strokeStyle = "#f472b6";
-      ctx.lineWidth = 2;
-      for (let fx = 12; fx <= 58; fx += 14) {
-        ctx.strokeRect(fx, groundY - 26, 8, 26);
-      }
-      ctx.beginPath();
-      ctx.moveTo(10, groundY - 18);
-      ctx.lineTo(68, groundY - 18);
-      ctx.moveTo(10, groundY - 9);
-      ctx.lineTo(68, groundY - 9);
-      ctx.stroke();
-    }
-
-    function drawPipeAndPiranha(pipe, hasPiranha) {
-      if (hasPiranha) {
-        const chomp = Math.sin(animTime * 2.2) * 4;
-        const stemTop = pipe.y - 24;
-        ctx.strokeStyle = "#ff69b4";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(pipe.x + pipe.w / 2, pipe.y);
-        ctx.lineTo(pipe.x + pipe.w / 2, stemTop);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + 44, sy);
         ctx.stroke();
-
-        ctx.fillStyle = "#ff2e93";
-        ctx.beginPath();
-        ctx.arc(pipe.x + pipe.w / 2, stemTop - 10, 14, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fff1f8";
-        ctx.beginPath();
-        ctx.arc(pipe.x + pipe.w / 2 - 5, stemTop - 13, 3, 0, Math.PI * 2);
-        ctx.arc(pipe.x + pipe.w / 2 + 5, stemTop - 9, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#120612";
-        ctx.fillRect(pipe.x + pipe.w / 2 - 9, stemTop - 4 + chomp * 0.3, 18, 5);
       }
 
-      ctx.fillStyle = "#260d29";
-      ctx.strokeStyle = "#ff2e93";
-      ctx.lineWidth = 2;
-      ctx.fillRect(pipe.x + 5, pipe.y + 14, pipe.w - 10, pipe.h - 14);
-      ctx.strokeRect(pipe.x + 5, pipe.y + 14, pipe.w - 10, pipe.h - 14);
+      ctx.fillStyle = "rgba(255, 105, 180, 0.14)";
+      ctx.font = "900 36px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NEON CORE // MARIBEL", canvas.width / 2, 82);
 
-      ctx.fillStyle = "#36123b";
-      ctx.fillRect(pipe.x, pipe.y, pipe.w, 16);
-      ctx.strokeRect(pipe.x, pipe.y, pipe.w, 16);
+      ctx.fillStyle = "#0b050f";
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      ctx.fillStyle = "#ff2e93";
+      ctx.fillRect(0, groundY, canvas.width, 4);
+
+      if (flashAlpha > 0) {
+        ctx.fillStyle = `rgba(255, 46, 147, ${flashAlpha})`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
     }
 
-    function drawStageObjects() {
-      for (const c of coinsList) {
-        if (c.collected) continue;
-        const scaleX = Math.max(0.25, Math.abs(Math.cos(animTime + c.phase)));
-        const bobY = Math.sin(animTime * 1.6 + c.phase) * 3;
+    function drawNodesHazardsAndFX() {
+      for (const n of nodes) {
+        if (n.destroyed) continue;
+        const floatY = Math.sin(tick * 0.08 + n.x) * 4;
         ctx.save();
-        ctx.translate(c.x, c.y + bobY);
-        ctx.scale(scaleX, 1);
-        ctx.fillStyle = "#ff69b4";
-        ctx.strokeStyle = "#fff1f8";
-        ctx.lineWidth = 2;
+        ctx.translate(n.x, n.y + floatY);
+
+        ctx.fillStyle = "rgba(255, 46, 147, 0.25)";
+        ctx.strokeStyle = "#ff5ca8";
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 10, 13, 0, 0, Math.PI * 2);
+        ctx.roundRect(0, 0, n.w, n.h, 8);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = "#160718";
-        ctx.fillRect(-2, -7, 4, 14);
+        ctx.fillStyle = "#fdf2f8";
+        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("NODE", n.w / 2, n.h / 2);
         ctx.restore();
       }
 
-      for (const br of brickRow) {
-        ctx.fillStyle = "#230f29";
-        ctx.strokeStyle = "#f472b6";
-        ctx.lineWidth = 1.8;
+      // Hazards (red/magenta danger spikes & drones)
+      for (const h of hazards) {
+        const hy = h.flying ? h.y + Math.sin(tick * 0.09 + h.x) * 6 : h.y;
+        ctx.save();
+        ctx.translate(h.x, hy);
+
+        ctx.fillStyle = "#4c0519";
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(br.x, br.y, br.w, br.h, 5);
+        ctx.roundRect(0, 0, h.w, h.h, 6);
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(255, 182, 222, 0.35)";
-        ctx.beginPath();
-        ctx.moveTo(br.x, br.y + br.h / 2);
-        ctx.lineTo(br.x + br.w, br.y + br.h / 2);
-        ctx.stroke();
-      }
-
-      for (const b of infoBlocks) {
-        const oy = -b.bounce;
-        ctx.fillStyle = b.hit ? "#2d1638" : "#ff2e93";
-        ctx.strokeStyle = b.hit ? "#fbcfe8" : "#fff1f8";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(b.x, b.y + oy, b.w, b.h, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = b.hit ? "#f9a8d4" : "#0b060d";
-        ctx.font = "900 18px system-ui, sans-serif";
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "900 9px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(b.hit ? "✓" : "?", b.x + b.w / 2, b.y + oy + b.h / 2 + 1);
+        ctx.fillText("DMG", h.w / 2, h.h / 2 + 0.5);
+        ctx.restore();
       }
 
-      drawPipeAndPiranha(leftPipe, true);
-      drawPipeAndPiranha(rightPipe, false);
-
-      ctx.save();
-      ctx.translate(goomba.x, goomba.y);
-      if (goomba.stompedTimer > 0) {
-        ctx.fillStyle = "#f472b6";
+      for (const sw of shockwaves) {
+        ctx.strokeStyle = `rgba(255, 105, 180, ${sw.alpha})`;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.ellipse(0, -4, 15, 5, 0, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillStyle = "#d946ef";
-        ctx.beginPath();
-        ctx.arc(0, -14, 13, Math.PI, 0);
-        ctx.lineTo(14, -5);
-        ctx.lineTo(-14, -5);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#fdf2f8";
-        ctx.beginPath();
-        ctx.arc(-5, -12, 3, 0, Math.PI * 2);
-        ctx.arc(5, -12, 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#0b060d";
-        ctx.fillRect(-9, -5, 7, 5);
-        ctx.fillRect(2, -5, 7, 5);
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
       }
-      ctx.restore();
 
-      ctx.fillStyle = "#120714";
-      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-      ctx.fillStyle = "#ff2e93";
-      ctx.fillRect(0, groundY, canvas.width, 6);
+      for (const p of pulses) {
+        ctx.fillStyle = "#ff2e93";
+        ctx.strokeStyle = "#fff1f8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, 14, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
 
-      for (const p of popups) {
+      for (const s of sparks) {
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const pop of popups) {
         ctx.fillStyle = "#ff85c2";
         ctx.font = "bold 12px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(p.label, p.x, p.y);
+        ctx.fillText(pop.label, pop.x, pop.y);
       }
     }
 
-    function drawMaribelMario() {
-      const stride = !player.onGround ? 4 : Math.sin(player.walkPhase) * 4.5;
+    function drawMaribel() {
+      if (player.dead) return;
+      if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 3) % 2 === 0) return;
+
+      for (const t of player.trail) {
+        ctx.fillStyle = `rgba(255, 46, 147, ${t.alpha * 0.36})`;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const stride = !player.onGround ? 5 : Math.sin(player.walkPhase) * 5;
 
       ctx.save();
       ctx.translate(player.x, player.y);
 
-      ctx.fillStyle = "#140f19";
+      ctx.fillStyle = "#120c16";
       ctx.beginPath();
       ctx.roundRect(-12, -37, 24, 24, 9);
       ctx.fill();
@@ -685,7 +743,7 @@
       ctx.lineTo(4 + stride * 0.5, -1);
       ctx.stroke();
 
-      ctx.fillStyle = "#0b070e";
+      ctx.fillStyle = "#09060c";
       ctx.strokeStyle = "#ff69b4";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -703,12 +761,8 @@
       ctx.arc(0, -31, 10, Math.PI, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#0b070e";
-      const vx = player.facing === 1 ? 0 : -11;
-      ctx.fillRect(vx, -32, 11, 4);
-
       const eo = player.facing * 1.4;
-      ctx.fillStyle = "#09060c";
+      ctx.fillStyle = "#07050a";
       ctx.beginPath();
       ctx.arc(-3 + eo, -28.5, 1.2, 0, Math.PI * 2);
       ctx.arc(3 + eo, -28.5, 1.2, 0, Math.PI * 2);
@@ -719,7 +773,7 @@
       ctx.strokeRect(-6 + eo, -31, 5, 4.5);
       ctx.strokeRect(1 + eo, -31, 5, 4.5);
 
-      ctx.fillStyle = "rgba(11, 7, 14, 0.85)";
+      ctx.fillStyle = "rgba(9, 6, 12, 0.86)";
       ctx.beginPath();
       ctx.roundRect(-25, -54, 50, 13, 6);
       ctx.fill();
@@ -731,16 +785,44 @@
       ctx.restore();
     }
 
+    function drawKoOverlay() {
+      if (!player.dead) return;
+      ctx.fillStyle = "rgba(7, 4, 11, 0.72)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ff5ca8";
+      ctx.font = "900 34px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("YOU GOT KO'D", canvas.width / 2, 175);
+
+      ctx.fillStyle = "#fbcfe8";
+      ctx.font = "600 14px system-ui, sans-serif";
+      ctx.fillText("Na-hit ka ng DMG hazard. I-click sa ibaba o pindutin ang R para mag-respawn.", canvas.width / 2, 206);
+
+      const bx = canvas.width / 2 - 80;
+      const by = 235;
+      ctx.fillStyle = "#ff2e93";
+      ctx.beginPath();
+      ctx.roundRect(bx, by, 160, 42, 10);
+      ctx.fill();
+
+      ctx.fillStyle = "#07050c";
+      ctx.font = "900 14px system-ui, sans-serif";
+      ctx.fillText("RESPAWN (R)", canvas.width / 2, by + 26);
+    }
+
     function loop() {
       update();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawBackgroundScenery();
-      drawStageObjects();
-      drawMaribelMario();
+      drawArena();
+      drawNodesHazardsAndFX();
+      drawMaribel();
+      drawKoOverlay();
       requestAnimationFrame(loop);
     }
 
-    renderCards();
+    updateHpHud();
+    renderIntel();
     loop();
   </script>
 </body>
