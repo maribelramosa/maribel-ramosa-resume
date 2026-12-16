@@ -3,714 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Sky Meadow — Interactive Resume Game</title>
+  <title>MARIBEL R. RAMOSA // SIGNAL ROUTER</title>
   <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #162033;
+      --line: rgba(56, 189, 248, 0.24);
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --danger: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 70%);
+      color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 56px;
+      padding: 18px 14px 48px;
     }
-    .wrap {
-      max-width: 1140px;
+    .app {
+      max-width: 1180px;
       margin: 0 auto;
     }
-    .top-bar {
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+    }
+    .title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .title p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+    }
+    .metrics strong {
+      color: var(--cyan);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      color: #06101d;
+    }
+    .btn.ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .deck, .dossier {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      border-radius: 14px;
+      background: #060911;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      cursor: pointer;
+    }
+    .deck-footer {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: #1e293b;
-      border: 1px solid rgba(125, 211, 252, 0.25);
-      border-radius: 18px;
-      padding: 13px 20px;
-      margin-bottom: 16px;
+      margin-top: 14px;
     }
-    .hud-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.92rem;
-    }
-    .hud-items strong {
-      color: #7dd3fc;
-    }
-    .btn {
-      background: linear-gradient(135deg, #38bdf8, #34d399);
-      color: #06281e;
+    .route-btn {
+      background: linear-gradient(135deg, var(--pink), #db2777);
+      color: #fff;
       border: none;
-      padding: 9px 15px;
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 11px 22px;
       font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
       cursor: pointer;
     }
-    .btn.soft {
-      background: #273549;
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.3);
+    .route-btn:active {
+      transform: scale(0.98);
     }
-    .main-layout {
-      display: grid;
-      grid-template-columns: 1.42fr 0.92fr;
-      gap: 18px;
-      align-items: start;
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
-    .game-card, .info-card {
-      background: #1e293b;
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 20px;
-      padding: 15px;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 430px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.32);
-      touch-action: none;
-    }
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .move-btns {
-      display: flex;
-      gap: 8px;
-    }
-    .c-btn {
-      min-width: 56px;
-      height: 46px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: #273549;
-      color: #f8fafc;
-      font-weight: 800;
+    .dossier h2 {
       font-size: 1rem;
-      cursor: pointer;
-    }
-    .c-btn:active {
-      background: #38bdf8;
-      color: #06281e;
-    }
-    .jump-btn {
-      padding: 0 22px;
-      height: 46px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #34d399, #7dd3fc);
-      color: #06281e;
-      font-weight: 900;
-      font-size: 0.94rem;
-      cursor: pointer;
-    }
-    .guide {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      text-align: center;
-    }
-    .info-card h2 {
-      font-size: 1.12rem;
-      color: #7dd3fc;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 4px;
     }
-    .info-sub {
-      font-size: 0.84rem;
-      color: #94a3b8;
-      margin-bottom: 12px;
+    .dossier .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-    .cards {
+    .records {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .entry {
-      background: #162032;
-      border: 1px dashed rgba(148, 163, 184, 0.32);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 0.85rem;
-      color: #94a3b8;
+    .record {
+      background: var(--panel-2);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
     }
-    .entry.unlocked {
+    .record.open {
       border-style: solid;
-      border-color: #34d399;
-      background: rgba(52, 211, 153, 0.12);
-      color: #f8fafc;
+      border-color: rgba(236, 72, 153, 0.55);
+      background: rgba(236, 72, 153, 0.08);
+      color: var(--text);
     }
-    .entry strong {
-      display: block;
-      font-size: 0.78rem;
+    .record .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
       margin-bottom: 3px;
-      color: #6ee7b7;
+      display: block;
     }
-    .entry:not(.unlocked) strong {
-      color: #cbd5e1;
+    .record .heading {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
     }
-    @media (max-width: 900px) {
-      .main-layout {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <div class="hud-items">
-        <div><strong>Hearts:</strong> <span id="hpText">♥♥♥</span></div>
-        <div><strong>Info Collected:</strong> <span id="collectedCount">0</span> / 5</div>
-        <div><strong>Stars:</strong> <span id="starCount">0</span></div>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">
+        <h1>Signal Router // CpE Portfolio Game</h1>
+        <p>Maribel R. Ramosa — BS Computer Engineering • PUP Parañaque</p>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn soft" onclick="showAllInfo()">Show All Info</button>
-        <button class="btn" onclick="resetGame()">Play Again</button>
+      <div class="metrics">
+        <div><strong>INTEGRITY:</strong> <span id="hpView">♥♥♥</span></div>
+        <div><strong>SECTORS:</strong> <span id="unlockedView">0</span> / 5</div>
+        <div><strong>SCORE:</strong> <span id="scoreView">0</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" onclick="unlockAll()">Reveal All</button>
+        <button class="btn primary" onclick="resetRun()">New Run</button>
       </div>
     </div>
 
-    <div class="main-layout">
-      <div class="game-card">
-        <canvas id="meadowCanvas" width="720" height="430"></canvas>
-
-        <div class="controls">
-          <div class="move-btns">
-            <button class="c-btn" onpointerdown="setDir('left',true)" onpointerup="setDir('left',false)" onpointerleave="setDir('left',false)">←</button>
-            <button class="c-btn" onpointerdown="setDir('right',true)" onpointerup="setDir('right',false)" onpointerleave="setDir('right',false)">→</button>
+    <div class="layout">
+      <div class="deck">
+        <canvas id="routerCanvas" width="720" height="360"></canvas>
+        <div class="deck-footer">
+          <button class="route-btn" onclick="routePacket()">ROUTE SIGNAL (SPACE)</button>
+          <div class="hint">
+            I-lock ang signal sa <strong>SECTOR</strong> kapag tumapat. Iwasan ang <strong>NOISE</strong>. Reboot if KO: <strong>R</strong>
           </div>
-          <button class="jump-btn" onpointerdown="jump()">JUMP ▲</button>
         </div>
-
-        <p class="guide">
-          Lakad: <strong>← / →</strong> o <strong>A / D</strong> • Talon: <strong>Space / W / ↑</strong> • Lapitan ang mga glowing <strong>INFO ORBS</strong> sa platforms • Respawn if KO: <strong>R</strong>
-        </p>
       </div>
 
-      <div class="info-card">
-        <h2>Maribel's Resume Journal</h2>
-        <p class="info-sub">Akyatin at lapitan ang bawat Info Orb sa mapa para mabasa ang impormasyon mo.</p>
-        <div class="cards" id="journalCards"></div>
+      <div class="dossier">
+        <h2>Extracted Resume Records</h2>
+        <p class="sub">Mag-a-appear dito ang bawat bahagi ng credentials mo kapag na-route ang sector.</p>
+        <div class="records" id="recordsList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("meadowCanvas");
+    const canvas = document.getElementById("routerCanvas");
     const ctx = canvas.getContext("2d");
 
-    const groundY = 368;
-    const gravity = 0.56;
-    const jumpVel = -12.4;
     const maxHp = 3;
+    const busY = 185;
+    const busStartX = 75;
+    const busEndX = 645;
 
-    // Cozy pastel platforms
-    const platforms = [
-      { x: 65, y: 288, w: 120, h: 16, color: "#f9a8d4" },
-      { x: 235, y: 225, w: 130, h: 16, color: "#93c5fd" },
-      { x: 415, y: 288, w: 125, h: 16, color: "#fde68a" },
-      { x: 545, y: 192, w: 125, h: 16, color: "#a7f3d0" }
-    ];
-
-    const initialOrbs = [
+    const initialSectors = [
       {
         id: "profile",
-        tag: "ORB 1 • PROFILE & EDUCATION",
-        title: "Maribel R. Ramosa — BS CpE",
-        x: 125, y: 256, r: 16, color: "#fda4af",
-        text: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); SHS at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
+        code: "SEC-01",
+        x: 115,
+        label: "PROFILE",
+        title: "Maribel R. Ramosa — BS Computer Engineering",
+        detail: "PUP Parañaque Campus (2024–Present) • Senior High School: Holy Rosary Academy of Las Piñas City (2022–2024) • Location: Elias Aldana, Tabon 2, Las Piñas City."
       },
       {
         id: "ojt",
-        tag: "ORB 2 • OJT INTERNSHIP",
-        title: "Oneworld Alliance Logistics Corp.",
-        x: 300, y: 193, r: 16, color: "#7dd3fc",
-        text: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
+        code: "SEC-02",
+        x: 225,
+        label: "OJT",
+        title: "IT Intern — Oneworld Alliance Logistics Corp.",
+        detail: "Parañaque City — Data encoding and data entry for accurate operational records, plus basic technical assistance for computer hardware and software."
       },
       {
         id: "hardware",
-        tag: "ORB 3 • HARDWARE PROJECTS",
-        title: "Fire Alarm & Rectifier",
-        x: 477, y: 256, r: 16, color: "#fcd34d",
-        text: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
+        code: "SEC-03",
+        x: 355,
+        label: "HW LAB",
+        title: "Fire Detector & Alarm (Arduino) + AC-to-DC Rectifier",
+        detail: "Hardware & circuit assembly, component integration, system testing, and output verification."
       },
       {
         id: "software",
-        tag: "ORB 4 • SOFTWARE PROJECTS",
-        title: "Numerical Methods & OS",
-        x: 607, y: 160, r: 16, color: "#6ee7b7",
-        text: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation)."
+        code: "SEC-04",
+        x: 485,
+        label: "SW LAB",
+        title: "Numerical Methods & Operating System Projects",
+        detail: "Software development, algorithm simulation, planning, and technical documentation."
       },
       {
-        id: "skillsRef",
-        tag: "ORB 5 • COMPETENCIES & REFERENCE",
-        title: "Skills & Character Reference",
-        x: 655, y: 336, r: 16, color: "#c4b5fd",
-        text: "Competencies: Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn. Reference: Kenneth E. Abaja (College Instructor)."
+        id: "skills",
+        code: "SEC-05",
+        x: 605,
+        label: "SKILLS & REF",
+        title: "Core Competencies & Academic Reference",
+        detail: "Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn • Reference: Kenneth E. Abaja (College Instructor)."
       }
     ];
 
-    const initialCritters = [
-      { x: 220, y: groundY, w: 28, h: 22, vx: 1.5, minX: 110, maxX: 590 }
-    ];
+    let sectors = initialSectors.map((s) => ({ ...s, locked: false }));
+    let packet = { x: busStartX, dir: 1, speed: 3.6 };
+    let noiseBlock = { x: 290, w: 48, h: 24, vx: 2.3, minX: 140, maxX: 570 };
+    let hp = maxHp;
+    let dead = false;
+    let invuln = 0;
+    let score = 0;
+    let statusMsg = "ALIGN PACKET WITH ANY SECTOR AND PRESS ROUTE SIGNAL";
+    let pulses = [];
 
-    let orbs = initialOrbs.map((o) => ({ ...o, collected: false }));
-    let critters = initialCritters.map((c) => ({ ...c }));
-
-    const player = {
-      x: 56,
-      y: groundY,
-      w: 28,
-      h: 40,
-      vx: 0,
-      vy: 0,
-      speed: 4.1,
-      onGround: true,
-      facing: 1,
-      walkPhase: 0,
-      invuln: 0,
-      hp: maxHp,
-      dead: false
-    };
-
-    const moveInput = { left: false, right: false };
-    let popups = [];
-    let stars = 0;
-    let timeTick = 0;
-
-    function updateHpHud() {
-      const full = "♥".repeat(Math.max(0, player.hp));
-      const empty = "♡".repeat(Math.max(0, maxHp - player.hp));
-      document.getElementById("hpText").textContent = (full + empty) || "KO";
+    function syncHud() {
+      const alive = "♥".repeat(Math.max(0, hp));
+      const lost = "♡".repeat(Math.max(0, maxHp - hp));
+      document.getElementById("hpView").textContent = (alive + lost) || "KO";
+      document.getElementById("unlockedView").textContent = sectors.filter((s) => s.locked).length;
+      document.getElementById("scoreView").textContent = score;
     }
 
-    function setDir(d, val) {
-      moveInput[d] = val;
+    function renderRecords() {
+      const wrap = document.getElementById("recordsList");
+      wrap.innerHTML = "";
+      sectors.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "record" + (s.locked ? " open" : "");
+        div.innerHTML = s.locked
+          ? `<span class="tag">${s.code} • ${s.label} [VERIFIED]</span><div class="heading">${s.title}</div><div>${s.detail}</div>`
+          : `<span class="tag">${s.code} • ${s.label} [LOCKED]</span><div>Route signal to ${s.label} to unlock record.</div>`;
+        wrap.appendChild(div);
+      });
     }
 
-    function jump() {
-      if (player.dead) return;
-      if (player.onGround) {
-        player.vy = jumpVel;
-        player.onGround = false;
+    function routePacket() {
+      if (dead) return;
+      const target = sectors.find((s) => !s.locked && Math.abs(packet.x - s.x) <= 28);
+      if (target) {
+        target.locked = true;
+        score += 200;
+        statusMsg = `ROUTED ${target.label} — RECORD UNLOCKED (+200)`;
+        pulses.push({ x: target.x, y: busY, r: 8, alpha: 1 });
+        syncHud();
+        renderRecords();
+      } else {
+        score = Math.max(0, score - 25);
+        statusMsg = "MISSED SECTOR — ALIGN CLOSER TO A NODE";
+        syncHud();
       }
     }
 
-    function respawnPlayer() {
-      player.x = 56;
-      player.y = groundY;
-      player.vx = 0;
-      player.vy = 0;
-      player.onGround = true;
-      player.facing = 1;
-      player.hp = maxHp;
-      player.dead = false;
-      player.invuln = 45;
-      updateHpHud();
+    function rebootSystem() {
+      hp = maxHp;
+      dead = false;
+      invuln = 45;
+      packet.x = busStartX;
+      packet.dir = 1;
+      statusMsg = "SYSTEM REBOOTED — RESUME ROUTING";
+      syncHud();
+    }
+
+    function unlockAll() {
+      sectors.forEach((s) => {
+        if (!s.locked) {
+          s.locked = true;
+          score += 200;
+        }
+      });
+      statusMsg = "ALL 5 RESUME RECORDS LOADED";
+      syncHud();
+      renderRecords();
+    }
+
+    function resetRun() {
+      sectors = initialSectors.map((s) => ({ ...s, locked: false }));
+      score = 0;
+      pulses = [];
+      renderRecords();
+      rebootSystem();
     }
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
-      if (player.dead && k === "r") {
+      if (dead && k === "r") {
         e.preventDefault();
-        respawnPlayer();
+        rebootSystem();
         return;
       }
-      if (e.key === "ArrowLeft" || k === "a") moveInput.left = true;
-      if (e.key === "ArrowRight" || k === "d") moveInput.right = true;
-      if (e.key === " " || e.key === "ArrowUp" || k === "w") {
+      if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        jump();
+        routePacket();
       }
     });
 
-    window.addEventListener("keyup", (e) => {
-      const k = e.key.toLowerCase();
-      if (e.key === "ArrowLeft" || k === "a") moveInput.left = false;
-      if (e.key === "ArrowRight" || k === "d") moveInput.right = false;
-    });
-
-    canvas.addEventListener("pointerdown", (e) => {
-      if (!player.dead) return;
+    canvas.addEventListener("click", (e) => {
+      if (!dead) {
+        routePacket();
+        return;
+      }
       const rect = canvas.getBoundingClientRect();
       const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
       const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      if (cx >= canvas.width / 2 - 80 && cx <= canvas.width / 2 + 80 && cy >= 235 && cy <= 278) {
-        respawnPlayer();
+      if (cx >= canvas.width / 2 - 75 && cx <= canvas.width / 2 + 75 && cy >= 210 && cy <= 250) {
+        rebootSystem();
       }
     });
 
-    function renderJournal() {
-      const list = document.getElementById("journalCards");
-      list.innerHTML = "";
-      let count = 0;
-      orbs.forEach((o, idx) => {
-        if (o.collected) count++;
-        const div = document.createElement("div");
-        div.className = "entry" + (o.collected ? " unlocked" : "");
-        div.innerHTML = o.collected
-          ? `<strong>${o.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${o.title}</div>${o.text}`
-          : `<strong>${o.tag}</strong>Lapitan ang glowing Orb #${idx + 1} sa mapa para mabasa ang info.`;
-        list.appendChild(div);
-      });
-      document.getElementById("collectedCount").textContent = count;
-    }
-
-    function showAllInfo() {
-      orbs.forEach((o) => {
-        if (!o.collected) {
-          o.collected = true;
-          stars += 1;
-        }
-      });
-      document.getElementById("starCount").textContent = stars;
-      renderJournal();
-    }
-
-    function resetGame() {
-      orbs = initialOrbs.map((o) => ({ ...o, collected: false }));
-      critters = initialCritters.map((c) => ({ ...c }));
-      popups = [];
-      stars = 0;
-      document.getElementById("starCount").textContent = stars;
-      respawnPlayer();
-      renderJournal();
-    }
-
-    function collectOrb(o) {
-      if (o.collected) return;
-      o.collected = true;
-      stars += 1;
-      document.getElementById("starCount").textContent = stars;
-      popups.push({ x: o.x, y: o.y - 16, label: "INFO UNLOCKED! ★", life: 48 });
-      renderJournal();
-    }
-
-    function hurtPlayer(cx) {
-      if (player.dead || player.invuln > 0) return;
-      player.hp -= 1;
-      player.invuln = 50;
-      updateHpHud();
-
-      if (player.hp <= 0) {
-        player.dead = true;
-        popups.push({ x: player.x, y: player.y - 45, label: "KO!", life: 60 });
-      } else {
-        player.vy = -8;
-        player.onGround = false;
-        player.x += player.x < cx ? -16 : 16;
-        popups.push({ x: player.x, y: player.y - 40, label: "-1 ♥", life: 36 });
-      }
-    }
-
     function update() {
-      timeTick++;
-
-      for (const c of critters) {
-        c.x += c.vx;
-        if (c.x < c.minX || c.x + c.w > c.maxX) {
-          c.vx *= -1;
-        }
+      noiseBlock.x += noiseBlock.vx;
+      if (noiseBlock.x < noiseBlock.minX || noiseBlock.x + noiseBlock.w > noiseBlock.maxX) {
+        noiseBlock.vx *= -1;
       }
 
-      if (!player.dead) {
-        if (player.invuln > 0) player.invuln--;
-
-        player.vx = 0;
-        if (moveInput.left) {
-          player.vx = -player.speed;
-          player.facing = -1;
-        }
-        if (moveInput.right) {
-          player.vx = player.speed;
-          player.facing = 1;
+      if (!dead) {
+        if (invuln > 0) invuln--;
+        packet.x += packet.dir * packet.speed;
+        if (packet.x <= busStartX) {
+          packet.x = busStartX;
+          packet.dir = 1;
+        } else if (packet.x >= busEndX) {
+          packet.x = busEndX;
+          packet.dir = -1;
         }
 
-        player.x += player.vx;
-        player.x = Math.max(20, Math.min(canvas.width - 20, player.x));
+        const hitNoise =
+          invuln === 0 &&
+          packet.x + 10 > noiseBlock.x &&
+          packet.x - 10 < noiseBlock.x + noiseBlock.w &&
+          Math.abs((busY - 38) - (noiseBlock.y + noiseBlock.h / 2)) < 20;
 
-        if (player.vx !== 0 && player.onGround) {
-          player.walkPhase += 0.28;
-        } else if (player.onGround) {
-          player.walkPhase = 0;
-        }
-
-        const prevBottom = player.y;
-        player.vy += gravity;
-        player.y += player.vy;
-        player.onGround = false;
-
-        // Platform landing
-        const pLeft = player.x - 11;
-        const pRight = player.x + 11;
-        for (const pf of platforms) {
-          if (pRight > pf.x && pLeft < pf.x + pf.w && player.vy >= 0 && prevBottom <= pf.y + 6 && player.y >= pf.y) {
-            player.y = pf.y;
-            player.vy = 0;
-            player.onGround = true;
-          }
-        }
-
-        // Ground landing
-        if (player.y >= groundY) {
-          player.y = groundY;
-          player.vy = 0;
-          player.onGround = true;
-        }
-
-        // Collect orbs
-        for (const o of orbs) {
-          if (o.collected) continue;
-          if (Math.hypot(player.x - o.x, (player.y - 20) - o.y) <= o.r + 18) {
-            collectOrb(o);
-          }
-        }
-
-        // Critter collision (stomp or hurt)
-        for (const c of critters) {
-          const hitX = pRight > c.x + 2 && pLeft < c.x + c.w - 2;
-          const hitY = player.y > c.y - c.h && (player.y - player.h) < c.y;
-          if (hitX && hitY) {
-            if (player.vy > 0 && prevBottom <= c.y - c.h + 8) {
-              player.vy = -8.5;
-              player.onGround = false;
-              c.vx *= -1;
-              popups.push({ x: c.x + c.w / 2, y: c.y - 24, label: "BOING!", life: 30 });
-            } else {
-              hurtPlayer(c.x + c.w / 2);
-            }
+        if (hitNoise) {
+          hp -= 1;
+          invuln = 55;
+          syncHud();
+          if (hp <= 0) {
+            dead = true;
+            statusMsg = "INTEGRITY DEPLETED // SYSTEM KO";
+          } else {
+            statusMsg = "NOISE COLLISION — -1 INTEGRITY";
           }
         }
       }
 
-      popups = popups
-        .map((p) => ({ ...p, y: p.y - 0.85, life: p.life - 1 }))
-        .filter((p) => p.life > 0);
+      pulses = pulses
+        .map((p) => ({ ...p, r: p.r + 3, alpha: p.alpha - 0.04 }))
+        .filter((p) => p.alpha > 0);
     }
 
-    function drawScenery() {
-      // Cozy pastel sky gradient
-      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-      sky.addColorStop(0, "#1e3a5f");
-      sky.addColorStop(0.55, "#3b5998");
-      sky.addColorStop(1, "#7c8bb5");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, canvas.width, groundY);
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Fluffy clouds
-      const drawCloud = (cx, cy, s) => {
-        ctx.fillStyle = "rgba(255, 250, 240, 0.25)";
-        ctx.beginPath();
-        ctx.arc(cx, cy, 18 * s, 0, Math.PI * 2);
-        ctx.arc(cx + 16 * s, cy - 5 * s, 21 * s, 0, Math.PI * 2);
-        ctx.arc(cx + 34 * s, cy, 17 * s, 0, Math.PI * 2);
-        ctx.fill();
-      };
-      drawCloud(105, 64, 1);
-      drawCloud(365, 52, 1.15);
-      drawCloud(585, 70, 0.95);
+      // Header inside canvas
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 12px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("SYSTEM BUS // SIGNAL ROUTER", 24, 34);
 
-      // Soft rolling hills
-      ctx.fillStyle = "rgba(110, 231, 183, 0.24)";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(statusMsg, canvas.width - 24, 34);
+
+      // Main horizontal bus line
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(170, groundY, 96, Math.PI, 0);
-      ctx.arc(495, groundY, 120, Math.PI, 0);
+      ctx.moveTo(busStartX, busY);
+      ctx.lineTo(busEndX, busY);
+      ctx.stroke();
+
+      // Moving NOISE hazard block on upper lane
+      noiseBlock.y = busY - 52;
+      ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+      ctx.strokeStyle = "#f43f5e";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(noiseBlock.x, noiseBlock.y, noiseBlock.w, noiseBlock.h, 6);
       ctx.fill();
+      ctx.stroke();
 
-      // Platforms
-      for (const pf of platforms) {
-        ctx.fillStyle = pf.color;
-        ctx.beginPath();
-        ctx.roundRect(pf.x, pf.y, pf.w, pf.h, 8);
-        ctx.fill();
-      }
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "800 9px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("NOISE", noiseBlock.x + noiseBlock.w / 2, noiseBlock.y + noiseBlock.h / 2 + 0.5);
 
-      // Mint grass ground
-      ctx.fillStyle = "#132a24";
-      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-      ctx.fillStyle = "#6ee7b7";
-      ctx.fillRect(0, groundY, canvas.width, 7);
-    }
-
-    function drawOrbsAndCritters() {
-      for (const o of orbs) {
-        const bob = o.collected ? 0 : Math.sin(timeTick * 0.08 + o.x) * 4;
-        ctx.save();
-        ctx.translate(o.x, o.y + bob);
-
-        ctx.fillStyle = o.collected ? "rgba(110, 231, 183, 0.25)" : o.color;
-        ctx.strokeStyle = "#ffffff";
+      // Sector nodes along bus
+      ctx.textBaseline = "alphabetic";
+      for (const s of sectors) {
+        ctx.strokeStyle = s.locked ? "#10b981" : "#ec4899";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+        ctx.moveTo(s.x, busY);
+        ctx.lineTo(s.x, busY + 42);
+        ctx.stroke();
+
+        ctx.fillStyle = s.locked ? "rgba(16, 185, 129, 0.2)" : "#162033";
+        ctx.strokeStyle = s.locked ? "#10b981" : "#ec4899";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(s.x - 42, busY + 42, 84, 46, 10);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = o.collected ? "#a7f3d0" : "#0f172a";
-        ctx.font = "900 9px system-ui, sans-serif";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 10px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(o.collected ? "✓" : "INFO", 0, 0.5);
-        ctx.restore();
+        ctx.fillText(s.label, s.x, busY + 62);
+
+        ctx.fillStyle = s.locked ? "#34d399" : "#f472b6";
+        ctx.font = "700 9px system-ui, sans-serif";
+        ctx.fillText(s.locked ? "UNLOCKED" : "TARGET", s.x, busY + 77);
       }
 
-      // Cute little spiky/bug critter
-      for (const c of critters) {
-        ctx.save();
-        ctx.translate(c.x, c.y);
-
-        ctx.fillStyle = "#fb7185";
+      // Shock pulses
+      for (const p of pulses) {
+        ctx.strokeStyle = `rgba(236, 72, 153, ${p.alpha})`;
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(c.w / 2, -10, 12, Math.PI, 0);
-        ctx.lineTo(c.w, 0);
-        ctx.lineTo(0, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // Cute eyes
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(c.w / 2 - 4, -8, 2.5, 0, Math.PI * 2);
-        ctx.arc(c.w / 2 + 4, -8, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(c.w / 2 - 4, -8, 1.2, 0, Math.PI * 2);
-        ctx.arc(c.w / 2 + 4, -8, 1.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.stroke();
       }
 
-      for (const p of popups) {
-        ctx.fillStyle = "#fde68a";
-        ctx.font = "bold 12px system-ui, sans-serif";
+      // Active Signal Packet
+      if (!dead && !(invuln > 0 && Math.floor(invuln / 4) % 2 === 0)) {
+        ctx.fillStyle = "#ec4899";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(packet.x, busY, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 10px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(p.label, p.x, p.y);
+        ctx.fillText("MARIBEL // SIGNAL", packet.x, busY - 20);
       }
-    }
 
-    function drawCuteMaribel() {
-      if (player.dead) return;
-      if (player.invuln > 0 && Math.floor(player.invuln / 3) % 2 === 0) return;
+      // KO overlay
+      if (dead) {
+        ctx.fillStyle = "rgba(6, 9, 17, 0.78)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const bounce = player.onGround && player.vx !== 0 ? Math.abs(Math.sin(player.walkPhase)) * 2.5 : 0;
-      const stride = !player.onGround ? 4 : Math.sin(player.walkPhase) * 4;
+        ctx.fillStyle = "#f43f5e";
+        ctx.font = "900 26px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SYSTEM INTEGRITY LOST", canvas.width / 2, 152);
 
-      ctx.save();
-      ctx.translate(player.x, player.y - bounce);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 13px system-ui, sans-serif";
+        ctx.fillText("Press R or click below to reboot.", canvas.width / 2, 180);
 
-      // Cute soft hair
-      ctx.fillStyle = "#27272a";
-      ctx.beginPath();
-      ctx.roundRect(-12, -37, 24, 24, 10);
-      ctx.fill();
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 - 75, 210, 150, 40, 10);
+        ctx.fill();
 
-      // Legs
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 4;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-4, -10);
-      ctx.lineTo(-4 - stride * 0.5, -1);
-      ctx.moveTo(4, -10);
-      ctx.lineTo(4 + stride * 0.5, -1);
-      ctx.stroke();
-
-      // Cozy pastel mint sweater
-      ctx.fillStyle = "#6ee7b7";
-      ctx.beginPath();
-      ctx.roundRect(-9, -22, 18, 13, 6);
-      ctx.fill();
-
-      // Head
-      ctx.fillStyle = "#fde2c8";
-      ctx.beginPath();
-      ctx.arc(0, -29, 9.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Cute rosy cheeks
-      const eo = player.facing * 1.4;
-      ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
-      ctx.beginPath();
-      ctx.arc(-4.5 + eo, -26.5, 2.2, 0, Math.PI * 2);
-      ctx.arc(4.5 + eo, -26.5, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hair bangs
-      ctx.fillStyle = "#27272a";
-      ctx.beginPath();
-      ctx.arc(0, -31, 9.8, Math.PI, Math.PI * 2);
-      ctx.fill();
-
-      // Cute eyes + glasses
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.arc(-3 + eo, -28.5, 1.3, 0, Math.PI * 2);
-      ctx.arc(3 + eo, -28.5, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = 1.1;
-      ctx.strokeRect(-6 + eo, -31, 5, 4.5);
-      ctx.strokeRect(1 + eo, -31, 5, 4.5);
-
-      // Name pill
-      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-      ctx.beginPath();
-      ctx.roundRect(-25, -53, 50, 13, 6);
-      ctx.fill();
-      ctx.fillStyle = "#7dd3fc";
-      ctx.font = "bold 8.5px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("MARIBEL", 0, -43.5);
-
-      ctx.restore();
-    }
-
-    function drawKoScreen() {
-      if (!player.dead) return;
-      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#fda4af";
-      ctx.font = "900 32px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("OUT OF HEARTS", canvas.width / 2, 175);
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "600 14px system-ui, sans-serif";
-      ctx.fillText("Pindutin ang R o i-click ang button sa ibaba para bumalik sa laro.", canvas.width / 2, 206);
-
-      const bx = canvas.width / 2 - 80;
-      const by = 235;
-      ctx.fillStyle = "#34d399";
-      ctx.beginPath();
-      ctx.roundRect(bx, by, 160, 42, 10);
-      ctx.fill();
-
-      ctx.fillStyle = "#06281e";
-      ctx.font = "900 14px system-ui, sans-serif";
-      ctx.fillText("RESPAWN (R)", canvas.width / 2, by + 26);
+        ctx.fillStyle = "#06101d";
+        ctx.font = "800 12px system-ui, sans-serif";
+        ctx.fillText("REBOOT (R)", canvas.width / 2, 234);
+      }
     }
 
     function loop() {
       update();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawScenery();
-      drawOrbsAndCritters();
-      drawCuteMaribel();
-      drawKoScreen();
+      draw();
       requestAnimationFrame(loop);
     }
 
-    updateHpHud();
-    renderJournal();
+    syncHud();
+    renderRecords();
     loop();
   </script>
 </body>
