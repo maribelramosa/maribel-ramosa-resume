@@ -3,268 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CpE Volt & Code Catcher — Maribel R. Ramosa</title>
+  <title>Crack the CpE Code — Unlock Info</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d2b53, #090d1a 70%);
-      color: #eef2ff;
+      background: radial-gradient(circle at top, #1b2a54, #070b14 72%);
+      color: #f1f5f9;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      padding: 24px 16px 60px;
     }
     .wrap {
-      width: 100%;
-      max-width: 820px;
+      max-width: 780px;
+      margin: 0 auto;
     }
-    .hud {
+    .card {
+      background: #111930;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #131c36;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-      font-size: 0.95rem;
+      margin-bottom: 14px;
     }
     .btn {
-      background: linear-gradient(90deg, #0284c7, #7e22ce);
+      background: linear-gradient(135deg, #0284c7, #7e22ce);
       color: #fff;
       border: none;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn.secondary {
-      background: #1e2b52;
-      border: 1px solid rgba(255,255,255,0.15);
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 54px);
+      gap: 8px;
+      max-width: 260px;
+      margin: 0 auto 14px;
     }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 420px;
-      background: #070b17;
-      border: 2px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      touch-action: none;
+    .row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
-    .controls {
+    .tile {
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background: #182342;
       display: flex;
-      gap: 10px;
-      margin-top: 12px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
-    .controls button {
-      flex: 1;
-      padding: 14px;
+    .tile.correct {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: #22c55e;
+      color: #dcfce7;
+    }
+    .tile.present {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+    .tile.absent {
+      background: rgba(51, 65, 85, 0.55);
+      border-color: #475569;
+      color: #94a3b8;
+    }
+    .guess-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    input {
+      width: 150px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #0b1122;
+      color: #fff;
       font-size: 1rem;
-    }
-    .hint {
-      margin-top: 10px;
+      font-weight: 700;
       text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+    .msg {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+    .info-box h2 {
+      font-size: 1.1rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+    .clue {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #172240;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
       font-size: 0.88rem;
-      color: #9fb0d9;
+      margin-bottom: 8px;
+    }
+    .clue.open {
+      border-style: solid;
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.08);
+      color: #f1f5f9;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hud">
-      <div><strong>Player:</strong> Maribel R. Ramosa (CpE)</div>
-      <div><strong>Score:</strong> <span id="score">0</span></div>
-      <div><strong>HP:</strong> <span id="hp">3</span></div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="startGame()">Start / Restart</button>
-        <button class="btn secondary" onclick="togglePause()">Pause</button>
+    <div class="card">
+      <div class="top">
+        <div><strong>Crack the 4-Letter CpE Code</strong> (6 tries)</div>
+        <button class="btn" onclick="newGame()">New Code</button>
       </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="guess-row">
+        <input id="guessInput" maxlength="4" placeholder="4 LETTERS" onkeydown="if(event.key==='Enter') submitGuess()" />
+        <button class="btn" onclick="submitGuess()">Guess</button>
+      </div>
+      <div class="msg" id="msg">Hint: 4-letter tech/circuit/code word (e.g., VOLT, CODE, NODE, PORT).</div>
     </div>
 
-    <canvas id="c" width="820" height="420"></canvas>
-
-    <div class="controls">
-      <button class="btn secondary" onpointerdown="move.left=true" onpointerup="move.left=false" onpointerleave="move.left=false">← Kaliwa</button>
-      <button class="btn secondary" onpointerdown="move.right=true" onpointerup="move.right=false" onpointerleave="move.right=false">Kanan →</button>
+    <div class="card info-box">
+      <h2>Unlocked Info (Lalabas habang tumatama ka)</h2>
+      <div id="clues"></div>
     </div>
-
-    <p class="hint">
-      Gamitin ang <strong>← / →</strong> o <strong>A / D</strong> (o i-drag / i-tap sa baba). Saluhin ang <strong>DC 5V / CODE / DATA / OS</strong> (+10) at iwasan ang <strong>BUG / SHORT / LOOP</strong> (-1 HP).
-    </p>
   </div>
 
   <script>
-    const canvas = document.getElementById("c");
-    const ctx = canvas.getContext("2d");
-    const scoreEl = document.getElementById("score");
-    const hpEl = document.getElementById("hp");
+    const secrets = ["VOLT", "CODE", "NODE", "PORT", "DATA"];
+    const infoUnlocks = [
+      "Name & Course: Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present).",
+      "Education & OJT: Holy Rosary Academy SHS (2022–2024); IT Intern at Oneworld Alliance Logistics Corp.",
+      "Hardware Builds: Fire Detector and Alarm System (Arduino) & Rectifier — AC to DC Converter.",
+      "Software & Reference: Numerical Methods & Operating System Final Projects; Reference: Kenneth E. Abaja."
+    ];
 
-    const player = { x: 360, y: 372, w: 100, h: 22, speed: 8 };
-    const move = { left: false, right: false };
-    let drops = [];
-    let score = 0;
-    let hp = 3;
-    let running = false;
-    let paused = false;
-    let spawnTimer = 0;
-    let lastTime = 0;
+    let secret = "";
+    let guesses = [];
+    let unlockedCount = 0;
+    let gameOver = false;
 
-    const goodItems = ["DC 5V", "CODE", "DATA", "OS"];
-    const badItems = ["BUG", "SHORT", "LOOP"];
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") move.left = true;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") move.right = true;
-    });
-    window.addEventListener("keyup", (e) => {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") move.left = false;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") move.right = false;
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!running || paused) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
-      player.x = Math.max(0, Math.min(canvas.width - player.w, x - player.w / 2));
-    });
-
-    function startGame() {
-      score = 0;
-      hp = 3;
-      drops = [];
-      spawnTimer = 0;
-      player.x = (canvas.width - player.w) / 2;
-      scoreEl.textContent = score;
-      hpEl.textContent = hp;
-      running = true;
-      paused = false;
-      lastTime = performance.now();
-      requestAnimationFrame(loop);
-    }
-
-    function togglePause() {
-      if (!running) return;
-      paused = !paused;
-      if (!paused) {
-        lastTime = performance.now();
-        requestAnimationFrame(loop);
-      }
-    }
-
-    function spawn() {
-      const bad = Math.random() < 0.35;
-      const text = bad
-        ? badItems[Math.floor(Math.random() * badItems.length)]
-        : goodItems[Math.floor(Math.random() * goodItems.length)];
-      drops.push({
-        x: 20 + Math.random() * (canvas.width - 92),
-        y: -26,
-        w: 72,
-        h: 28,
-        vy: 3 + Math.random() * 2.2 + Math.min(3, score * 0.02),
-        bad,
-        text
+    function renderClues() {
+      const el = document.getElementById("clues");
+      el.innerHTML = "";
+      infoUnlocks.forEach((text, i) => {
+        const div = document.createElement("div");
+        const isOpen = i < unlockedCount;
+        div.className = "clue" + (isOpen ? " open" : "");
+        div.textContent = isOpen ? text : `Locked Info #${i + 1} — Gumawa ng tamang hula para lumabas.`;
+        el.appendChild(div);
       });
     }
 
-    function hit(a, b) {
-      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-    }
-
-    function draw(title, sub) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (const d of drops) {
-        ctx.fillStyle = d.bad ? "rgba(239,68,68,0.25)" : "rgba(34,197,94,0.25)";
-        ctx.strokeStyle = d.bad ? "#ef4444" : "#22c55e";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(d.x, d.y, d.w, d.h, 8);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = d.bad ? "#fecaca" : "#dcfce7";
-        ctx.font = "bold 12px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(d.text, d.x + d.w / 2, d.y + d.h / 2);
-      }
-
-      const grad = ctx.createLinearGradient(player.x, 0, player.x + player.w, 0);
-      grad.addColorStop(0, "#38bdf8");
-      grad.addColorStop(1, "#a855f7");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.roundRect(player.x, player.y, player.w, player.h, 10);
-      ctx.fill();
-
-      ctx.fillStyle = "#061024";
-      ctx.font = "bold 12px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("CPE CATCHER", player.x + player.w / 2, player.y + player.h / 2);
-
-      if (title) {
-        ctx.fillStyle = "rgba(7, 11, 23, 0.8)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#eef2ff";
-        ctx.font = "bold 26px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(title, canvas.width / 2, canvas.height / 2 - 14);
-        ctx.fillStyle = "#9fb0d9";
-        ctx.font = "15px system-ui, sans-serif";
-        ctx.fillText(sub, canvas.width / 2, canvas.height / 2 + 18);
-      }
-    }
-
-    function loop(now) {
-      if (!running || paused) return;
-      const dt = Math.min(32, now - lastTime);
-      lastTime = now;
-
-      if (move.left) player.x -= player.speed * (dt / 16.67);
-      if (move.right) player.x += player.speed * (dt / 16.67);
-      player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
-
-      spawnTimer += dt;
-      if (spawnTimer > 640) {
-        spawnTimer = 0;
-        spawn();
-      }
-
-      const next = [];
-      for (const d of drops) {
-        d.y += d.vy * (dt / 16.67);
-        if (hit(player, d)) {
-          if (d.bad) {
-            hp = Math.max(0, hp - 1);
-            hpEl.textContent = hp;
-          } else {
-            score += 10;
-            scoreEl.textContent = score;
+    function renderBoard() {
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      for (let r = 0; r < 6; r++) {
+        const row = document.createElement("div");
+        row.className = "row";
+        const g = guesses[r] || "";
+        for (let c = 0; c < 4; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          const ch = g[c] || "";
+          tile.textContent = ch;
+          if (g.length === 4) {
+            if (ch === secret[c]) {
+              tile.classList.add("correct");
+            } else if (secret.includes(ch)) {
+              tile.classList.add("present");
+            } else {
+              tile.classList.add("absent");
+            }
           }
-          continue;
+          row.appendChild(tile);
         }
-        if (d.y < canvas.height + 30) next.push(d);
+        board.appendChild(row);
       }
-      drops = next;
+    }
 
-      if (hp <= 0) {
-        running = false;
-        draw("GAME OVER", `Final Score: ${score} — Click "Start / Restart" para maglaro ulit.`);
+    function newGame() {
+      secret = secrets[Math.floor(Math.random() * secrets.length)];
+      guesses = [];
+      unlockedCount = 0;
+      gameOver = false;
+      document.getElementById("guessInput").value = "";
+      document.getElementById("msg").textContent = "Hint: 4-letter tech/circuit/code word (e.g., VOLT, CODE, NODE, PORT).";
+      renderBoard();
+      renderClues();
+    }
+
+    function submitGuess() {
+      if (gameOver) return;
+      const input = document.getElementById("guessInput");
+      const word = input.value.trim().toUpperCase();
+      if (!/^[A-Z]{4}$/.test(word)) {
+        document.getElementById("msg").textContent = "Maglagay ng eksaktong 4 letters (A–Z).";
         return;
       }
 
-      draw(null, null);
-      requestAnimationFrame(loop);
+      guesses.push(word);
+      input.value = "";
+
+      const matchedLetters = [...word].filter((ch, idx) => ch === secret[idx] || secret.includes(ch)).length;
+      if (matchedLetters > 0 && unlockedCount < infoUnlocks.length) {
+        unlockedCount = Math.min(infoUnlocks.length, unlockedCount + 1);
+      }
+
+      renderBoard();
+      renderClues();
+
+      if (word === secret) {
+        unlockedCount = infoUnlocks.length;
+        renderClues();
+        gameOver = true;
+        document.getElementById("msg").textContent = `Galing! Na-crack mo ang code (${secret}) at lumabas lahat ng info!`;
+      } else if (guesses.length >= 6) {
+        gameOver = true;
+        document.getElementById("msg").textContent = `Tapos na ang 6 tries. Secret code: ${secret}. Click "New Code" para maglaro ulit.`;
+      } else {
+        document.getElementById("msg").textContent = `Try ${guesses.length}/6 — Green: tamang spot, Amber: ibang spot, Gray: wala sa code.`;
+      }
     }
 
-    draw("CpE Volt & Code Catcher", "Click \"Start / Restart\" sa taas para gumalaw at sumalo!");
+    newGame();
   </script>
 </body>
 </html>
