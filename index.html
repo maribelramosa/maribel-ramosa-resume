@@ -254,58 +254,48 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
       justify-content: space-between;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
       font-size: 0.9rem;
     }
 
-    .choice-btn {
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #070b17;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    canvas {
       display: block;
       width: 100%;
-      text-align: left;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 8px;
-      cursor: pointer;
-      font-size: 0.92rem;
+      height: 360px;
+      touch-action: none;
     }
 
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-
-    .choice-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+    .touch-controls {
       display: none;
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .feedback.ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid var(--ok);
-      color: #dcfce7;
+    .touch-controls button {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
     }
 
-    .feedback.bad {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid var(--bad);
-      color: #fee2e2;
+    .arcade-note {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
     ul {
@@ -326,6 +316,9 @@
       }
       .badge-row {
         justify-content: center;
+      }
+      .touch-controls {
+        display: flex;
       }
     }
 
@@ -485,25 +478,35 @@
     </section>
 
     <section id="arcade" class="section">
-      <h2>CpE Lab &amp; Recruiter Rush (Mini-Game)</h2>
+      <h2>CpE Volt &amp; Code Catcher (Action Arcade)</h2>
       <div class="arcade-hud">
-        <div><strong>Round:</strong> <span id="round-label">1 / 4</span></div>
-        <div><strong>Score:</strong> <span id="score-label">0</span> pts</div>
-        <div><strong>HP:</strong> <span id="hp-label">3 / 3</span></div>
-        <button class="btn" onclick="startGame()">Restart Game</button>
+        <div><strong>Score:</strong> <span id="g-score">0</span> / 80</div>
+        <div><strong>HP:</strong> <span id="g-hp">3</span></div>
+        <div><strong>Status:</strong> <span id="g-status">Ready</span></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn primary" id="start-game-btn" onclick="startArcade()">Start / Restart</button>
+          <button class="btn" id="pause-game-btn" onclick="togglePause()">Pause</button>
+        </div>
       </div>
-      <div class="card" id="game-box">
-        <span class="tag" id="game-tag">Stage 1</span>
-        <h3 id="game-prompt">Loading scenario...</h3>
-        <div id="game-choices"></div>
-        <div class="feedback" id="game-feedback"></div>
-        <button class="btn primary" id="next-btn" style="display:none; margin-top: 12px;" onclick="nextRound()">Next Stage →</button>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="880" height="360"></canvas>
       </div>
+
+      <div class="touch-controls">
+        <button class="btn" onpointerdown="setMove('left', true)" onpointerup="setMove('left', false)" onpointerleave="setMove('left', false)">← Left</button>
+        <button class="btn" onpointerdown="setMove('right', true)" onpointerup="setMove('right', false)" onpointerleave="setMove('right', false)">Right →</button>
+      </div>
+
+      <p class="arcade-note">
+        <strong>Controls:</strong> <code>← / →</code> or <code>A / D</code> (or drag/tap buttons on mobile). Catch green/cyan <strong>DC / CODE / DATA</strong> (+10 pts) and dodge red <strong>BUG / SHORT</strong> (-1 HP). Reach <strong>80 pts</strong> to earn <strong>+25 XP</strong>!
+      </p>
     </section>
   </div>
 
   <script>
     let xp = 20;
+    let arcadeXPClaimed = false;
     const visitedTabs = new Set(["overview"]);
 
     const skillsData = {
@@ -517,50 +520,6 @@
       "Attention to Detail": "Key for circuit component checks, output verification, and clean data entry.",
       "Willingness to Learn": "Drives growth across emerging engineering tools, systems, and workplace workflows."
     };
-
-    const levels = [
-      {
-        tag: "Hardware / Arduino",
-        prompt: "Nag-false alarm ang Arduino Fire Detector & Alarm System bago ang demo. Ano ang unang hakbang?",
-        choices: [
-          { text: "A. I-check ang sensor wiring, circuit integration, at i-test ang system output", ok: true, tip: "Tama! Circuit integration at system testing ang susi sa pag-isolate ng false triggers." },
-          { text: "B. Tanggalin ang alarm buzzer para walang tunog kahit may glitch", ok: false, tip: "Hindi safe—kailangang i-verify ang circuit at sensor testing." },
-          { text: "C. I-skip ang testing at diretso na sa presentation", ok: false, tip: "Bawas HP—dapat ma-validate muna ang hardware bago i-demo." }
-        ]
-      },
-      {
-        tag: "Electronics Hardware",
-        prompt: "Sa Rectifier (AC to DC Converter) build, kailangang i-verify kung maayos ang output voltage.",
-        choices: [
-          { text: "A. Balewalain ang component testing at mag-assume na tama na", ok: false, tip: "Bawas HP—mahalaga ang component testing at output verification sa rectifier circuit." },
-          { text: "B. Magsagawa ng component check at output verification bago i-load", ok: true, tip: "Galing! Maingat na component testing at output verification ang nagpapatibay ng power stage." },
-          { text: "C. Palitan lahat ng parts nang walang sukatan", ok: false, tip: "Hindi praktikal—i-verify muna ang components at output." }
-        ]
-      },
-      {
-        tag: "Software / Coding",
-        prompt: "Sa Numerical Methods at Operating System simulation project, may lumabas na kakaibang output.",
-        choices: [
-          { text: "A. I-validate ang computational logic/algorithm at i-check ang documentation", ok: true, tip: "Tama! Pag-validate ng computational solutions at malinaw na documentation ang nag-aayos ng bugs." },
-          { text: "B. Burahin ang buong simulation at magsimula sa zero nang walang logs", ok: false, tip: "Bawas HP—mas mabilis i-debug kapag may validation at documentation." },
-          { text: "C. Hayaan lang dahil 'simulation' naman", ok: false, tip: "Bawas HP—kailangang tama ang algorithm simulation at validation." }
-        ]
-      },
-      {
-        tag: "IT Intern (OJT)",
-        prompt: "Sa logistics office OJT, kailangan ng accurate records at mabilis na basic IT assistance.",
-        choices: [
-          { text: "A. I-prioritize ang attention to detail sa data encoding at ayusin ang basic hardware/software issues", ok: true, tip: "Panalo! Accurate data encoding at basic hardware/software support ang nagpapanatiling smooth ng operations." },
-          { text: "B. Mag-encode nang padalos-dalos kahit may typos sa records", ok: false, tip: "Bawas HP—kailangan ng attention to detail para accurate ang records." },
-          { text: "C. Itago ang basic technical issue imbes na i-assist", ok: false, tip: "Bawas HP—mahalaga ang proactive technical assistance at teamwork." }
-        ]
-      }
-    ];
-
-    let roundIndex = 0;
-    let score = 0;
-    let hp = 3;
-    let gameAwardedXP = false;
 
     function addXP(amount) {
       xp = Math.min(100, xp + amount);
@@ -580,8 +539,9 @@
         visitedTabs.add(tabId);
         addXP(15);
       }
-      if (tabId === "arcade" && roundIndex === 0 && score === 0 && hp === 3) {
-        renderRound();
+      if (tabId !== "arcade" && gameRunning && !gamePaused) {
+        gamePaused = true;
+        document.getElementById("g-status").textContent = "Paused";
       }
     }
 
@@ -611,83 +571,223 @@
       });
     }
 
-    function startGame() {
-      roundIndex = 0;
+    // --- Canvas Action Game ---
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const player = { x: 400, y: 312, w: 96, h: 20, speed: 7.5 };
+    let keys = { left: false, right: false };
+    let drops = [];
+    let score = 0;
+    let hp = 3;
+    let gameRunning = false;
+    let gamePaused = false;
+    let spawnTimer = 0;
+    let lastTime = 0;
+
+    const goodTokens = ["DC 5V", "CODE", "DATA", "OS"];
+    const badTokens = ["BUG", "SHORT", "LOOP"];
+
+    function setMove(dir, active) {
+      keys[dir] = active;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!gameRunning || gamePaused) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const pointerX = (e.clientX - rect.left) * scaleX;
+      player.x = Math.max(0, Math.min(canvas.width - player.w, pointerX - player.w / 2));
+    });
+
+    function updateArcadeHUD(statusText) {
+      document.getElementById("g-score").textContent = score;
+      document.getElementById("g-hp").textContent = hp;
+      if (statusText) document.getElementById("g-status").textContent = statusText;
+    }
+
+    function startArcade() {
       score = 0;
       hp = 3;
-      updateHUD();
-      renderRound();
+      drops = [];
+      spawnTimer = 0;
+      player.x = (canvas.width - player.w) / 2;
+      gameRunning = true;
+      gamePaused = false;
+      lastTime = performance.now();
+      updateArcadeHUD("Playing");
+      requestAnimationFrame(gameLoop);
     }
 
-    function updateHUD() {
-      document.getElementById("round-label").textContent = `${Math.min(roundIndex + 1, levels.length)} / ${levels.length}`;
-      document.getElementById("score-label").textContent = score;
-      document.getElementById("hp-label").textContent = `${hp} / 3`;
+    function togglePause() {
+      if (!gameRunning) return;
+      gamePaused = !gamePaused;
+      updateArcadeHUD(gamePaused ? "Paused" : "Playing");
+      if (!gamePaused) {
+        lastTime = performance.now();
+        requestAnimationFrame(gameLoop);
+      }
     }
 
-    function renderRound() {
-      const fb = document.getElementById("game-feedback");
-      const nextBtn = document.getElementById("next-btn");
-      const choicesEl = document.getElementById("game-choices");
-      fb.className = "feedback";
-      fb.style.display = "none";
-      nextBtn.style.display = "none";
-      choicesEl.innerHTML = "";
+    function spawnDrop() {
+      const isBad = Math.random() < 0.34;
+      const label = isBad
+        ? badTokens[Math.floor(Math.random() * badTokens.length)]
+        : goodTokens[Math.floor(Math.random() * goodTokens.length)];
+      drops.push({
+        x: 24 + Math.random() * (canvas.width - 90),
+        y: -28,
+        w: 64,
+        h: 28,
+        vy: 2.6 + Math.random() * 2.1 + Math.min(2.5, score * 0.03),
+        bad: isBad,
+        label
+      });
+    }
+
+    function rectsOverlap(a, b) {
+      return (
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y
+      );
+    }
+
+    function drawScene(overlayTitle, overlaySub) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle grid background
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 44) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 44) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Falling tokens
+      for (const d of drops) {
+        ctx.fillStyle = d.bad ? "rgba(239, 68, 68, 0.25)" : "rgba(34, 197, 94, 0.25)";
+        ctx.strokeStyle = d.bad ? "#ef4444" : "#22c55e";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(d.x, d.y, d.w, d.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = d.bad ? "#fecaca" : "#dcfce7";
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(d.label, d.x + d.w / 2, d.y + d.h / 2 + 0.5);
+      }
+
+      // Player catcher bar
+      const grad = ctx.createLinearGradient(player.x, player.y, player.x + player.w, player.y);
+      grad.addColorStop(0, "#38bdf8");
+      grad.addColorStop(1, "#a855f7");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(player.x, player.y, player.w, player.h, 10);
+      ctx.fill();
+
+      ctx.fillStyle = "#061024";
+      ctx.font = "bold 12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CPE BUS", player.x + player.w / 2, player.y + player.h / 2 + 0.5);
+
+      if (overlayTitle) {
+        ctx.fillStyle = "rgba(7, 11, 23, 0.78)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#eef2ff";
+        ctx.font = "bold 24px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(overlayTitle, canvas.width / 2, canvas.height / 2 - 14);
+
+        ctx.fillStyle = "#9fb0d9";
+        ctx.font = "15px system-ui, sans-serif";
+        ctx.fillText(overlaySub, canvas.width / 2, canvas.height / 2 + 16);
+      }
+    }
+
+    function gameLoop(now) {
+      if (!gameRunning || gamePaused) return;
+      const dt = Math.min(32, now - lastTime);
+      lastTime = now;
+
+      if (keys.left) player.x -= player.speed * (dt / 16.67);
+      if (keys.right) player.x += player.speed * (dt / 16.67);
+      player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+
+      spawnTimer += dt;
+      if (spawnTimer > 680) {
+        spawnTimer = 0;
+        spawnDrop();
+      }
+
+      const nextDrops = [];
+      for (const d of drops) {
+        d.y += d.vy * (dt / 16.67);
+        if (rectsOverlap(player, d)) {
+          if (d.bad) {
+            hp = Math.max(0, hp - 1);
+            updateArcadeHUD("Hit by " + d.label + "!");
+          } else {
+            score += 10;
+            updateArcadeHUD("Caught " + d.label + "!");
+          }
+          continue;
+        }
+        if (d.y < canvas.height + 30) {
+          nextDrops.push(d);
+        }
+      }
+      drops = nextDrops;
 
       if (hp <= 0) {
-        document.getElementById("game-tag").textContent = "System Alert";
-        document.getElementById("game-prompt").textContent = `Naubos ang HP (Score: ${score} pts). I-click ang "Restart Game" para subukan ulit!`;
+        gameRunning = false;
+        updateArcadeHUD("Game Over");
+        drawScene("System Overload! (0 HP)", `Final Score: ${score} pts — Click "Start / Restart" to try again.`);
         return;
       }
 
-      if (roundIndex >= levels.length) {
-        document.getElementById("game-tag").textContent = "Arcade Complete!";
-        document.getElementById("game-prompt").textContent = `Tapos na ang 4 stages! Final Score: ${score} pts with ${hp} HP left.`;
-        if (!gameAwardedXP) {
-          gameAwardedXP = true;
+      if (score >= 80) {
+        gameRunning = false;
+        updateArcadeHUD("Cleared!");
+        if (!arcadeXPClaimed) {
+          arcadeXPClaimed = true;
           addXP(25);
         }
+        drawScene("Mission Cleared! (+25 XP)", `Score: ${score} pts with ${hp} HP left!`);
         return;
       }
 
-      const item = levels[roundIndex];
-      document.getElementById("game-tag").textContent = `Stage ${roundIndex + 1} • ${item.tag}`;
-      document.getElementById("game-prompt").textContent = item.prompt;
-
-      item.choices.forEach(ch => {
-        const btn = document.createElement("button");
-        btn.className = "choice-btn";
-        btn.textContent = ch.text;
-        btn.onclick = () => selectChoice(ch);
-        choicesEl.appendChild(btn);
-      });
-      updateHUD();
-    }
-
-    function selectChoice(ch) {
-      document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
-      const fb = document.getElementById("game-feedback");
-      fb.style.display = "block";
-      if (ch.ok) {
-        score += 25;
-        fb.className = "feedback ok";
-        fb.textContent = `+25 pts — ${ch.tip}`;
-      } else {
-        hp = Math.max(0, hp - 1);
-        fb.className = "feedback bad";
-        fb.textContent = `-1 HP — ${ch.tip}`;
-      }
-      updateHUD();
-      document.getElementById("next-btn").style.display = "inline-block";
-    }
-
-    function nextRound() {
-      roundIndex++;
-      renderRound();
+      drawScene(null, null);
+      requestAnimationFrame(gameLoop);
     }
 
     renderSkills();
-    renderRound();
+    drawScene("CpE Volt & Code Catcher", "Click \"Start / Restart\" above to move and catch DC 5V / CODE / DATA!");
   </script>
 </body>
 </html>
