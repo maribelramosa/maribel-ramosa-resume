@@ -3,953 +3,565 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — BLINK VIP Lounge Catch Resume</title>
+  <title>Maribel R. Ramosa — Interactive CpE Resume</title>
   <style>
     :root {
-      --bg: #08040e;
-      --panel: rgba(22, 10, 34, 0.95);
-      --panel-2: rgba(36, 16, 54, 0.95);
-      --pink: #ff2e93;
-      --pink-soft: #ff77ba;
-      --gold: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
-      --text: #fff8fc;
-      --muted: #dac2eb;
-      --border: rgba(255, 46, 147, 0.34);
+      --bg: #0b1020;
+      --panel: #131b33;
+      --panel-2: #192444;
+      --text: #eef2ff;
+      --muted: #9fb0d9;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 8%, rgba(255, 46, 147, 0.24), transparent 42%),
-        radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.14), transparent 40%),
-        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b2852, var(--bg) 60%);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      padding: 14px;
-    }
-
-    .shell {
-      width: 100%;
-      max-width: 1140px;
-      display: flex;
-      flex-direction: column;
       gap: 12px;
-    }
-
-    .shell:fullscreen,
-    .shell:-webkit-full-screen {
-      width: 100vw;
-      height: 100vh;
-      max-width: none;
-      padding: 14px;
-      background: var(--bg);
-      overflow-y: auto;
-    }
-
-    .header {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .xp-box {
+      flex: 1 1 260px;
+    }
+
+    .xp-label {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand h1 {
-      font-size: 1.12rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bp-tag {
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pink), var(--gold));
-      color: #09040c;
-    }
-
-    .brand p {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-bottom: 6px;
     }
 
-    .hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .xp-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
     }
 
-    .hud-pill {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .xp-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
     }
 
-    .hud-pill span { color: var(--pink-soft); }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    button:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    button:active { transform: translateY(0); }
-
-    .btn-pink {
-      background: linear-gradient(90deg, var(--pink), #ff77ba);
-      color: #09040c;
-      box-shadow: 0 0 18px rgba(255, 46, 147, 0.35);
-    }
-
-    .btn-dark {
+    .btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .grid {
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, #0284c7, #7e22ce);
+      border: none;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #061024;
+      border-color: var(--accent);
+    }
+
+    .hero {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .stage-card, .info-card {
-      background: var(--panel);
+    .card {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-    }
-
-    canvas {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #0a0514;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 46, 147, 0.35);
-      display: block;
-      touch-action: none;
-    }
-
-    .dead-overlay {
-      position: absolute;
-      inset: 0;
-      border-radius: 12px;
-      background: rgba(9, 4, 18, 0.88);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
+      border-radius: 14px;
       padding: 16px;
     }
 
-    .dead-overlay.show { display: flex; }
-
-    .dead-title {
-      font-size: 1.7rem;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      color: var(--rose);
-    }
-
-    .dead-stats {
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .ctrl-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-
-    .ctrl-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .ctrl-btns button {
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      background: #301644;
-      color: #fff;
-    }
-
-    .module-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    @media (max-width: 560px) {
-      .module-tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .m-tab {
-      background: var(--panel-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 6px;
-      border-radius: 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .m-tab.unlocked {
-      color: var(--text);
-      border-color: rgba(255, 46, 147, 0.55);
-      background: rgba(255, 46, 147, 0.16);
-    }
-
-    .m-tab.active {
-      outline: 2px solid var(--pink-soft);
-      color: #fff;
-    }
-
-    .info-card {
-      padding: 18px;
-      max-height: 600px;
-      overflow-y: auto;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--pink-soft);
-      background: rgba(255, 46, 147, 0.15);
-      border: 1px solid rgba(255, 46, 147, 0.4);
-      padding: 3px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .info-card h2 {
-      font-size: 1.24rem;
-      line-height: 1.25;
-    }
-
-    .subline {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.89rem;
-    }
-
-    .box ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
     }
 
     .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 46, 147, 0.18);
-      border: 1px solid rgba(255, 46, 147, 0.42);
-      color: #ffe4f2;
-    }
-
-    .banner {
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 10, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .overlay.open { display: flex; }
-
-    .sheet {
-      background: #150920;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 740px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-
-    .sec h4 {
-      color: var(--pink-soft);
-      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
     }
 
-    .sec p, .sec li {
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .skill-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
       font-size: 0.88rem;
-      line-height: 1.48;
-      color: #f8e8f2;
+      cursor: pointer;
     }
 
-    .sec ul { padding-left: 18px; }
+    .skill-btn.selected {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--ok);
+      color: #bbf7d0;
+    }
+
+    .skill-detail {
+      background: var(--panel-2);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-feedback.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid var(--ok);
+      color: #dcfce7;
+    }
+
+    .quiz-feedback.retry {
+      display: block;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--warn);
+      color: #fef3c7;
+    }
+
+    ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    li { margin-bottom: 6px; }
+
+    @media (max-width: 640px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .avatar {
+        margin: 0 auto;
+      }
+      .badge-row {
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding: 0;
+      }
+      .topbar, .tabs, .filter-bar, #quest-tab-btn {
+        display: none !important;
+      }
+      .section {
+        display: block !important;
+        background: #fff;
+        color: #111;
+        border: 1px solid #ddd;
+        margin-bottom: 16px;
+      }
+      .card, .skill-detail {
+        background: #f9fafb;
+        color: #111;
+        border: 1px solid #e5e7eb;
+      }
+      h2, .avatar {
+        color: #111;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="shell" id="shell">
-    <header class="header">
-      <div class="brand">
-        <h1>Maribel R. Ramosa <span class="bp-tag">BLINK VIP Lounge</span></h1>
-        <p>Move: A/D or ←/→ or Mouse/Touch • Catch Lightsticks for points & resume info • Dodge HATERS • Full Screen: F</p>
+  <div class="container">
+    <div class="topbar">
+      <div class="xp-box">
+        <div class="xp-label">
+          <span><strong>Candidate Level:</strong> <span id="level-text">Lv. 1 — CpE Explorer</span></span>
+          <span><strong id="xp-text">20</strong> / 100 XP</span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xp-fill"></div>
+        </div>
       </div>
-      <div class="hud">
-        <div class="hud-pill">Score: <span id="hudScore">0</span></div>
-        <div class="hud-pill">Best: <span id="hudBest">0</span></div>
-        <div class="hud-pill">Combo: <span id="hudCombo">x1</span></div>
-        <div class="hud-pill">Lives: <span id="hudLives">♥♥♥</span></div>
-        <div class="hud-pill">Info: <span id="hudInfo">1/5</span></div>
-        <button class="btn-dark" id="musicBtn" onclick="toggleMusic()">Music: OFF</button>
-        <button class="btn-dark" id="fsBtn" onclick="toggleFullscreen()">Full Screen</button>
-        <button class="btn-pink" onclick="openResume()">Full Resume</button>
-        <button class="btn-dark" onclick="resetCatchGame()">Back to Start</button>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <header class="hero">
+      <div class="avatar">MRR</div>
+      <div>
+        <h1 style="font-size: 1.7rem;">Maribel R. Ramosa</h1>
+        <p class="meta">BS in Computer Engineering • PUP Parañaque Campus (2024–Present)</p>
+        <div class="badge-row">
+          <span class="pill">Hardware &amp; Arduino</span>
+          <span class="pill">Software &amp; Simulation</span>
+          <span class="pill">IT Intern (OJT)</span>
+          <span class="pill">Las Piñas City</span>
+        </div>
+        <p class="meta" id="contact-line">
+          Phone: [Add Contact Number] • Email: [Add Email] • Location: Elias Aldana, Tabon 2, Las Piñas City
+        </p>
       </div>
     </header>
 
-    <main class="grid">
-      <section class="stage-card">
-        <div class="canvas-wrap">
-          <canvas id="loungeCanvas" width="840" height="510"></canvas>
-          <div class="dead-overlay" id="deadOverlay">
-            <div class="dead-title">YOU ARE DEAD!</div>
-            <div class="dead-stats" id="deadStats">Score: 0 • Lightsticks Caught: 0</div>
-            <button class="btn-pink" onclick="resetCatchGame()">Play Again (Back to Start)</button>
-          </div>
+    <nav class="tabs" aria-label="Resume Sections">
+      <button class="btn active" data-tab="overview" onclick="openTab('overview', this)">Profile &amp; Education</button>
+      <button class="btn" data-tab="projects" onclick="openTab('projects', this)">Projects &amp; OJT</button>
+      <button class="btn" data-tab="skills" onclick="openTab('skills', this)">Skill Matrix</button>
+      <button class="btn primary" id="quest-tab-btn" data-tab="quest" onclick="openTab('quest', this)">Recruiter Quest (+XP)</button>
+    </nav>
+
+    <section id="overview" class="section active">
+      <h2>Career Objective &amp; Education</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Mission</span>
+          <h3>Career Objective</h3>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            To apply academic knowledge, extracurricular experiences, and practical skills in a professional
+            environment while contributing meaningfully and continuously growing technical, communication, and
+            problem-solving skills as a responsible and adaptable team member.
+          </p>
         </div>
-
-        <div class="ctrl-bar">
-          <span><strong>VIP Backstage Lounge</strong> — Catch <strong>BLACKPINK Lightsticks</strong> • Dodge <strong>HATERS</strong> (3 ♥ = DEAD).</span>
-          <div class="ctrl-btns">
-            <button onclick="moveCatcher(-42)">← LEFT</button>
-            <button onclick="moveCatcher(42)">RIGHT →</button>
-          </div>
+        <div class="card">
+          <span class="tag">Academic Path</span>
+          <h3>Education &amp; Reference</h3>
+          <ul>
+            <li><strong>BS in Computer Engineering</strong> — Polytechnic University of the Philippines (PUP) Parañaque Campus (2024–Present)</li>
+            <li><strong>Senior High School</strong> — Holy Rosary Academy of Las Piñas City (2022–2024)</li>
+            <li><strong>Reference:</strong> Kenneth E. Abaja, College Instructor</li>
+          </ul>
         </div>
-
-        <div class="module-tabs" id="moduleTabs"></div>
-      </section>
-
-      <aside class="info-card" id="infoPanel"></aside>
-    </main>
-  </div>
-
-  <div class="overlay" id="resumeOverlay" onclick="if(event.target===this) closeResume()">
-    <div class="sheet">
-      <div class="sheet-head">
-        <div>
-          <h3>Maribel R. Ramosa</h3>
-          <p class="subline">09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City</p>
-        </div>
-        <button class="btn-dark" onclick="closeResume()">Close ✕</button>
       </div>
+    </section>
 
-      <div class="sec">
-        <h4>Career Objective</h4>
-        <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>
+    <section id="projects" class="section">
+      <h2>Experience &amp; Academic Projects</h2>
+      <div class="filter-bar">
+        <button class="btn active" onclick="filterItems('all', this)">All (5)</button>
+        <button class="btn" onclick="filterItems('hardware', this)">Hardware / Electronics</button>
+        <button class="btn" onclick="filterItems('software', this)">Software / Coding</button>
+        <button class="btn" onclick="filterItems('internship', this)">IT Internship</button>
       </div>
+      <div class="grid-2" id="items-grid">
+        <article class="card item" data-cat="internship">
+          <span class="tag">IT Intern (OJT)</span>
+          <h3>Oneworld Alliance Logistics Corporation</h3>
+          <p class="meta" style="margin-bottom: 8px;">Parañaque City, Philippines</p>
+          <ul>
+            <li>Performed data encoding and data entry to maintain accurate operational records.</li>
+            <li>Provided basic technical assistance for computer hardware and software tasks.</li>
+          </ul>
+        </article>
 
-      <div class="sec">
-        <h4>Education</h4>
-        <ul>
-          <li><strong>Bachelor of Science in Computer Engineering</strong> (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
-          <li><strong>Senior High School</strong> (2022 – 2024) — Holy Rosary Academy Of Las Piñas City</li>
-        </ul>
-      </div>
+        <article class="card item" data-cat="hardware">
+          <span class="tag">Hardware / Arduino</span>
+          <h3>Fire Detector and Alarm System</h3>
+          <ul>
+            <li>Collaborated on designing and developing an Arduino-based fire detector and alarm system.</li>
+            <li>Assisted with hardware assembly, circuit integration, and system testing.</li>
+          </ul>
+        </article>
 
-      <div class="sec">
-        <h4>Work Experience</h4>
-        <ul>
-          <li><strong>IT Intern (On-the-Job Trainee)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City, Philippines: Performed data encoding and data entry tasks to maintain accurate records; provided basic technical assistance with computer hardware and software-related tasks.</li>
-        </ul>
-      </div>
+        <article class="card item" data-cat="hardware">
+          <span class="tag">Electronics Hardware</span>
+          <h3>Rectifier — AC to DC Converter</h3>
+          <ul>
+            <li>Designed and assembled an AC-to-DC rectifier circuit with a team.</li>
+            <li>Supported circuit construction, component testing, and output verification.</li>
+          </ul>
+        </article>
 
-      <div class="sec">
-        <h4>Academic Projects</h4>
-        <ul>
-          <li><strong>Fire Detector and Alarm System (Hardware/Arduino):</strong> Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.</li>
-          <li><strong>Rectifier - AC to DC Converter (Electronics Hardware):</strong> Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.</li>
-          <li><strong>Numerical Methods Final Project (Software/Coding):</strong> Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.</li>
-          <li><strong>Operating System Final Project (Software/Coding):</strong> Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.</li>
-        </ul>
-      </div>
+        <article class="card item" data-cat="software">
+          <span class="tag">Software / Coding</span>
+          <h3>Numerical Methods Final Project</h3>
+          <ul>
+            <li>Collaborated on building a software project applying numerical methods.</li>
+            <li>Assisted in coding, testing, and validating computational solutions.</li>
+          </ul>
+        </article>
 
-      <div class="sec">
-        <h4>Key Competencies</h4>
-        <p>Communication Skills, Teamwork and Collaboration, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn.</p>
+        <article class="card item" data-cat="software">
+          <span class="tag">Software / Coding</span>
+          <h3>Operating System Final Project</h3>
+          <ul>
+            <li>Developed an operating system project covering software concepts and algorithm simulation.</li>
+            <li>Contributed to planning, documentation, and implementation.</li>
+          </ul>
+        </article>
       </div>
+    </section>
 
-      <div class="sec">
-        <h4>Reference</h4>
-        <p><strong>Kenneth E. Abaja</strong> — College Instructor • 09218889227 • kenneth.abaja08@gmail.com</p>
+    <section id="skills" class="section">
+      <h2>Key Competencies (Click a Skill)</h2>
+      <div class="skills-wrap" id="skills-wrap"></div>
+      <div class="skill-detail" id="skill-detail">
+        Click any competency pill above to see how it connects to Maribel's academic projects and internship experience.
       </div>
-    </div>
+    </section>
+
+    <section id="quest" class="section">
+      <h2>Recruiter Mini-Quest</h2>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
+        <strong>Scenario:</strong> A team needs someone who can help verify an AC-to-DC circuit output, assist with basic hardware/software troubleshooting, and keep documentation organized during a project sprint. Which combination best fits Maribel's background?
+      </p>
+      <button class="quiz-option" onclick="answerQuest(false, this)">
+        A. Only pure mobile game design with no hardware or documentation experience
+      </button>
+      <button class="quiz-option" onclick="answerQuest(true, this)">
+        B. Hands-on electronics testing (Rectifier/Arduino), IT intern technical/data support, and structured planning/documentation
+      </button>
+      <button class="quiz-option" onclick="answerQuest(false, this)">
+        C. High-frequency stock trading with zero teamwork or testing background
+      </button>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </section>
   </div>
 
   <script>
-    const RESUME_SECTIONS = [
-      {
-        id: 'profile',
-        tab: '1. Profile',
-        badge: 'Personal & Career Objective',
-        title: 'Maribel R. Ramosa',
-        sub: '09916701167 • maribelramosa10@gmail.com • Elias Aldana Tabon 2, Las Piñas City',
-        bullets: [
-          'Career Objective: To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.'
-        ],
-        tags: ['BS Computer Engineering', 'Las Piñas City', 'BLINK VIP']
-      },
-      {
-        id: 'education',
-        tab: '2. Education',
-        badge: 'Academic Background',
-        title: 'Education',
-        sub: 'PUP Parañaque Campus & Holy Rosary Academy of Las Piñas City',
-        bullets: [
-          'Bachelor of Science in Computer Engineering (2024 – Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus',
-          'Senior High School (2022 – 2024) — Holy Rosary Academy Of Las Piñas City'
-        ],
-        tags: ['PUP Parañaque', '2024–Present', 'Holy Rosary Academy']
-      },
-      {
-        id: 'ojt',
-        tab: '3. OJT',
-        badge: 'Work Experience',
-        title: 'IT Intern (On-the-Job Trainee)',
-        sub: 'Oneworld Alliance Logistics Corporation • Parañaque City, Philippines',
-        bullets: [
-          'Performed data encoding and data entry tasks to maintain accurate records.',
-          'Provided basic technical assistance with computer hardware and software-related tasks.'
-        ],
-        tags: ['Data Encoding', 'Accurate Records', 'Hardware & Software Support']
-      },
-      {
-        id: 'projects',
-        tab: '4. Projects',
-        badge: 'Hardware & Coding Projects',
-        title: 'Academic Projects',
-        sub: 'Arduino, Electronics Circuits & Software Development',
-        bullets: [
-          'Fire Detector and Alarm System (Hardware/Arduino): Designed and developed an Arduino-based fire detector and alarm system; assisted in hardware assembly, circuit integration, and system testing.',
-          'Rectifier - AC to DC Converter (Electronics Hardware): Designed and assembled an AC to DC rectifier circuit; assisted in circuit construction, component testing, and output verification.',
-          'Numerical Methods Final Project (Software/Coding): Developed a software project applying numerical methods; assisted in coding, testing, and validating computational solutions.',
-          'Operating System Final Project (Software/Coding): Developed an operating system project involving software concepts and algorithm simulation; contributed to planning, documentation, and project implementation.'
-        ],
-        tags: ['Arduino', 'AC-to-DC Rectifier', 'Numerical Methods', 'OS Project']
-      },
-      {
-        id: 'skills',
-        tab: '5. Skills & Ref',
-        badge: 'Key Competencies & Reference',
-        title: 'Key Competencies & Reference',
-        sub: 'Strengths & Character Reference',
-        bullets: [
-          'Reference: Kenneth E. Abaja (College Instructor) — 09218889227 • kenneth.abaja08@gmail.com'
-        ],
-        tags: [
-          'Communication Skills', 'Teamwork and Collaboration', 'Problem-Solving',
-          'Critical Thinking', 'Adaptability', 'Time Management',
-          'Organizational Skills', 'Attention to Detail', 'Willingness to Learn'
-        ]
-      }
-    ];
+    let xp = 20;
+    let questSolved = false;
+    const visitedTabs = new Set(["overview"]);
 
-    let audioCtx = null;
-    let musicOn = false;
-    let musicTimer = null;
-    let beatIdx = 0;
-
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playTone(freq, dur = 0.08, type = 'triangle', vol = 0.045) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    }
-
-    const loungeNotes = [293.66, 369.99, 440.0, 587.33, 523.25, 440.0, 369.99, 440.0];
-
-    window.toggleMusic = function() {
-      ensureAudio();
-      musicOn = !musicOn;
-      document.getElementById('musicBtn').textContent = `Music: ${musicOn ? 'ON' : 'OFF'}`;
-      if (musicOn) {
-        beatIdx = 0;
-        musicTimer = setInterval(() => {
-          if (musicOn && audioCtx) {
-            playTone(loungeNotes[beatIdx % loungeNotes.length], 0.11, 'sawtooth', 0.02);
-            beatIdx++;
-          }
-        }, 210);
-      } else if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
-      }
+    const skillsData = {
+      "Communication Skills": "Supports clear coordination in group engineering builds, documentation, and team handoffs.",
+      "Teamwork and Collaboration": "Applied across multi-person hardware builds, software projects, and internship tasks.",
+      "Problem-Solving": "Useful when debugging circuits, validating computational outputs, or assisting with IT issues.",
+      "Critical Thinking": "Helps evaluate test results, system behavior, and numerical or algorithm outcomes.",
+      "Adaptability": "Helpful when shifting between hardware assembly, coding/simulation, and office data tasks.",
+      "Time Management": "Supports meeting academic project milestones alongside ongoing coursework.",
+      "Organizational Skills": "Aligns with accurate data encoding, record-keeping, and project planning.",
+      "Attention to Detail": "Key for circuit component checks, output verification, and clean data entry.",
+      "Willingness to Learn": "Drives growth across emerging engineering tools, systems, and workplace workflows."
     };
 
-    window.toggleFullscreen = function() {
-      const el = document.getElementById('shell');
-      if (!document.fullscreenElement) {
-        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    };
+    function addXP(amount) {
+      xp = Math.min(100, xp + amount);
+      document.getElementById("xp-text").textContent = xp;
+      document.getElementById("xp-fill").style.width = xp + "%";
+      const level = xp >= 80 ? "Lv. 3 — Project Ready" : xp >= 45 ? "Lv. 2 — Systems Builder" : "Lv. 1 — CpE Explorer";
+      document.getElementById("level-text").textContent = level;
+    }
 
-    document.addEventListener('fullscreenchange', () => {
-      document.getElementById('fsBtn').textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
-    });
+    function openTab(tabId, btnEl) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tabs .btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
 
-    const canvas = document.getElementById('loungeCanvas');
-    const ctx = canvas.getContext('2d');
-    const keys = {};
-
-    const CATCHER_Y = 445;
-    const CATCHER_W = 128;
-
-    let catcherX, drops, sparks, popups, unlocked, activeTab, score, bestScore, combo, lives, caughtCount, spawnTimer, isDead;
-    bestScore = 100;
-
-    function addSpark(x, y, color, n = 16) {
-      for (let i = 0; i < n; i++) {
-        const ang = (Math.PI * 2 * i) / n + Math.random() * 0.3;
-        const spd = 1.6 + Math.random() * 3.2;
-        sparks.push({
-          x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          r: 2.2 + Math.random() * 2.2,
-          color,
-          life: 28 + Math.random() * 12
-        });
+      if (!visitedTabs.has(tabId)) {
+        visitedTabs.add(tabId);
+        addXP(15);
       }
     }
 
-    function addPopup(x, y, text, color = '#ff77ba') {
-      popups.push({ x, y, text, color, life: 45 });
+    function filterItems(category, btnEl) {
+      document.querySelectorAll(".filter-bar .btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll("#items-grid .item").forEach(card => {
+        const match = category === "all" || card.dataset.cat === category;
+        card.style.display = match ? "block" : "none";
+      });
     }
 
-    function resetCatchGame() {
-      catcherX = canvas.width / 2;
-      drops = [];
-      sparks = [];
-      popups = [];
-      unlocked = new Set(['profile']);
-      activeTab = 'profile';
-      score = 100;
-      combo = 1;
-      lives = 3;
-      caughtCount = 0;
-      spawnTimer = 15;
-      isDead = false;
-      document.getElementById('deadOverlay').classList.remove('show');
-      updateHud();
-      renderTabs();
-      renderInfo();
+    function renderSkills() {
+      const wrap = document.getElementById("skills-wrap");
+      const detail = document.getElementById("skill-detail");
+      Object.keys(skillsData).forEach((skill, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "skill-btn";
+        btn.textContent = skill;
+        btn.onclick = () => {
+          document.querySelectorAll(".skill-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          detail.innerHTML = `<strong>${skill}:</strong> ${skillsData[skill]}`;
+          if (idx === 0) addXP(5);
+        };
+        wrap.appendChild(btn);
+      });
     }
 
-    function updateHud() {
-      if (score > bestScore) bestScore = score;
-      document.getElementById('hudScore').textContent = score;
-      document.getElementById('hudBest').textContent = bestScore;
-      document.getElementById('hudCombo').textContent = `x${combo}`;
-      document.getElementById('hudLives').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
-      document.getElementById('hudInfo').textContent = `${unlocked.size}/5`;
-    }
-
-    function renderTabs() {
-      const el = document.getElementById('moduleTabs');
-      el.innerHTML = RESUME_SECTIONS.map(m => {
-        const isUnl = unlocked.has(m.id);
-        const isAct = m.id === activeTab;
-        return `<button class="m-tab ${isUnl ? 'unlocked' : ''} ${isAct ? 'active' : ''}" onclick="openSec('${m.id}')">${isUnl ? '♥ ' : '🔒 '}${m.tab}</button>`;
-      }).join('');
-    }
-
-    function renderInfo() {
-      const mod = RESUME_SECTIONS.find(m => m.id === activeTab) || RESUME_SECTIONS[0];
-      const panel = document.getElementById('infoPanel');
-      const allDone = unlocked.size === RESUME_SECTIONS.length;
-      const banner = allDone
-        ? `<div class="banner">ALL 5 RESUME SECTIONS UNLOCKED! Keep catching for higher points or open Full Resume.</div>`
-        : '';
-
-      panel.innerHTML = `
-        ${banner}
-        <span class="badge">${mod.badge}</span>
-        <h2>${mod.title}</h2>
-        <p class="subline">${mod.sub}</p>
-        <div class="box">
-          <ul>${mod.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-          <div class="tags">${mod.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-        </div>
-      `;
-    }
-
-    window.openSec = function(id) {
-      activeTab = id;
-      renderTabs();
-      renderInfo();
-    };
-
-    window.moveCatcher = function(dx) {
-      if (isDead) return;
-      catcherX = Math.max(75, Math.min(canvas.width - 75, catcherX + dx));
-    };
-
-    window.openResume = () => document.getElementById('resumeOverlay').classList.add('open');
-    window.closeResume = () => document.getElementById('resumeOverlay').classList.remove('open');
-
-    canvas.addEventListener('mousemove', (e) => {
-      if (isDead) return;
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      catcherX = Math.max(75, Math.min(canvas.width - 75, mx));
-    });
-
-    canvas.addEventListener('touchmove', (e) => {
-      if (isDead || !e.touches[0]) return;
-      const rect = canvas.getBoundingClientRect();
-      const tx = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width);
-      catcherX = Math.max(75, Math.min(canvas.width - 75, tx));
-    }, { passive: true });
-
-    window.addEventListener('keydown', (e) => {
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-      const k = e.key.toLowerCase();
-      keys[k] = true;
-      if (k === 'f') toggleFullscreen();
-    });
-
-    window.addEventListener('keyup', (e) => {
-      keys[e.key.toLowerCase()] = false;
-    });
-
-    function onCatchLightstick(x, y) {
-      caughtCount += 1;
-      const pts = 200 * combo;
-      score += pts;
-      combo = Math.min(5, combo + 1);
-
-      const next = RESUME_SECTIONS.find(m => !unlocked.has(m.id));
-      if (next) {
-        unlocked.add(next.id);
-        activeTab = next.id;
-        addPopup(x, y - 16, `+${pts} • ${next.tab}!`, '#ff77ba');
+    function answerQuest(isCorrect) {
+      const fb = document.getElementById("quiz-feedback");
+      if (isCorrect) {
+        fb.className = "quiz-feedback ok";
+        fb.textContent = "Tama! Her experience in hardware/circuit testing, OS/numerical software projects, IT internship support, and documentation fits that workflow.";
+        if (!questSolved) {
+          questSolved = true;
+          addXP(20);
+        }
       } else {
-        addPopup(x, y - 16, `+${pts} PTS!`, '#34d399');
-      }
-      playTone(880, 0.1, 'triangle', 0.055);
-      updateHud();
-      renderTabs();
-      renderInfo();
-    }
-
-    function onHitHater(x, y) {
-      lives -= 1;
-      combo = 1;
-      addSpark(x, y, '#fb7185', 16);
-      addPopup(x, y - 16, '-1 ♥ HATER!', '#fb7185');
-      playTone(210, 0.12, 'sawtooth', 0.05);
-      updateHud();
-      if (lives <= 0) {
-        isDead = true;
-        playTone(150, 0.22, 'sawtooth', 0.06);
-        document.getElementById('deadStats').textContent = `Final Score: ${score} • Best: ${bestScore} • Lightsticks Caught: ${caughtCount}`;
-        document.getElementById('deadOverlay').classList.add('show');
+        fb.className = "quiz-feedback retry";
+        fb.textContent = "Subukan ulit! Tingnan ang projects at OJT experience niya sa hardware testing, software/simulation, at documentation.";
       }
     }
 
-    function update() {
-      if (isDead) return;
-
-      if (keys['arrowleft'] || keys['a']) catcherX -= 6.5;
-      if (keys['arrowright'] || keys['d']) catcherX += 6.5;
-      catcherX = Math.max(75, Math.min(canvas.width - 75, catcherX));
-
-      spawnTimer--;
-      if (spawnTimer <= 0) {
-        spawnTimer = 34;
-        drops.push({
-          x: 90 + Math.random() * (canvas.width - 180),
-          y: 75,
-          vy: 4.3 + Math.random() * 1.4,
-          kind: Math.random() < 0.62 ? 'lightstick' : 'hater'
-        });
-      }
-
-      for (let i = drops.length - 1; i >= 0; i--) {
-        const d = drops[i];
-        d.y += d.vy;
-
-        const nearY = Math.abs(d.y - CATCHER_Y) < 24;
-        const nearX = Math.abs(d.x - catcherX) < CATCHER_W * 0.55;
-
-        if (nearY && nearX) {
-          drops.splice(i, 1);
-          if (d.kind === 'lightstick') {
-            addSpark(d.x, d.y, '#ff2e93', 18);
-            onCatchLightstick(d.x, d.y);
-          } else {
-            onHitHater(d.x, d.y);
-          }
-          continue;
-        }
-
-        if (d.y > canvas.height + 24) {
-          drops.splice(i, 1);
-        }
-      }
-
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life--;
-        if (s.life <= 0) sparks.splice(i, 1);
-      }
-
-      for (let i = popups.length - 1; i >= 0; i--) {
-        popups[i].y -= 0.75;
-        popups[i].life--;
-        if (popups[i].life <= 0) popups.splice(i, 1);
-      }
-    }
-
-    function drawVipLoungeBackground() {
-      // Velvet VIP lounge wall
-      ctx.fillStyle = '#13081f';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Glowing neon pink & gold backstage arch
-      ctx.strokeStyle = 'rgba(255, 46, 147, 0.28)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(canvas.width / 2, 230, 260, Math.PI, 0);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.22)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(canvas.width / 2, 230, 242, Math.PI, 0);
-      ctx.stroke();
-
-      // Warm backstage wall sconces
-      for (const lx of [120, canvas.width - 120]) {
-        ctx.fillStyle = '#fbbf24';
-        ctx.beginPath();
-        ctx.arc(lx, 120, 10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Lounge floor
-      ctx.fillStyle = '#210e34';
-      ctx.fillRect(0, 468, canvas.width, canvas.height - 468);
-      ctx.fillStyle = '#ff2e93';
-      ctx.fillRect(0, 468, canvas.width, 3);
-
-      ctx.fillStyle = '#ffb3d9';
-      ctx.font = 'bold 11px system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('BLACKPINK VIP BACKSTAGE LOUNGE • CATCH LIGHTSTICKS FOR RESUME INFO', 20, 26);
-    }
-
-    function drawFallingLightstick(x, y) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = '#241830';
-      ctx.fillRect(-2.5, 4, 5, 13);
-      ctx.beginPath();
-      ctx.arc(0, -2, 10, 0, Math.PI * 2);
-      ctx.fillStyle = '#ff2e93';
-      ctx.fill();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawFallingHater(x, y) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = '#3b2c4a';
-      ctx.beginPath();
-      ctx.roundRect(-16, -12, 32, 24, 7);
-      ctx.fill();
-      ctx.strokeStyle = '#fb7185';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = '#ffe4e6';
-      ctx.font = 'bold 8.5px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('HATER', 0, 1);
-      ctx.restore();
-    }
-
-    function drawLightstickCatcher() {
-      ctx.save();
-      ctx.translate(catcherX, CATCHER_Y);
-
-      ctx.fillStyle = 'rgba(255, 46, 147, 0.24)';
-      ctx.beginPath();
-      ctx.roundRect(-CATCHER_W / 2, -10, CATCHER_W, 20, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#ff77ba';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 10px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('♥ BLINK CATCHER ♥', 0, 0);
-
-      ctx.restore();
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawVipLoungeBackground();
-
-      for (const d of drops) {
-        if (d.kind === 'lightstick') drawFallingLightstick(d.x, d.y);
-        else drawFallingHater(d.x, d.y);
-      }
-
-      drawLightstickCatcher();
-
-      for (const s of sparks) {
-        ctx.globalAlpha = Math.max(0, s.life / 35);
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      for (const p of popups) {
-        ctx.globalAlpha = Math.max(0, p.life / 45);
-        ctx.fillStyle = p.color;
-        ctx.font = 'bold 12px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(p.text, p.x, p.y);
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop() {
-      update();
-      draw();
-      requestAnimationFrame(loop);
-    }
-
-    resetCatchGame();
-    loop();
+    renderSkills();
   </script>
 </body>
 </html>
