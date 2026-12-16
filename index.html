@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARIBEL // PULSE BREAKER</title>
+  <title>MARIBEL // LOGIC OVERRIDE</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #44082c, #050308 74%);
+      background: radial-gradient(circle at 50% 0%, #3b0827, #060409 74%);
       color: #fdf2f8;
       min-height: 100vh;
       padding: 18px 14px 56px;
@@ -23,12 +23,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(17, 8, 23, 0.95);
+      background: rgba(18, 9, 24, 0.95);
       border: 1.5px solid rgba(255, 46, 147, 0.58);
       border-radius: 18px;
       padding: 13px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.2);
+      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.18);
     }
     .stats {
       display: flex;
@@ -102,12 +102,12 @@
       color: #06040a;
     }
     .act-btn {
-      padding: 0 16px;
+      padding: 0 15px;
       height: 46px;
       border-radius: 12px;
       border: none;
       font-weight: 900;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
     .jump-b {
@@ -115,7 +115,7 @@
       color: #06040a;
     }
     .dash-b {
-      background: #1c0d26;
+      background: #230f2f;
       color: #fbcfe8;
       border: 1.5px solid #f472b6;
     }
@@ -177,7 +177,7 @@
     <div class="hud">
       <div class="stats">
         <div><strong>HP:</strong> <span id="hpDisplay">♥♥♥</span></div>
-        <div><strong>CORES UNLOCKED:</strong> <span id="unlockedCount">0</span> / 5</div>
+        <div><strong>NODES OVERRIDDEN:</strong> <span id="unlockedCount">0</span> / 5</div>
         <div><strong>SCORE:</strong> <span id="scoreVal">0</span></div>
       </div>
       <div style="display:flex; gap:8px;">
@@ -198,18 +198,18 @@
           <div class="group">
             <button class="act-btn jump-b" onpointerdown="jump()">JUMP ▲</button>
             <button class="act-btn dash-b" onpointerdown="doDash()">DASH »</button>
-            <button class="act-btn zap-b" onpointerdown="firePulse()">PULSE ⚡</button>
+            <button class="act-btn zap-b" onpointerdown="fireSignal()">SIGNAL ⚡</button>
           </div>
         </div>
 
         <p class="tip">
-          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Pulse Slash: <strong>J / X / Enter</strong> • Respawn: <strong>R</strong>
+          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Signal Pulse: <strong>J / X / Enter</strong> • Respawn: <strong>R</strong>
         </p>
       </div>
 
       <div class="intel">
-        <h2>Unlocked Info</h2>
-        <p class="intel-sub">Basagin ang mga umiikot na CORE sa arena para lumabas ang info mo. Iwasan ang mga HAZARD!</p>
+        <h2>Unlocked CpE Dossier</h2>
+        <p class="intel-sub">I-override ang mga circuit node sa board para lumabas ang info mo. Iwasan ang mga SHORT/BUG hazard!</p>
         <div class="cards" id="intelCards"></div>
       </div>
     </div>
@@ -224,50 +224,55 @@
     const jumpPower = -13;
     const maxHp = 3;
 
-    const initialCores = [
+    const initialNodes = [
       {
         id: "identity",
-        tag: "CORE 01 • PROFILE & CAMPUS",
+        code: "CLK",
+        tag: "NODE CLK • PROFILE & CAMPUS",
         title: "Maribel R. Ramosa — BS CpE",
-        cx: 175, cy: 275, r: 22, orbit: 10, spd: 1.4, phase: 0,
+        x: 165, y: 278, w: 48, h: 36, vx: 1.5,
         text: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); SHS at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
       },
       {
         id: "ojt",
-        tag: "CORE 02 • OJT INTERNSHIP",
+        code: "I/O",
+        tag: "NODE I/O • OJT INTERNSHIP",
         title: "Oneworld Alliance Logistics Corp.",
-        cx: 310, cy: 195, r: 22, orbit: 12, spd: -1.6, phase: 1.2,
+        x: 305, y: 202, w: 48, h: 36, vx: -1.7,
         text: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
       },
       {
         id: "hardware",
-        tag: "CORE 03 • HARDWARE & CIRCUITS",
+        code: "ADC",
+        tag: "NODE ADC • HARDWARE & CIRCUITS",
         title: "Arduino Fire Alarm & Rectifier",
-        cx: 445, cy: 275, r: 22, orbit: 10, spd: 1.7, phase: 2.1,
+        x: 445, y: 278, w: 48, h: 36, vx: 1.8,
         text: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
       },
       {
         id: "software",
-        tag: "CORE 04 • SOFTWARE PROJECTS",
+        code: "ALU",
+        tag: "NODE ALU • SOFTWARE PROJECTS",
         title: "Numerical Methods & OS",
-        cx: 560, cy: 195, r: 22, orbit: 12, spd: -1.8, phase: 3.0,
+        x: 560, y: 202, w: 48, h: 36, vx: -1.9,
         text: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation)."
       },
       {
         id: "skillsRef",
-        tag: "CORE 05 • SKILLS & REFERENCE",
+        code: "SYS",
+        tag: "NODE SYS • SKILLS & REFERENCE",
         title: "Competencies & Reference",
-        cx: 645, cy: 312, r: 22, orbit: 9, spd: 1.5, phase: 4.0,
+        x: 645, y: 312, w: 48, h: 36, vx: 1.6,
         text: "Competencies: Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn. Reference: Kenneth E. Abaja (College Instructor)."
       }
     ];
 
     const initialHazards = [
-      { x: 240, y: groundY - 22, w: 30, h: 22, vx: -2.4, minX: 115, maxX: 675, flying: false },
-      { x: 510, y: 248, w: 34, h: 24, vx: 2.6, minX: 150, maxX: 665, flying: true }
+      { label: "SHORT", x: 240, y: groundY - 22, w: 36, h: 22, vx: -2.4, minX: 110, maxX: 675, flying: false },
+      { label: "BUG", x: 505, y: 252, w: 34, h: 24, vx: 2.6, minX: 150, maxX: 665, flying: true }
     ];
 
-    let cores = initialCores.map((c) => ({ ...c, x: c.cx, y: c.cy, broken: false }));
+    let nodes = initialNodes.map((n) => ({ ...n, overridden: false }));
     let hazards = initialHazards.map((h) => ({ ...h }));
 
     const player = {
@@ -288,8 +293,7 @@
     };
 
     const dirState = { left: false, right: false };
-    let pulses = [];
-    let shockwaves = [];
+    let signals = [];
     let sparks = [];
     let popups = [];
     let score = 0;
@@ -320,18 +324,16 @@
       player.dashCooldown = 28;
       player.invulnTimer = Math.max(player.invulnTimer, 15);
       player.vy = 0;
-      shockwaves.push({ x: player.x, y: player.y - 20, r: 8, alpha: 0.85 });
     }
 
-    function firePulse() {
+    function fireSignal() {
       if (player.dead) return;
-      pulses.push({
+      signals.push({
         x: player.x + player.facing * 20,
         y: player.y - 22,
         vx: player.facing * 12.5,
         life: 50
       });
-      shockwaves.push({ x: player.x + player.facing * 12, y: player.y - 22, r: 6, alpha: 0.75 });
     }
 
     function respawnPlayer() {
@@ -369,7 +371,7 @@
       }
       if (k === "j" || k === "x" || e.key === "Enter") {
         e.preventDefault();
-        firePulse();
+        fireSignal();
       }
     });
 
@@ -393,23 +395,23 @@
       const wrap = document.getElementById("intelCards");
       wrap.innerHTML = "";
       let count = 0;
-      cores.forEach((c, idx) => {
-        if (c.broken) count++;
+      nodes.forEach((n) => {
+        if (n.overridden) count++;
         const div = document.createElement("div");
-        div.className = "i-card" + (c.broken ? " unlocked" : "");
-        div.innerHTML = c.broken
-          ? `<strong>${c.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${c.title}</div>${c.text}`
-          : `<strong>${c.tag}</strong>Tamaan o i-pulse ang CORE #${idx + 1} sa arena para lumabas ang info.`;
+        div.className = "i-card" + (n.overridden ? " unlocked" : "");
+        div.innerHTML = n.overridden
+          ? `<strong>${n.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${n.title}</div>${n.text}`
+          : `<strong>${n.tag}</strong>I-signal, i-dash, o banggain ang <em>${n.code}</em> node sa board para lumabas ang info.`;
         wrap.appendChild(div);
       });
       document.getElementById("unlockedCount").textContent = count;
     }
 
     function unlockAll() {
-      cores.forEach((c) => {
-        if (!c.broken) {
-          c.broken = true;
-          score += 200;
+      nodes.forEach((n) => {
+        if (!n.overridden) {
+          n.overridden = true;
+          score += 150;
         }
       });
       document.getElementById("scoreVal").textContent = score;
@@ -417,10 +419,9 @@
     }
 
     function resetGame() {
-      cores = initialCores.map((c) => ({ ...c, x: c.cx, y: c.cy, broken: false }));
+      nodes = initialNodes.map((n) => ({ ...n, overridden: false }));
       hazards = initialHazards.map((h) => ({ ...h }));
-      pulses = [];
-      shockwaves = [];
+      signals = [];
       sparks = [];
       popups = [];
       score = 0;
@@ -430,33 +431,32 @@
       renderIntel();
     }
 
-    function burstEffects(x, y) {
-      flashAlpha = 0.24;
-      shockwaves.push({ x, y, r: 10, alpha: 0.95 });
-      for (let i = 0; i < 20; i++) {
-        const ang = (Math.PI * 2 * i) / 20 + Math.random() * 0.3;
-        const spd = 2.5 + Math.random() * 5.2;
+    function spawnSparks(x, y) {
+      flashAlpha = 0.2;
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const spd = 2.4 + Math.random() * 4.8;
         sparks.push({
           x,
           y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          life: 28,
+          life: 26,
           color: i % 2 === 0 ? "#ff2e93" : "#f9a8d4"
         });
       }
     }
 
-    function breakCore(c) {
-      if (c.broken) return;
-      c.broken = true;
-      score += 200;
+    function overrideNode(n) {
+      if (n.overridden) return;
+      n.overridden = true;
+      score += 150;
       document.getElementById("scoreVal").textContent = score;
-      burstEffects(c.x, c.y);
+      spawnSparks(n.x + n.w / 2, n.y + n.h / 2);
       popups.push({
-        x: c.x,
-        y: c.y - 16,
-        label: "CORE UNLOCKED +200",
+        x: n.x + n.w / 2,
+        y: n.y - 10,
+        label: `${n.code} OVERRIDDEN +150`,
         life: 48
       });
       renderIntel();
@@ -468,7 +468,7 @@
       player.invulnTimer = 50;
       flashAlpha = 0.28;
       updateHpHud();
-      burstEffects(player.x, player.y - 20);
+      spawnSparks(player.x, player.y - 20);
 
       if (player.hp <= 0) {
         player.dead = true;
@@ -484,12 +484,6 @@
     function update() {
       tick++;
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.025);
-
-      for (const c of cores) {
-        if (c.broken) continue;
-        c.x = c.cx + Math.cos(tick * 0.035 * c.spd + c.phase) * c.orbit;
-        c.y = c.cy + Math.sin(tick * 0.045 * c.spd + c.phase) * c.orbit;
-      }
 
       for (const h of hazards) {
         h.x += h.vx;
@@ -550,10 +544,10 @@
         const pTop = player.y - 40;
         const pBottom = player.y;
 
-        for (const c of cores) {
-          if (c.broken) continue;
-          if (pRight > c.x - c.r && pLeft < c.x + c.r && pBottom > c.y - c.r && pTop < c.y + c.r) {
-            breakCore(c);
+        for (const n of nodes) {
+          if (n.overridden) continue;
+          if (pRight > n.x && pLeft < n.x + n.w && pBottom > n.y && pTop < n.y + n.h) {
+            overrideNode(n);
             player.vy = -8.5;
             player.onGround = false;
           }
@@ -571,58 +565,62 @@
         .map((t) => ({ ...t, alpha: t.alpha - 0.055 }))
         .filter((t) => t.alpha > 0);
 
-      const nextPulses = [];
-      for (const p of pulses) {
-        p.x += p.vx;
-        p.life--;
+      const nextSignals = [];
+      for (const s of signals) {
+        s.x += s.vx;
+        s.life--;
         let hit = false;
-        for (const c of cores) {
-          if (c.broken) continue;
-          if (Math.hypot(p.x - c.x, p.y - c.y) <= c.r + 12) {
-            breakCore(c);
+        for (const n of nodes) {
+          if (n.overridden) continue;
+          if (s.x + 12 > n.x && s.x - 12 < n.x + n.w && s.y + 8 > n.y && s.y - 8 < n.y + n.h) {
+            overrideNode(n);
             hit = true;
             break;
           }
         }
-        if (!hit && p.life > 0 && p.x > -24 && p.x < canvas.width + 24) {
-          nextPulses.push(p);
+        if (!hit && s.life > 0 && s.x > -24 && s.x < canvas.width + 24) {
+          nextSignals.push(s);
         }
       }
-      pulses = nextPulses;
-
-      shockwaves = shockwaves
-        .map((sw) => ({ ...sw, r: sw.r + 3.8, alpha: sw.alpha - 0.045 }))
-        .filter((sw) => sw.alpha > 0);
+      signals = nextSignals;
 
       sparks = sparks
-        .map((s) => ({ ...s, x: s.x + s.vx, y: s.y + s.vy, life: s.life - 1 }))
-        .filter((s) => s.life > 0);
+        .map((sp) => ({ ...sp, x: sp.x + sp.vx, y: sp.y + sp.vy, life: sp.life - 1 }))
+        .filter((sp) => sp.life > 0);
 
       popups = popups
         .map((pop) => ({ ...pop, y: pop.y - 0.9, life: pop.life - 1 }))
         .filter((pop) => pop.life > 0);
     }
 
-    function drawArena() {
+    function drawCircuitBoard() {
       const bg = ctx.createLinearGradient(0, 0, 0, groundY);
-      bg.addColorStop(0, "#08050d");
-      bg.addColorStop(0.55, "#280726");
-      bg.addColorStop(1, "#120415");
+      bg.addColorStop(0, "#07050c");
+      bg.addColorStop(0.55, "#250723");
+      bg.addColorStop(1, "#110414");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, groundY);
 
-      // Rhythmic vertical beat bars
-      for (let i = 0; i < 12; i++) {
-        const bx = 48 + i * 56;
-        const barH = 18 + Math.abs(Math.sin(tick * 0.08 + i * 0.7)) * 38;
-        ctx.fillStyle = "rgba(255, 46, 147, 0.11)";
-        ctx.fillRect(bx, groundY - barH, 14, barH);
+      // PCB trace lines on background
+      ctx.strokeStyle = "rgba(255, 46, 147, 0.16)";
+      ctx.lineWidth = 1.6;
+      const traces = [
+        [40, 120, 210, 120, 250, 160],
+        [460, 110, 560, 110, 600, 150],
+        [120, 220, 260, 220]
+      ];
+      for (const tr of traces) {
+        ctx.beginPath();
+        ctx.moveTo(tr[0], tr[1]);
+        ctx.lineTo(tr[2], tr[3]);
+        if (tr.length > 4) ctx.lineTo(tr[4], tr[5]);
+        ctx.stroke();
       }
 
-      ctx.fillStyle = "rgba(255, 105, 180, 0.15)";
-      ctx.font = "900 35px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255, 105, 180, 0.14)";
+      ctx.font = "900 34px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("PULSE BREAKER // MARIBEL", canvas.width / 2, 82);
+      ctx.fillText("LOGIC OVERRIDE // CpE", canvas.width / 2, 76);
 
       ctx.fillStyle = "#0a040e";
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
@@ -635,32 +633,38 @@
       }
     }
 
-    function drawCoresHazardsAndFX() {
-      for (const c of cores) {
-        if (c.broken) continue;
+    function drawNodesHazardsAndFX() {
+      for (const n of nodes) {
+        const floatY = n.overridden ? 0 : Math.sin(tick * 0.08 + n.x) * 4;
         ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.rotate(tick * 0.04);
+        ctx.translate(n.x, n.y + floatY);
 
-        ctx.fillStyle = "rgba(255, 46, 147, 0.24)";
-        ctx.strokeStyle = "#ff5ca8";
-        ctx.lineWidth = 2.4;
+        // IC pins
+        ctx.strokeStyle = n.overridden ? "#fbcfe8" : "#ff5ca8";
+        ctx.lineWidth = 2;
+        for (let px = 8; px < n.w - 4; px += 12) {
+          ctx.beginPath();
+          ctx.moveTo(px, -5);
+          ctx.lineTo(px, 0);
+          ctx.moveTo(px, n.h);
+          ctx.lineTo(px, n.h + 5);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = n.overridden ? "rgba(255, 46, 147, 0.35)" : "rgba(24, 11, 30, 0.92)";
+        ctx.strokeStyle = n.overridden ? "#fff1f8" : "#ff5ca8";
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+        ctx.roundRect(0, 0, n.w, n.h, 6);
         ctx.fill();
         ctx.stroke();
 
-        ctx.strokeStyle = "#fbcfe8";
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(-9, -9, 18, 18);
-
-        ctx.restore();
-
         ctx.fillStyle = "#fdf2f8";
-        ctx.font = "900 9px system-ui, sans-serif";
+        ctx.font = "900 10px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("CORE", c.x, c.y);
+        ctx.fillText(n.overridden ? `${n.code} ✓` : n.code, n.w / 2, n.h / 2);
+        ctx.restore();
       }
 
       for (const h of hazards) {
@@ -677,35 +681,27 @@
         ctx.stroke();
 
         ctx.fillStyle = "#fda4af";
-        ctx.font = "900 9px system-ui, sans-serif";
+        ctx.font = "900 8.5px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("DMG", h.w / 2, h.h / 2 + 0.5);
+        ctx.fillText(h.label, h.w / 2, h.h / 2 + 0.5);
         ctx.restore();
       }
 
-      for (const sw of shockwaves) {
-        ctx.strokeStyle = `rgba(255, 105, 180, ${sw.alpha})`;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      for (const p of pulses) {
+      for (const s of signals) {
         ctx.fillStyle = "#ff2e93";
         ctx.strokeStyle = "#fff1f8";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(p.x, p.y, 14, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(s.x, s.y, 14, 5, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       }
 
-      for (const s of sparks) {
-        ctx.fillStyle = s.color;
+      for (const sp of sparks) {
+        ctx.fillStyle = sp.color;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+        ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -798,11 +794,11 @@
       ctx.fillStyle = "#ff5ca8";
       ctx.font = "900 34px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("YOU GOT KO'D", canvas.width / 2, 175);
+      ctx.fillText("SYSTEM DOWN // KO", canvas.width / 2, 175);
 
       ctx.fillStyle = "#fbcfe8";
       ctx.font = "600 14px system-ui, sans-serif";
-      ctx.fillText("Na-hit ka ng DMG hazard. I-click sa ibaba o pindutin ang R para mag-respawn.", canvas.width / 2, 206);
+      ctx.fillText("Tinamaan ka ng SHORT/BUG hazard. I-click sa ibaba o pindutin ang R para mag-respawn.", canvas.width / 2, 206);
 
       const bx = canvas.width / 2 - 80;
       const by = 235;
@@ -819,8 +815,8 @@
     function loop() {
       update();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawArena();
-      drawCoresHazardsAndFX();
+      drawCircuitBoard();
+      drawNodesHazardsAndFX();
       drawMaribel();
       drawKoOverlay();
       requestAnimationFrame(loop);
