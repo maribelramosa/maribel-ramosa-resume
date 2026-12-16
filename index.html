@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARIBEL // LOGIC OVERRIDE</title>
+  <title>Maribel's Sky Meadow — Interactive Resume Game</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #3b0827, #060409 74%);
-      color: #fdf2f8;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
       min-height: 100vh;
       padding: 18px 14px 56px;
     }
@@ -17,51 +17,50 @@
       max-width: 1140px;
       margin: 0 auto;
     }
-    .hud {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(18, 9, 24, 0.95);
-      border: 1.5px solid rgba(255, 46, 147, 0.58);
+      background: #1e293b;
+      border: 1px solid rgba(125, 211, 252, 0.25);
       border-radius: 18px;
       padding: 13px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.18);
     }
-    .stats {
+    .hud-items {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
       font-size: 0.92rem;
     }
-    .stats strong {
-      color: #ff5ca8;
+    .hud-items strong {
+      color: #7dd3fc;
     }
     .btn {
-      background: linear-gradient(135deg, #ff2e93, #db2777);
-      color: #fff;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      color: #06281e;
       border: none;
       padding: 9px 15px;
       border-radius: 10px;
       font-weight: 800;
       cursor: pointer;
     }
-    .btn.ghost {
-      background: #190d22;
-      border: 1px solid rgba(255, 105, 180, 0.42);
-      color: #fbcfe8;
+    .btn.soft {
+      background: #273549;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.3);
     }
-    .grid {
+    .main-layout {
       display: grid;
-      grid-template-columns: 1.44fr 0.92fr;
+      grid-template-columns: 1.42fr 0.92fr;
       gap: 18px;
       align-items: start;
     }
-    .arena, .intel {
-      background: rgba(15, 7, 20, 0.95);
-      border: 1.5px solid rgba(255, 46, 147, 0.4);
+    .game-card, .info-card {
+      background: #1e293b;
+      border: 1px solid rgba(125, 211, 252, 0.22);
       border-radius: 20px;
       padding: 15px;
     }
@@ -69,75 +68,61 @@
       display: block;
       width: 100%;
       height: 430px;
-      background: #06040a;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 105, 180, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.32);
       touch-action: none;
     }
-    .pad {
+    .controls {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-top: 12px;
     }
-    .group {
+    .move-btns {
       display: flex;
       gap: 8px;
     }
-    .p-btn {
-      min-width: 54px;
+    .c-btn {
+      min-width: 56px;
       height: 46px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 105, 180, 0.42);
-      background: #20102a;
-      color: #fdf2f8;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: #273549;
+      color: #f8fafc;
       font-weight: 800;
       font-size: 1rem;
       cursor: pointer;
     }
-    .p-btn:active {
-      background: #ff2e93;
-      color: #06040a;
+    .c-btn:active {
+      background: #38bdf8;
+      color: #06281e;
     }
-    .act-btn {
-      padding: 0 15px;
+    .jump-btn {
+      padding: 0 22px;
       height: 46px;
       border-radius: 12px;
       border: none;
+      background: linear-gradient(135deg, #34d399, #7dd3fc);
+      color: #06281e;
       font-weight: 900;
-      font-size: 0.86rem;
+      font-size: 0.94rem;
       cursor: pointer;
     }
-    .jump-b {
-      background: linear-gradient(135deg, #ff2e93, #f472b6);
-      color: #06040a;
-    }
-    .dash-b {
-      background: #230f2f;
-      color: #fbcfe8;
-      border: 1.5px solid #f472b6;
-    }
-    .zap-b {
-      background: #130819;
-      color: #ff5ca8;
-      border: 1.5px solid #ff2e93;
-    }
-    .tip {
+    .guide {
       margin-top: 10px;
       font-size: 0.84rem;
-      color: #f9a8d4;
+      color: #cbd5e1;
       text-align: center;
     }
-    .intel h2 {
+    .info-card h2 {
       font-size: 1.12rem;
-      color: #ff5ca8;
+      color: #7dd3fc;
       margin-bottom: 4px;
     }
-    .intel-sub {
+    .info-sub {
       font-size: 0.84rem;
-      color: #e9d5ff;
+      color: #94a3b8;
       margin-bottom: 12px;
     }
     .cards {
@@ -145,28 +130,31 @@
       flex-direction: column;
       gap: 10px;
     }
-    .i-card {
-      background: #180d21;
-      border: 1px dashed rgba(244, 114, 182, 0.35);
+    .entry {
+      background: #162032;
+      border: 1px dashed rgba(148, 163, 184, 0.32);
       border-radius: 14px;
       padding: 11px 13px;
       font-size: 0.85rem;
-      color: #d8b4fe;
+      color: #94a3b8;
     }
-    .i-card.unlocked {
+    .entry.unlocked {
       border-style: solid;
-      border-color: #ff2e93;
-      background: rgba(255, 46, 147, 0.16);
-      color: #fdf2f8;
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      color: #f8fafc;
     }
-    .i-card strong {
+    .entry strong {
       display: block;
       font-size: 0.78rem;
       margin-bottom: 3px;
-      color: #ff85c2;
+      color: #6ee7b7;
+    }
+    .entry:not(.unlocked) strong {
+      color: #cbd5e1;
     }
     @media (max-width: 900px) {
-      .grid {
+      .main-layout {
         grid-template-columns: 1fr;
       }
     }
@@ -174,181 +162,154 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="hud">
-      <div class="stats">
-        <div><strong>HP:</strong> <span id="hpDisplay">♥♥♥</span></div>
-        <div><strong>NODES OVERRIDDEN:</strong> <span id="unlockedCount">0</span> / 5</div>
-        <div><strong>SCORE:</strong> <span id="scoreVal">0</span></div>
+    <div class="top-bar">
+      <div class="hud-items">
+        <div><strong>Hearts:</strong> <span id="hpText">♥♥♥</span></div>
+        <div><strong>Info Collected:</strong> <span id="collectedCount">0</span> / 5</div>
+        <div><strong>Stars:</strong> <span id="starCount">0</span></div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn ghost" onclick="unlockAll()">Show All Info</button>
-        <button class="btn" onclick="resetGame()">Restart Run</button>
+        <button class="btn soft" onclick="showAllInfo()">Show All Info</button>
+        <button class="btn" onclick="resetGame()">Play Again</button>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="arena">
-        <canvas id="arenaCanvas" width="720" height="430"></canvas>
+    <div class="main-layout">
+      <div class="game-card">
+        <canvas id="meadowCanvas" width="720" height="430"></canvas>
 
-        <div class="pad">
-          <div class="group">
-            <button class="p-btn" onpointerdown="setDir('left',true)" onpointerup="setDir('left',false)" onpointerleave="setDir('left',false)">←</button>
-            <button class="p-btn" onpointerdown="setDir('right',true)" onpointerup="setDir('right',false)" onpointerleave="setDir('right',false)">→</button>
+        <div class="controls">
+          <div class="move-btns">
+            <button class="c-btn" onpointerdown="setDir('left',true)" onpointerup="setDir('left',false)" onpointerleave="setDir('left',false)">←</button>
+            <button class="c-btn" onpointerdown="setDir('right',true)" onpointerup="setDir('right',false)" onpointerleave="setDir('right',false)">→</button>
           </div>
-          <div class="group">
-            <button class="act-btn jump-b" onpointerdown="jump()">JUMP ▲</button>
-            <button class="act-btn dash-b" onpointerdown="doDash()">DASH »</button>
-            <button class="act-btn zap-b" onpointerdown="fireSignal()">SIGNAL ⚡</button>
-          </div>
+          <button class="jump-btn" onpointerdown="jump()">JUMP ▲</button>
         </div>
 
-        <p class="tip">
-          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Signal Pulse: <strong>J / X / Enter</strong> • Respawn: <strong>R</strong>
+        <p class="guide">
+          Lakad: <strong>← / →</strong> o <strong>A / D</strong> • Talon: <strong>Space / W / ↑</strong> • Lapitan ang mga glowing <strong>INFO ORBS</strong> sa platforms • Respawn if KO: <strong>R</strong>
         </p>
       </div>
 
-      <div class="intel">
-        <h2>Unlocked CpE Dossier</h2>
-        <p class="intel-sub">I-override ang mga circuit node sa board para lumabas ang info mo. Iwasan ang mga SHORT/BUG hazard!</p>
-        <div class="cards" id="intelCards"></div>
+      <div class="info-card">
+        <h2>Maribel's Resume Journal</h2>
+        <p class="info-sub">Akyatin at lapitan ang bawat Info Orb sa mapa para mabasa ang impormasyon mo.</p>
+        <div class="cards" id="journalCards"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("arenaCanvas");
+    const canvas = document.getElementById("meadowCanvas");
     const ctx = canvas.getContext("2d");
 
     const groundY = 368;
-    const gravity = 0.62;
-    const jumpPower = -13;
+    const gravity = 0.56;
+    const jumpVel = -12.4;
     const maxHp = 3;
 
-    const initialNodes = [
+    // Cozy pastel platforms
+    const platforms = [
+      { x: 65, y: 288, w: 120, h: 16, color: "#f9a8d4" },
+      { x: 235, y: 225, w: 130, h: 16, color: "#93c5fd" },
+      { x: 415, y: 288, w: 125, h: 16, color: "#fde68a" },
+      { x: 545, y: 192, w: 125, h: 16, color: "#a7f3d0" }
+    ];
+
+    const initialOrbs = [
       {
-        id: "identity",
-        code: "CLK",
-        tag: "NODE CLK • PROFILE & CAMPUS",
+        id: "profile",
+        tag: "ORB 1 • PROFILE & EDUCATION",
         title: "Maribel R. Ramosa — BS CpE",
-        x: 165, y: 278, w: 48, h: 36, vx: 1.5,
+        x: 125, y: 256, r: 16, color: "#fda4af",
         text: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); SHS at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
       },
       {
         id: "ojt",
-        code: "I/O",
-        tag: "NODE I/O • OJT INTERNSHIP",
+        tag: "ORB 2 • OJT INTERNSHIP",
         title: "Oneworld Alliance Logistics Corp.",
-        x: 305, y: 202, w: 48, h: 36, vx: -1.7,
+        x: 300, y: 193, r: 16, color: "#7dd3fc",
         text: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
       },
       {
         id: "hardware",
-        code: "ADC",
-        tag: "NODE ADC • HARDWARE & CIRCUITS",
-        title: "Arduino Fire Alarm & Rectifier",
-        x: 445, y: 278, w: 48, h: 36, vx: 1.8,
+        tag: "ORB 3 • HARDWARE PROJECTS",
+        title: "Fire Alarm & Rectifier",
+        x: 477, y: 256, r: 16, color: "#fcd34d",
         text: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
       },
       {
         id: "software",
-        code: "ALU",
-        tag: "NODE ALU • SOFTWARE PROJECTS",
+        tag: "ORB 4 • SOFTWARE PROJECTS",
         title: "Numerical Methods & OS",
-        x: 560, y: 202, w: 48, h: 36, vx: -1.9,
+        x: 607, y: 160, r: 16, color: "#6ee7b7",
         text: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation)."
       },
       {
         id: "skillsRef",
-        code: "SYS",
-        tag: "NODE SYS • SKILLS & REFERENCE",
-        title: "Competencies & Reference",
-        x: 645, y: 312, w: 48, h: 36, vx: 1.6,
+        tag: "ORB 5 • COMPETENCIES & REFERENCE",
+        title: "Skills & Character Reference",
+        x: 655, y: 336, r: 16, color: "#c4b5fd",
         text: "Competencies: Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn. Reference: Kenneth E. Abaja (College Instructor)."
       }
     ];
 
-    const initialHazards = [
-      { label: "SHORT", x: 240, y: groundY - 22, w: 36, h: 22, vx: -2.4, minX: 110, maxX: 675, flying: false },
-      { label: "BUG", x: 505, y: 252, w: 34, h: 24, vx: 2.6, minX: 150, maxX: 665, flying: true }
+    const initialCritters = [
+      { x: 220, y: groundY, w: 28, h: 22, vx: 1.5, minX: 110, maxX: 590 }
     ];
 
-    let nodes = initialNodes.map((n) => ({ ...n, overridden: false }));
-    let hazards = initialHazards.map((h) => ({ ...h }));
+    let orbs = initialOrbs.map((o) => ({ ...o, collected: false }));
+    let critters = initialCritters.map((c) => ({ ...c }));
 
     const player = {
-      x: 68,
+      x: 56,
       y: groundY,
+      w: 28,
+      h: 40,
       vx: 0,
       vy: 0,
-      speed: 5.2,
+      speed: 4.1,
       onGround: true,
       facing: 1,
       walkPhase: 0,
-      dashTimer: 0,
-      dashCooldown: 0,
-      invulnTimer: 0,
+      invuln: 0,
       hp: maxHp,
-      dead: false,
-      trail: []
+      dead: false
     };
 
-    const dirState = { left: false, right: false };
-    let signals = [];
-    let sparks = [];
+    const moveInput = { left: false, right: false };
     let popups = [];
-    let score = 0;
-    let tick = 0;
-    let flashAlpha = 0;
+    let stars = 0;
+    let timeTick = 0;
 
     function updateHpHud() {
-      const alive = "♥".repeat(Math.max(0, player.hp));
-      const lost = "♡".repeat(Math.max(0, maxHp - player.hp));
-      document.getElementById("hpDisplay").textContent = (alive + lost) || "KO";
+      const full = "♥".repeat(Math.max(0, player.hp));
+      const empty = "♡".repeat(Math.max(0, maxHp - player.hp));
+      document.getElementById("hpText").textContent = (full + empty) || "KO";
     }
 
     function setDir(d, val) {
-      dirState[d] = val;
+      moveInput[d] = val;
     }
 
     function jump() {
       if (player.dead) return;
       if (player.onGround) {
-        player.vy = jumpPower;
+        player.vy = jumpVel;
         player.onGround = false;
       }
     }
 
-    function doDash() {
-      if (player.dead || player.dashCooldown > 0) return;
-      player.dashTimer = 11;
-      player.dashCooldown = 28;
-      player.invulnTimer = Math.max(player.invulnTimer, 15);
-      player.vy = 0;
-    }
-
-    function fireSignal() {
-      if (player.dead) return;
-      signals.push({
-        x: player.x + player.facing * 20,
-        y: player.y - 22,
-        vx: player.facing * 12.5,
-        life: 50
-      });
-    }
-
     function respawnPlayer() {
-      player.x = 68;
+      player.x = 56;
       player.y = groundY;
       player.vx = 0;
       player.vy = 0;
       player.onGround = true;
       player.facing = 1;
-      player.dashTimer = 0;
-      player.dashCooldown = 0;
-      player.invulnTimer = 45;
       player.hp = maxHp;
       player.dead = false;
-      player.trail = [];
+      player.invuln = 45;
       updateHpHud();
     }
 
@@ -359,26 +320,18 @@
         respawnPlayer();
         return;
       }
-      if (e.key === "ArrowLeft" || k === "a") dirState.left = true;
-      if (e.key === "ArrowRight" || k === "d") dirState.right = true;
+      if (e.key === "ArrowLeft" || k === "a") moveInput.left = true;
+      if (e.key === "ArrowRight" || k === "d") moveInput.right = true;
       if (e.key === " " || e.key === "ArrowUp" || k === "w") {
         e.preventDefault();
         jump();
-      }
-      if (e.key === "Shift" || k === "k") {
-        e.preventDefault();
-        doDash();
-      }
-      if (k === "j" || k === "x" || e.key === "Enter") {
-        e.preventDefault();
-        fireSignal();
       }
     });
 
     window.addEventListener("keyup", (e) => {
       const k = e.key.toLowerCase();
-      if (e.key === "ArrowLeft" || k === "a") dirState.left = false;
-      if (e.key === "ArrowRight" || k === "d") dirState.right = false;
+      if (e.key === "ArrowLeft" || k === "a") moveInput.left = false;
+      if (e.key === "ArrowRight" || k === "d") moveInput.right = false;
     });
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -391,350 +344,275 @@
       }
     });
 
-    function renderIntel() {
-      const wrap = document.getElementById("intelCards");
-      wrap.innerHTML = "";
+    function renderJournal() {
+      const list = document.getElementById("journalCards");
+      list.innerHTML = "";
       let count = 0;
-      nodes.forEach((n) => {
-        if (n.overridden) count++;
+      orbs.forEach((o, idx) => {
+        if (o.collected) count++;
         const div = document.createElement("div");
-        div.className = "i-card" + (n.overridden ? " unlocked" : "");
-        div.innerHTML = n.overridden
-          ? `<strong>${n.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${n.title}</div>${n.text}`
-          : `<strong>${n.tag}</strong>I-signal, i-dash, o banggain ang <em>${n.code}</em> node sa board para lumabas ang info.`;
-        wrap.appendChild(div);
+        div.className = "entry" + (o.collected ? " unlocked" : "");
+        div.innerHTML = o.collected
+          ? `<strong>${o.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${o.title}</div>${o.text}`
+          : `<strong>${o.tag}</strong>Lapitan ang glowing Orb #${idx + 1} sa mapa para mabasa ang info.`;
+        list.appendChild(div);
       });
-      document.getElementById("unlockedCount").textContent = count;
+      document.getElementById("collectedCount").textContent = count;
     }
 
-    function unlockAll() {
-      nodes.forEach((n) => {
-        if (!n.overridden) {
-          n.overridden = true;
-          score += 150;
+    function showAllInfo() {
+      orbs.forEach((o) => {
+        if (!o.collected) {
+          o.collected = true;
+          stars += 1;
         }
       });
-      document.getElementById("scoreVal").textContent = score;
-      renderIntel();
+      document.getElementById("starCount").textContent = stars;
+      renderJournal();
     }
 
     function resetGame() {
-      nodes = initialNodes.map((n) => ({ ...n, overridden: false }));
-      hazards = initialHazards.map((h) => ({ ...h }));
-      signals = [];
-      sparks = [];
+      orbs = initialOrbs.map((o) => ({ ...o, collected: false }));
+      critters = initialCritters.map((c) => ({ ...c }));
       popups = [];
-      score = 0;
-      flashAlpha = 0;
-      document.getElementById("scoreVal").textContent = score;
+      stars = 0;
+      document.getElementById("starCount").textContent = stars;
       respawnPlayer();
-      renderIntel();
+      renderJournal();
     }
 
-    function spawnSparks(x, y) {
-      flashAlpha = 0.2;
-      for (let i = 0; i < 16; i++) {
-        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
-        const spd = 2.4 + Math.random() * 4.8;
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          life: 26,
-          color: i % 2 === 0 ? "#ff2e93" : "#f9a8d4"
-        });
-      }
+    function collectOrb(o) {
+      if (o.collected) return;
+      o.collected = true;
+      stars += 1;
+      document.getElementById("starCount").textContent = stars;
+      popups.push({ x: o.x, y: o.y - 16, label: "INFO UNLOCKED! ★", life: 48 });
+      renderJournal();
     }
 
-    function overrideNode(n) {
-      if (n.overridden) return;
-      n.overridden = true;
-      score += 150;
-      document.getElementById("scoreVal").textContent = score;
-      spawnSparks(n.x + n.w / 2, n.y + n.h / 2);
-      popups.push({
-        x: n.x + n.w / 2,
-        y: n.y - 10,
-        label: `${n.code} OVERRIDDEN +150`,
-        life: 48
-      });
-      renderIntel();
-    }
-
-    function takeDamage(hx) {
-      if (player.dead || player.invulnTimer > 0) return;
+    function hurtPlayer(cx) {
+      if (player.dead || player.invuln > 0) return;
       player.hp -= 1;
-      player.invulnTimer = 50;
-      flashAlpha = 0.28;
+      player.invuln = 50;
       updateHpHud();
-      spawnSparks(player.x, player.y - 20);
 
       if (player.hp <= 0) {
         player.dead = true;
         popups.push({ x: player.x, y: player.y - 45, label: "KO!", life: 60 });
       } else {
-        player.vy = -8.5;
+        player.vy = -8;
         player.onGround = false;
-        player.x += player.x < hx ? -18 : 18;
-        popups.push({ x: player.x, y: player.y - 42, label: "-1 HP", life: 36 });
+        player.x += player.x < cx ? -16 : 16;
+        popups.push({ x: player.x, y: player.y - 40, label: "-1 ♥", life: 36 });
       }
     }
 
     function update() {
-      tick++;
-      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.025);
+      timeTick++;
 
-      for (const h of hazards) {
-        h.x += h.vx;
-        if (h.x < h.minX || h.x + h.w > h.maxX) {
-          h.vx *= -1;
+      for (const c of critters) {
+        c.x += c.vx;
+        if (c.x < c.minX || c.x + c.w > c.maxX) {
+          c.vx *= -1;
         }
       }
 
       if (!player.dead) {
-        if (player.dashCooldown > 0) player.dashCooldown--;
-        if (player.invulnTimer > 0) player.invulnTimer--;
+        if (player.invuln > 0) player.invuln--;
 
-        if (player.dashTimer > 0) {
-          player.dashTimer--;
-          player.x += player.facing * 12;
-        } else {
-          player.vx = 0;
-          if (dirState.left) {
-            player.vx = -player.speed;
-            player.facing = -1;
-          }
-          if (dirState.right) {
-            player.vx = player.speed;
-            player.facing = 1;
-          }
-          player.x += player.vx;
+        player.vx = 0;
+        if (moveInput.left) {
+          player.vx = -player.speed;
+          player.facing = -1;
+        }
+        if (moveInput.right) {
+          player.vx = player.speed;
+          player.facing = 1;
         }
 
-        player.x = Math.max(22, Math.min(canvas.width - 22, player.x));
+        player.x += player.vx;
+        player.x = Math.max(20, Math.min(canvas.width - 20, player.x));
 
-        if ((Math.abs(player.vx) > 0 || player.dashTimer > 0) && player.onGround) {
-          player.walkPhase += 0.36;
+        if (player.vx !== 0 && player.onGround) {
+          player.walkPhase += 0.28;
         } else if (player.onGround) {
           player.walkPhase = 0;
         }
 
-        if (player.dashTimer <= 0) {
-          player.vy += gravity;
-          player.y += player.vy;
+        const prevBottom = player.y;
+        player.vy += gravity;
+        player.y += player.vy;
+        player.onGround = false;
+
+        // Platform landing
+        const pLeft = player.x - 11;
+        const pRight = player.x + 11;
+        for (const pf of platforms) {
+          if (pRight > pf.x && pLeft < pf.x + pf.w && player.vy >= 0 && prevBottom <= pf.y + 6 && player.y >= pf.y) {
+            player.y = pf.y;
+            player.vy = 0;
+            player.onGround = true;
+          }
         }
 
+        // Ground landing
         if (player.y >= groundY) {
           player.y = groundY;
           player.vy = 0;
           player.onGround = true;
         }
 
-        if (Math.abs(player.vx) > 0 || player.dashTimer > 0 || !player.onGround) {
-          player.trail.push({
-            x: player.x,
-            y: player.y - 20,
-            alpha: player.dashTimer > 0 ? 0.72 : 0.42
-          });
-        }
-
-        const pLeft = player.x - 14;
-        const pRight = player.x + 14;
-        const pTop = player.y - 40;
-        const pBottom = player.y;
-
-        for (const n of nodes) {
-          if (n.overridden) continue;
-          if (pRight > n.x && pLeft < n.x + n.w && pBottom > n.y && pTop < n.y + n.h) {
-            overrideNode(n);
-            player.vy = -8.5;
-            player.onGround = false;
+        // Collect orbs
+        for (const o of orbs) {
+          if (o.collected) continue;
+          if (Math.hypot(player.x - o.x, (player.y - 20) - o.y) <= o.r + 18) {
+            collectOrb(o);
           }
         }
 
-        for (const h of hazards) {
-          const hy = h.flying ? h.y + Math.sin(tick * 0.09 + h.x) * 6 : h.y;
-          if (pRight > h.x + 3 && pLeft < h.x + h.w - 3 && pBottom > hy + 3 && pTop < hy + h.h) {
-            takeDamage(h.x + h.w / 2);
+        // Critter collision (stomp or hurt)
+        for (const c of critters) {
+          const hitX = pRight > c.x + 2 && pLeft < c.x + c.w - 2;
+          const hitY = player.y > c.y - c.h && (player.y - player.h) < c.y;
+          if (hitX && hitY) {
+            if (player.vy > 0 && prevBottom <= c.y - c.h + 8) {
+              player.vy = -8.5;
+              player.onGround = false;
+              c.vx *= -1;
+              popups.push({ x: c.x + c.w / 2, y: c.y - 24, label: "BOING!", life: 30 });
+            } else {
+              hurtPlayer(c.x + c.w / 2);
+            }
           }
         }
       }
-
-      player.trail = player.trail
-        .map((t) => ({ ...t, alpha: t.alpha - 0.055 }))
-        .filter((t) => t.alpha > 0);
-
-      const nextSignals = [];
-      for (const s of signals) {
-        s.x += s.vx;
-        s.life--;
-        let hit = false;
-        for (const n of nodes) {
-          if (n.overridden) continue;
-          if (s.x + 12 > n.x && s.x - 12 < n.x + n.w && s.y + 8 > n.y && s.y - 8 < n.y + n.h) {
-            overrideNode(n);
-            hit = true;
-            break;
-          }
-        }
-        if (!hit && s.life > 0 && s.x > -24 && s.x < canvas.width + 24) {
-          nextSignals.push(s);
-        }
-      }
-      signals = nextSignals;
-
-      sparks = sparks
-        .map((sp) => ({ ...sp, x: sp.x + sp.vx, y: sp.y + sp.vy, life: sp.life - 1 }))
-        .filter((sp) => sp.life > 0);
 
       popups = popups
-        .map((pop) => ({ ...pop, y: pop.y - 0.9, life: pop.life - 1 }))
-        .filter((pop) => pop.life > 0);
+        .map((p) => ({ ...p, y: p.y - 0.85, life: p.life - 1 }))
+        .filter((p) => p.life > 0);
     }
 
-    function drawCircuitBoard() {
-      const bg = ctx.createLinearGradient(0, 0, 0, groundY);
-      bg.addColorStop(0, "#07050c");
-      bg.addColorStop(0.55, "#250723");
-      bg.addColorStop(1, "#110414");
-      ctx.fillStyle = bg;
+    function drawScenery() {
+      // Cozy pastel sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      sky.addColorStop(0, "#1e3a5f");
+      sky.addColorStop(0.55, "#3b5998");
+      sky.addColorStop(1, "#7c8bb5");
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, groundY);
 
-      // PCB trace lines on background
-      ctx.strokeStyle = "rgba(255, 46, 147, 0.16)";
-      ctx.lineWidth = 1.6;
-      const traces = [
-        [40, 120, 210, 120, 250, 160],
-        [460, 110, 560, 110, 600, 150],
-        [120, 220, 260, 220]
-      ];
-      for (const tr of traces) {
+      // Fluffy clouds
+      const drawCloud = (cx, cy, s) => {
+        ctx.fillStyle = "rgba(255, 250, 240, 0.25)";
         ctx.beginPath();
-        ctx.moveTo(tr[0], tr[1]);
-        ctx.lineTo(tr[2], tr[3]);
-        if (tr.length > 4) ctx.lineTo(tr[4], tr[5]);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "rgba(255, 105, 180, 0.14)";
-      ctx.font = "900 34px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("LOGIC OVERRIDE // CpE", canvas.width / 2, 76);
-
-      ctx.fillStyle = "#0a040e";
-      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-      ctx.fillStyle = "#ff2e93";
-      ctx.fillRect(0, groundY, canvas.width, 4);
-
-      if (flashAlpha > 0) {
-        ctx.fillStyle = `rgba(255, 46, 147, ${flashAlpha})`;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-    }
-
-    function drawNodesHazardsAndFX() {
-      for (const n of nodes) {
-        const floatY = n.overridden ? 0 : Math.sin(tick * 0.08 + n.x) * 4;
-        ctx.save();
-        ctx.translate(n.x, n.y + floatY);
-
-        // IC pins
-        ctx.strokeStyle = n.overridden ? "#fbcfe8" : "#ff5ca8";
-        ctx.lineWidth = 2;
-        for (let px = 8; px < n.w - 4; px += 12) {
-          ctx.beginPath();
-          ctx.moveTo(px, -5);
-          ctx.lineTo(px, 0);
-          ctx.moveTo(px, n.h);
-          ctx.lineTo(px, n.h + 5);
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = n.overridden ? "rgba(255, 46, 147, 0.35)" : "rgba(24, 11, 30, 0.92)";
-        ctx.strokeStyle = n.overridden ? "#fff1f8" : "#ff5ca8";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, n.w, n.h, 6);
+        ctx.arc(cx, cy, 18 * s, 0, Math.PI * 2);
+        ctx.arc(cx + 16 * s, cy - 5 * s, 21 * s, 0, Math.PI * 2);
+        ctx.arc(cx + 34 * s, cy, 17 * s, 0, Math.PI * 2);
         ctx.fill();
-        ctx.stroke();
+      };
+      drawCloud(105, 64, 1);
+      drawCloud(365, 52, 1.15);
+      drawCloud(585, 70, 0.95);
 
-        ctx.fillStyle = "#fdf2f8";
-        ctx.font = "900 10px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(n.overridden ? `${n.code} ✓` : n.code, n.w / 2, n.h / 2);
-        ctx.restore();
-      }
-
-      for (const h of hazards) {
-        const hy = h.flying ? h.y + Math.sin(tick * 0.09 + h.x) * 6 : h.y;
-        ctx.save();
-        ctx.translate(h.x, hy);
-
-        ctx.fillStyle = "#4c0519";
-        ctx.strokeStyle = "#fb7185";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, h.w, h.h, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#fda4af";
-        ctx.font = "900 8.5px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(h.label, h.w / 2, h.h / 2 + 0.5);
-        ctx.restore();
-      }
-
-      for (const s of signals) {
-        ctx.fillStyle = "#ff2e93";
-        ctx.strokeStyle = "#fff1f8";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y, 14, 5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      for (const sp of sparks) {
-        ctx.fillStyle = sp.color;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      for (const pop of popups) {
-        ctx.fillStyle = "#ff85c2";
-        ctx.font = "bold 12px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(pop.label, pop.x, pop.y);
-      }
-    }
-
-    function drawMaribel() {
-      if (player.dead) return;
-      if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 3) % 2 === 0) return;
-
-      for (const t of player.trail) {
-        ctx.fillStyle = `rgba(255, 46, 147, ${t.alpha * 0.36})`;
-        ctx.beginPath();
-        ctx.arc(t.x, t.y, 12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const stride = !player.onGround ? 5 : Math.sin(player.walkPhase) * 5;
-
-      ctx.save();
-      ctx.translate(player.x, player.y);
-
-      ctx.fillStyle = "#120c16";
+      // Soft rolling hills
+      ctx.fillStyle = "rgba(110, 231, 183, 0.24)";
       ctx.beginPath();
-      ctx.roundRect(-12, -37, 24, 24, 9);
+      ctx.arc(170, groundY, 96, Math.PI, 0);
+      ctx.arc(495, groundY, 120, Math.PI, 0);
       ctx.fill();
 
-      ctx.strokeStyle = "#ff2e93";
+      // Platforms
+      for (const pf of platforms) {
+        ctx.fillStyle = pf.color;
+        ctx.beginPath();
+        ctx.roundRect(pf.x, pf.y, pf.w, pf.h, 8);
+        ctx.fill();
+      }
+
+      // Mint grass ground
+      ctx.fillStyle = "#132a24";
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillRect(0, groundY, canvas.width, 7);
+    }
+
+    function drawOrbsAndCritters() {
+      for (const o of orbs) {
+        const bob = o.collected ? 0 : Math.sin(timeTick * 0.08 + o.x) * 4;
+        ctx.save();
+        ctx.translate(o.x, o.y + bob);
+
+        ctx.fillStyle = o.collected ? "rgba(110, 231, 183, 0.25)" : o.color;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, o.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = o.collected ? "#a7f3d0" : "#0f172a";
+        ctx.font = "900 9px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(o.collected ? "✓" : "INFO", 0, 0.5);
+        ctx.restore();
+      }
+
+      // Cute little spiky/bug critter
+      for (const c of critters) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath();
+        ctx.arc(c.w / 2, -10, 12, Math.PI, 0);
+        ctx.lineTo(c.w, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cute eyes
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(c.w / 2 - 4, -8, 2.5, 0, Math.PI * 2);
+        ctx.arc(c.w / 2 + 4, -8, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(c.w / 2 - 4, -8, 1.2, 0, Math.PI * 2);
+        ctx.arc(c.w / 2 + 4, -8, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      for (const p of popups) {
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.label, p.x, p.y);
+      }
+    }
+
+    function drawCuteMaribel() {
+      if (player.dead) return;
+      if (player.invuln > 0 && Math.floor(player.invuln / 3) % 2 === 0) return;
+
+      const bounce = player.onGround && player.vx !== 0 ? Math.abs(Math.sin(player.walkPhase)) * 2.5 : 0;
+      const stride = !player.onGround ? 4 : Math.sin(player.walkPhase) * 4;
+
+      ctx.save();
+      ctx.translate(player.x, player.y - bounce);
+
+      // Cute soft hair
+      ctx.fillStyle = "#27272a";
+      ctx.beginPath();
+      ctx.roundRect(-12, -37, 24, 24, 10);
+      ctx.fill();
+
+      // Legs
+      ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 4;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -744,70 +622,79 @@
       ctx.lineTo(4 + stride * 0.5, -1);
       ctx.stroke();
 
-      ctx.fillStyle = "#09060c";
-      ctx.strokeStyle = "#ff69b4";
-      ctx.lineWidth = 1.6;
+      // Cozy pastel mint sweater
+      ctx.fillStyle = "#6ee7b7";
       ctx.beginPath();
-      ctx.roundRect(-9, -22, 18, 13, 5);
+      ctx.roundRect(-9, -22, 18, 13, 6);
       ctx.fill();
-      ctx.stroke();
 
-      ctx.fillStyle = "#f4c7a1";
+      // Head
+      ctx.fillStyle = "#fde2c8";
       ctx.beginPath();
       ctx.arc(0, -29, 9.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#ff2e93";
-      ctx.beginPath();
-      ctx.arc(0, -31, 10, Math.PI, Math.PI * 2);
-      ctx.fill();
-
+      // Cute rosy cheeks
       const eo = player.facing * 1.4;
-      ctx.fillStyle = "#07050a";
+      ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
       ctx.beginPath();
-      ctx.arc(-3 + eo, -28.5, 1.2, 0, Math.PI * 2);
-      ctx.arc(3 + eo, -28.5, 1.2, 0, Math.PI * 2);
+      ctx.arc(-4.5 + eo, -26.5, 2.2, 0, Math.PI * 2);
+      ctx.arc(4.5 + eo, -26.5, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "#fbcfe8";
+      // Hair bangs
+      ctx.fillStyle = "#27272a";
+      ctx.beginPath();
+      ctx.arc(0, -31, 9.8, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Cute eyes + glasses
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(-3 + eo, -28.5, 1.3, 0, Math.PI * 2);
+      ctx.arc(3 + eo, -28.5, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#e2e8f0";
       ctx.lineWidth = 1.1;
       ctx.strokeRect(-6 + eo, -31, 5, 4.5);
       ctx.strokeRect(1 + eo, -31, 5, 4.5);
 
-      ctx.fillStyle = "rgba(9, 6, 12, 0.86)";
+      // Name pill
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
       ctx.beginPath();
-      ctx.roundRect(-25, -54, 50, 13, 6);
+      ctx.roundRect(-25, -53, 50, 13, 6);
       ctx.fill();
-      ctx.fillStyle = "#ff69b4";
+      ctx.fillStyle = "#7dd3fc";
       ctx.font = "bold 8.5px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("MARIBEL", 0, -44.5);
+      ctx.fillText("MARIBEL", 0, -43.5);
 
       ctx.restore();
     }
 
-    function drawKoOverlay() {
+    function drawKoScreen() {
       if (!player.dead) return;
-      ctx.fillStyle = "rgba(7, 4, 11, 0.72)";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "#ff5ca8";
-      ctx.font = "900 34px system-ui, sans-serif";
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "900 32px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("SYSTEM DOWN // KO", canvas.width / 2, 175);
+      ctx.fillText("OUT OF HEARTS", canvas.width / 2, 175);
 
-      ctx.fillStyle = "#fbcfe8";
+      ctx.fillStyle = "#e2e8f0";
       ctx.font = "600 14px system-ui, sans-serif";
-      ctx.fillText("Tinamaan ka ng SHORT/BUG hazard. I-click sa ibaba o pindutin ang R para mag-respawn.", canvas.width / 2, 206);
+      ctx.fillText("Pindutin ang R o i-click ang button sa ibaba para bumalik sa laro.", canvas.width / 2, 206);
 
       const bx = canvas.width / 2 - 80;
       const by = 235;
-      ctx.fillStyle = "#ff2e93";
+      ctx.fillStyle = "#34d399";
       ctx.beginPath();
       ctx.roundRect(bx, by, 160, 42, 10);
       ctx.fill();
 
-      ctx.fillStyle = "#07050c";
+      ctx.fillStyle = "#06281e";
       ctx.font = "900 14px system-ui, sans-serif";
       ctx.fillText("RESPAWN (R)", canvas.width / 2, by + 26);
     }
@@ -815,15 +702,15 @@
     function loop() {
       update();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawCircuitBoard();
-      drawNodesHazardsAndFX();
-      drawMaribel();
-      drawKoOverlay();
+      drawScenery();
+      drawOrbsAndCritters();
+      drawCuteMaribel();
+      drawKoScreen();
       requestAnimationFrame(loop);
     }
 
     updateHpHud();
-    renderIntel();
+    renderJournal();
     loop();
   </script>
 </body>
