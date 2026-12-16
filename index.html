@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARIBEL // NEON CORE</title>
+  <title>MARIBEL // PULSE BREAKER</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #3b0927, #060409 72%);
+      background: radial-gradient(circle at 50% 0%, #44082c, #050308 74%);
       color: #fdf2f8;
       min-height: 100vh;
       padding: 18px 14px 56px;
@@ -23,25 +23,24 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(18, 9, 24, 0.95);
-      border: 1.5px solid rgba(255, 46, 147, 0.55);
+      background: rgba(17, 8, 23, 0.95);
+      border: 1.5px solid rgba(255, 46, 147, 0.58);
       border-radius: 18px;
       padding: 13px 20px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.18);
+      box-shadow: 0 12px 34px rgba(255, 46, 147, 0.2);
     }
     .stats {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
       font-size: 0.92rem;
-      letter-spacing: 0.02em;
     }
     .stats strong {
       color: #ff5ca8;
     }
     .btn {
-      background: linear-gradient(135deg, #ff2e93, #c026d3);
+      background: linear-gradient(135deg, #ff2e93, #db2777);
       color: #fff;
       border: none;
       padding: 9px 15px;
@@ -50,8 +49,8 @@
       cursor: pointer;
     }
     .btn.ghost {
-      background: #190e22;
-      border: 1px solid rgba(255, 105, 180, 0.4);
+      background: #190d22;
+      border: 1px solid rgba(255, 105, 180, 0.42);
       color: #fbcfe8;
     }
     .grid {
@@ -61,8 +60,8 @@
       align-items: start;
     }
     .arena, .intel {
-      background: rgba(15, 8, 20, 0.95);
-      border: 1.5px solid rgba(255, 46, 147, 0.38);
+      background: rgba(15, 7, 20, 0.95);
+      border: 1.5px solid rgba(255, 46, 147, 0.4);
       border-radius: 20px;
       padding: 15px;
     }
@@ -70,9 +69,9 @@
       display: block;
       width: 100%;
       height: 430px;
-      background: #07050c;
+      background: #06040a;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 105, 180, 0.42);
+      border: 1.5px solid rgba(255, 105, 180, 0.45);
       touch-action: none;
     }
     .pad {
@@ -100,7 +99,7 @@
     }
     .p-btn:active {
       background: #ff2e93;
-      color: #07050c;
+      color: #06040a;
     }
     .act-btn {
       padding: 0 16px;
@@ -113,10 +112,10 @@
     }
     .jump-b {
       background: linear-gradient(135deg, #ff2e93, #f472b6);
-      color: #07050c;
+      color: #06040a;
     }
     .dash-b {
-      background: #1d0e28;
+      background: #1c0d26;
       color: #fbcfe8;
       border: 1.5px solid #f472b6;
     }
@@ -178,8 +177,8 @@
     <div class="hud">
       <div class="stats">
         <div><strong>HP:</strong> <span id="hpDisplay">♥♥♥</span></div>
-        <div><strong>UNLOCKED:</strong> <span id="unlockedCount">0</span> / 5</div>
-        <div><strong>COMBO PTS:</strong> <span id="scoreVal">0</span></div>
+        <div><strong>CORES UNLOCKED:</strong> <span id="unlockedCount">0</span> / 5</div>
+        <div><strong>SCORE:</strong> <span id="scoreVal">0</span></div>
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn ghost" onclick="unlockAll()">Show All Info</button>
@@ -199,18 +198,18 @@
           <div class="group">
             <button class="act-btn jump-b" onpointerdown="jump()">JUMP ▲</button>
             <button class="act-btn dash-b" onpointerdown="doDash()">DASH »</button>
-            <button class="act-btn zap-b" onpointerdown="fireSlash()">PULSE ⚡</button>
+            <button class="act-btn zap-b" onpointerdown="firePulse()">PULSE ⚡</button>
           </div>
         </div>
 
         <p class="tip">
-          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Pulse: <strong>J / X / Enter</strong> • Respawn if KO: <strong>R</strong>
+          Move: <strong>← / →</strong> o <strong>A / D</strong> • Jump: <strong>Space / W / ↑</strong> • Dash: <strong>Shift / K</strong> • Pulse Slash: <strong>J / X / Enter</strong> • Respawn: <strong>R</strong>
         </p>
       </div>
 
       <div class="intel">
         <h2>Unlocked Info</h2>
-        <p class="intel-sub">Tamaan o i-pulse ang mga NODE target para lumabas ang info mo. Iwasan ang mga HAZARD!</p>
+        <p class="intel-sub">Basagin ang mga umiikot na CORE sa arena para lumabas ang info mo. Iwasan ang mga HAZARD!</p>
         <div class="cards" id="intelCards"></div>
       </div>
     </div>
@@ -225,50 +224,50 @@
     const jumpPower = -13;
     const maxHp = 3;
 
-    const initialNodes = [
+    const initialCores = [
       {
         id: "identity",
-        tag: "NODE 01 • IDENTITY & CAMPUS",
+        tag: "CORE 01 • PROFILE & CAMPUS",
         title: "Maribel R. Ramosa — BS CpE",
-        x: 180, y: 278, w: 50, h: 38, vx: 1.5,
+        cx: 175, cy: 275, r: 22, orbit: 10, spd: 1.4, phase: 0,
         text: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); SHS at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
       },
       {
         id: "ojt",
-        tag: "NODE 02 • OJT INTERNSHIP",
+        tag: "CORE 02 • OJT INTERNSHIP",
         title: "Oneworld Alliance Logistics Corp.",
-        x: 315, y: 205, w: 50, h: 38, vx: -1.7,
+        cx: 310, cy: 195, r: 22, orbit: 12, spd: -1.6, phase: 1.2,
         text: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
       },
       {
         id: "hardware",
-        tag: "NODE 03 • HARDWARE & CIRCUITS",
+        tag: "CORE 03 • HARDWARE & CIRCUITS",
         title: "Arduino Fire Alarm & Rectifier",
-        x: 450, y: 278, w: 50, h: 38, vx: 1.8,
+        cx: 445, cy: 275, r: 22, orbit: 10, spd: 1.7, phase: 2.1,
         text: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
       },
       {
         id: "software",
-        tag: "NODE 04 • SOFTWARE PROJECTS",
+        tag: "CORE 04 • SOFTWARE PROJECTS",
         title: "Numerical Methods & OS",
-        x: 565, y: 205, w: 50, h: 38, vx: -1.9,
+        cx: 560, cy: 195, r: 22, orbit: 12, spd: -1.8, phase: 3.0,
         text: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation)."
       },
       {
         id: "skillsRef",
-        tag: "NODE 05 • SKILLS & REFERENCE",
+        tag: "CORE 05 • SKILLS & REFERENCE",
         title: "Competencies & Reference",
-        x: 645, y: 312, w: 50, h: 38, vx: 1.6,
+        cx: 645, cy: 312, r: 22, orbit: 9, spd: 1.5, phase: 4.0,
         text: "Competencies: Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn. Reference: Kenneth E. Abaja (College Instructor)."
       }
     ];
 
     const initialHazards = [
-      { x: 250, y: groundY - 22, w: 28, h: 22, vx: -2.2, minX: 120, maxX: 670, flying: false },
-      { x: 520, y: 255, w: 32, h: 24, vx: 2.5, minX: 160, maxX: 660, flying: true }
+      { x: 240, y: groundY - 22, w: 30, h: 22, vx: -2.4, minX: 115, maxX: 675, flying: false },
+      { x: 510, y: 248, w: 34, h: 24, vx: 2.6, minX: 150, maxX: 665, flying: true }
     ];
 
-    let nodes = initialNodes.map((n) => ({ ...n, destroyed: false }));
+    let cores = initialCores.map((c) => ({ ...c, x: c.cx, y: c.cy, broken: false }));
     let hazards = initialHazards.map((h) => ({ ...h }));
 
     const player = {
@@ -276,7 +275,7 @@
       y: groundY,
       vx: 0,
       vy: 0,
-      speed: 5.1,
+      speed: 5.2,
       onGround: true,
       facing: 1,
       walkPhase: 0,
@@ -324,15 +323,15 @@
       shockwaves.push({ x: player.x, y: player.y - 20, r: 8, alpha: 0.85 });
     }
 
-    function fireSlash() {
+    function firePulse() {
       if (player.dead) return;
       pulses.push({
         x: player.x + player.facing * 20,
         y: player.y - 22,
-        vx: player.facing * 12,
+        vx: player.facing * 12.5,
         life: 50
       });
-      shockwaves.push({ x: player.x + player.facing * 12, y: player.y - 22, r: 6, alpha: 0.7 });
+      shockwaves.push({ x: player.x + player.facing * 12, y: player.y - 22, r: 6, alpha: 0.75 });
     }
 
     function respawnPlayer() {
@@ -370,7 +369,7 @@
       }
       if (k === "j" || k === "x" || e.key === "Enter") {
         e.preventDefault();
-        fireSlash();
+        firePulse();
       }
     });
 
@@ -394,23 +393,23 @@
       const wrap = document.getElementById("intelCards");
       wrap.innerHTML = "";
       let count = 0;
-      nodes.forEach((n, idx) => {
-        if (n.destroyed) count++;
+      cores.forEach((c, idx) => {
+        if (c.broken) count++;
         const div = document.createElement("div");
-        div.className = "i-card" + (n.destroyed ? " unlocked" : "");
-        div.innerHTML = n.destroyed
-          ? `<strong>${n.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${n.title}</div>${n.text}`
-          : `<strong>${n.tag}</strong>Tamaan o i-pulse ang target #${idx + 1} sa arena para lumabas ang info.`;
+        div.className = "i-card" + (c.broken ? " unlocked" : "");
+        div.innerHTML = c.broken
+          ? `<strong>${c.tag} ✓</strong><div style="font-weight:700;margin-bottom:3px;">${c.title}</div>${c.text}`
+          : `<strong>${c.tag}</strong>Tamaan o i-pulse ang CORE #${idx + 1} sa arena para lumabas ang info.`;
         wrap.appendChild(div);
       });
       document.getElementById("unlockedCount").textContent = count;
     }
 
     function unlockAll() {
-      nodes.forEach((n) => {
-        if (!n.destroyed) {
-          n.destroyed = true;
-          score += 150;
+      cores.forEach((c) => {
+        if (!c.broken) {
+          c.broken = true;
+          score += 200;
         }
       });
       document.getElementById("scoreVal").textContent = score;
@@ -418,7 +417,7 @@
     }
 
     function resetGame() {
-      nodes = initialNodes.map((n) => ({ ...n, destroyed: false }));
+      cores = initialCores.map((c) => ({ ...c, x: c.cx, y: c.cy, broken: false }));
       hazards = initialHazards.map((h) => ({ ...h }));
       pulses = [];
       shockwaves = [];
@@ -432,11 +431,11 @@
     }
 
     function burstEffects(x, y) {
-      flashAlpha = 0.22;
+      flashAlpha = 0.24;
       shockwaves.push({ x, y, r: 10, alpha: 0.95 });
-      for (let i = 0; i < 18; i++) {
-        const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
-        const spd = 2.4 + Math.random() * 5;
+      for (let i = 0; i < 20; i++) {
+        const ang = (Math.PI * 2 * i) / 20 + Math.random() * 0.3;
+        const spd = 2.5 + Math.random() * 5.2;
         sparks.push({
           x,
           y,
@@ -448,16 +447,16 @@
       }
     }
 
-    function breakNode(n) {
-      if (n.destroyed) return;
-      n.destroyed = true;
-      score += 150;
+    function breakCore(c) {
+      if (c.broken) return;
+      c.broken = true;
+      score += 200;
       document.getElementById("scoreVal").textContent = score;
-      burstEffects(n.x + n.w / 2, n.y + n.h / 2);
+      burstEffects(c.x, c.y);
       popups.push({
-        x: n.x + n.w / 2,
-        y: n.y - 10,
-        label: "DATA UNLOCKED +150",
+        x: c.x,
+        y: c.y - 16,
+        label: "CORE UNLOCKED +200",
         life: 48
       });
       renderIntel();
@@ -486,7 +485,12 @@
       tick++;
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - 0.025);
 
-      // Move hazards even if player is KO so arena stays alive
+      for (const c of cores) {
+        if (c.broken) continue;
+        c.x = c.cx + Math.cos(tick * 0.035 * c.spd + c.phase) * c.orbit;
+        c.y = c.cy + Math.sin(tick * 0.045 * c.spd + c.phase) * c.orbit;
+      }
+
       for (const h of hazards) {
         h.x += h.vx;
         if (h.x < h.minX || h.x + h.w > h.maxX) {
@@ -500,7 +504,7 @@
 
         if (player.dashTimer > 0) {
           player.dashTimer--;
-          player.x += player.facing * 11.5;
+          player.x += player.facing * 12;
         } else {
           player.vx = 0;
           if (dirState.left) {
@@ -537,7 +541,7 @@
           player.trail.push({
             x: player.x,
             y: player.y - 20,
-            alpha: player.dashTimer > 0 ? 0.7 : 0.42
+            alpha: player.dashTimer > 0 ? 0.72 : 0.42
           });
         }
 
@@ -546,10 +550,10 @@
         const pTop = player.y - 40;
         const pBottom = player.y;
 
-        for (const n of nodes) {
-          if (n.destroyed) continue;
-          if (pRight > n.x && pLeft < n.x + n.w && pBottom > n.y && pTop < n.y + n.h) {
-            breakNode(n);
+        for (const c of cores) {
+          if (c.broken) continue;
+          if (pRight > c.x - c.r && pLeft < c.x + c.r && pBottom > c.y - c.r && pTop < c.y + c.r) {
+            breakCore(c);
             player.vy = -8.5;
             player.onGround = false;
           }
@@ -572,10 +576,10 @@
         p.x += p.vx;
         p.life--;
         let hit = false;
-        for (const n of nodes) {
-          if (n.destroyed) continue;
-          if (p.x + 12 > n.x && p.x - 12 < n.x + n.w && p.y + 8 > n.y && p.y - 8 < n.y + n.h) {
-            breakNode(n);
+        for (const c of cores) {
+          if (c.broken) continue;
+          if (Math.hypot(p.x - c.x, p.y - c.y) <= c.r + 12) {
+            breakCore(c);
             hit = true;
             break;
           }
@@ -587,7 +591,7 @@
       pulses = nextPulses;
 
       shockwaves = shockwaves
-        .map((sw) => ({ ...sw, r: sw.r + 3.6, alpha: sw.alpha - 0.045 }))
+        .map((sw) => ({ ...sw, r: sw.r + 3.8, alpha: sw.alpha - 0.045 }))
         .filter((sw) => sw.alpha > 0);
 
       sparks = sparks
@@ -601,29 +605,26 @@
 
     function drawArena() {
       const bg = ctx.createLinearGradient(0, 0, 0, groundY);
-      bg.addColorStop(0, "#09060e");
-      bg.addColorStop(0.55, "#260824");
-      bg.addColorStop(1, "#110514");
+      bg.addColorStop(0, "#08050d");
+      bg.addColorStop(0.55, "#280726");
+      bg.addColorStop(1, "#120415");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, groundY);
 
-      ctx.strokeStyle = "rgba(255, 46, 147, 0.16)";
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 10; i++) {
-        const sx = ((tick * 7 + i * 90) % (canvas.width + 90)) - 45;
-        const sy = 42 + i * 31;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(sx + 44, sy);
-        ctx.stroke();
+      // Rhythmic vertical beat bars
+      for (let i = 0; i < 12; i++) {
+        const bx = 48 + i * 56;
+        const barH = 18 + Math.abs(Math.sin(tick * 0.08 + i * 0.7)) * 38;
+        ctx.fillStyle = "rgba(255, 46, 147, 0.11)";
+        ctx.fillRect(bx, groundY - barH, 14, barH);
       }
 
-      ctx.fillStyle = "rgba(255, 105, 180, 0.14)";
-      ctx.font = "900 36px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(255, 105, 180, 0.15)";
+      ctx.font = "900 35px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("NEON CORE // MARIBEL", canvas.width / 2, 82);
+      ctx.fillText("PULSE BREAKER // MARIBEL", canvas.width / 2, 82);
 
-      ctx.fillStyle = "#0b050f";
+      ctx.fillStyle = "#0a040e";
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
       ctx.fillStyle = "#ff2e93";
       ctx.fillRect(0, groundY, canvas.width, 4);
@@ -634,30 +635,34 @@
       }
     }
 
-    function drawNodesHazardsAndFX() {
-      for (const n of nodes) {
-        if (n.destroyed) continue;
-        const floatY = Math.sin(tick * 0.08 + n.x) * 4;
+    function drawCoresHazardsAndFX() {
+      for (const c of cores) {
+        if (c.broken) continue;
         ctx.save();
-        ctx.translate(n.x, n.y + floatY);
+        ctx.translate(c.x, c.y);
+        ctx.rotate(tick * 0.04);
 
-        ctx.fillStyle = "rgba(255, 46, 147, 0.25)";
+        ctx.fillStyle = "rgba(255, 46, 147, 0.24)";
         ctx.strokeStyle = "#ff5ca8";
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.roundRect(0, 0, n.w, n.h, 8);
+        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
+        ctx.strokeStyle = "#fbcfe8";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-9, -9, 18, 18);
+
+        ctx.restore();
+
         ctx.fillStyle = "#fdf2f8";
-        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.font = "900 9px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("NODE", n.w / 2, n.h / 2);
-        ctx.restore();
+        ctx.fillText("CORE", c.x, c.y);
       }
 
-      // Hazards (red/magenta danger spikes & drones)
       for (const h of hazards) {
         const hy = h.flying ? h.y + Math.sin(tick * 0.09 + h.x) * 6 : h.y;
         ctx.save();
@@ -815,7 +820,7 @@
       update();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawArena();
-      drawNodesHazardsAndFX();
+      drawCoresHazardsAndFX();
       drawMaribel();
       drawKoOverlay();
       requestAnimationFrame(loop);
