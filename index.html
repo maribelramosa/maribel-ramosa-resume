@@ -3,37 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crack the CpE Code — Unlock Info</title>
+  <title>Walk & Unlock Town — Maribel R. Ramosa</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2a54, #070b14 72%);
+      background: radial-gradient(circle at top, #18294d, #070c17 72%);
       color: #f1f5f9;
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 22px 16px 60px;
     }
-    .wrap {
-      max-width: 780px;
+    .container {
+      max-width: 1060px;
       margin: 0 auto;
     }
-    .card {
-      background: #111930;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .top {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      background: #111b33;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
     }
     .btn {
-      background: linear-gradient(135deg, #0284c7, #7e22ce);
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
       color: #fff;
       border: none;
       padding: 9px 15px;
@@ -41,213 +38,660 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .board {
+    .btn.ghost {
+      background: #1a284a;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .grid-main {
       display: grid;
-      grid-template-rows: repeat(6, 54px);
-      gap: 8px;
-      max-width: 260px;
-      margin: 0 auto 14px;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
     }
-    .row {
+    .map-card, .info-card {
+      background: #111b33;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 460px;
+      background: #0d1f1a;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      cursor: pointer;
+      touch-action: none;
+    }
+    .dpad {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .tile {
-      border-radius: 10px;
-      border: 1.5px solid rgba(148, 163, 184, 0.3);
-      background: #182342;
-      display: flex;
-      align-items: center;
+      grid-template-columns: repeat(3, 56px);
+      gap: 6px;
       justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      text-transform: uppercase;
+      margin-top: 12px;
     }
-    .tile.correct {
-      background: rgba(34, 197, 94, 0.28);
-      border-color: #22c55e;
-      color: #dcfce7;
-    }
-    .tile.present {
-      background: rgba(245, 158, 11, 0.28);
-      border-color: #f59e0b;
-      color: #fef3c7;
-    }
-    .tile.absent {
-      background: rgba(51, 65, 85, 0.55);
-      border-color: #475569;
-      color: #94a3b8;
-    }
-    .guess-row {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-    input {
-      width: 150px;
-      padding: 10px 12px;
+    .dpad button {
+      height: 44px;
       border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      background: #0b1122;
-      color: #fff;
-      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #192748;
+      color: #f8fafc;
       font-weight: 700;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
+      cursor: pointer;
     }
-    .msg {
-      text-align: center;
-      font-size: 0.9rem;
-      color: #93c5fd;
+    .dpad button:active {
+      background: #0284c7;
+    }
+    .hint {
       margin-top: 10px;
-      min-height: 22px;
-    }
-    .info-box h2 {
-      font-size: 1.1rem;
-      color: #38bdf8;
-      margin-bottom: 10px;
-    }
-    .clue {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #172240;
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+      font-size: 0.85rem;
       color: #94a3b8;
-      font-size: 0.88rem;
-      margin-bottom: 8px;
+      text-align: center;
     }
-    .clue.open {
+    .info-card h2 {
+      font-size: 1.15rem;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .info-sub {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+    .place-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 490px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .place-box {
+      background: #172340;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+    .place-box.visited {
       border-style: solid;
-      border-color: rgba(34, 197, 94, 0.55);
-      background: rgba(34, 197, 94, 0.08);
+      border-color: rgba(52, 211, 153, 0.6);
+      background: rgba(52, 211, 153, 0.09);
       color: #f1f5f9;
+    }
+    .place-box strong {
+      display: block;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+      color: #6ee7b7;
+    }
+    .place-box:not(.visited) strong {
+      color: #cbd5e1;
+    }
+    @media (max-width: 860px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+      .place-list {
+        max-height: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="top">
-        <div><strong>Crack the 4-Letter CpE Code</strong> (6 tries)</div>
-        <button class="btn" onclick="newGame()">New Code</button>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <strong>Houses Visited:</strong> <span id="visitedCount">0</span> / 5
+        <span style="margin-left: 14px; color: #94a3b8;" id="currentZone">Current Spot: Town Crossroads</span>
       </div>
-
-      <div class="board" id="board"></div>
-
-      <div class="guess-row">
-        <input id="guessInput" maxlength="4" placeholder="4 LETTERS" onkeydown="if(event.key==='Enter') submitGuess()" />
-        <button class="btn" onclick="submitGuess()">Guess</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn ghost" onclick="unlockAll()">Show All Info</button>
+        <button class="btn" onclick="resetWalk()">Reset Position</button>
       </div>
-      <div class="msg" id="msg">Hint: 4-letter tech/circuit/code word (e.g., VOLT, CODE, NODE, PORT).</div>
     </div>
 
-    <div class="card info-box">
-      <h2>Unlocked Info (Lalabas habang tumatama ka)</h2>
-      <div id="clues"></div>
+    <div class="grid-main">
+      <div class="map-card">
+        <canvas id="worldCanvas" width="640" height="460"></canvas>
+
+        <div class="dpad" aria-label="Movement Controls">
+          <div></div>
+          <button onpointerdown="setDir('up', true)" onpointerup="setDir('up', false)" onpointerleave="setDir('up', false)">↑</button>
+          <div></div>
+          <button onpointerdown="setDir('left', true)" onpointerup="setDir('left', false)" onpointerleave="setDir('left', false)">←</button>
+          <button onpointerdown="setDir('down', true)" onpointerup="setDir('down', false)" onpointerleave="setDir('down', false)">↓</button>
+          <button onpointerdown="setDir('right', true)" onpointerup="setDir('right', false)" onpointerleave="setDir('right', false)">→</button>
+        </div>
+
+        <p class="hint">
+          Palakarin si <strong>Maribel</strong> gamit ang <strong>Arrow keys / WASD</strong>, i-click ang kahit saang bahay sa mapa, o gamitin ang arrows sa baba.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>Unlocked Resume Info</h2>
+        <p class="info-sub">Puntahan ang bawat bahay sa mapa para lumabas ang impormasyon mo.</p>
+        <div class="place-list" id="placeList"></div>
+      </div>
     </div>
   </div>
 
   <script>
-    const secrets = ["VOLT", "CODE", "NODE", "PORT", "DATA"];
-    const infoUnlocks = [
-      "Name & Course: Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present).",
-      "Education & OJT: Holy Rosary Academy SHS (2022–2024); IT Intern at Oneworld Alliance Logistics Corp.",
-      "Hardware Builds: Fire Detector and Alarm System (Arduino) & Rectifier — AC to DC Converter.",
-      "Software & Reference: Numerical Methods & Operating System Final Projects; Reference: Kenneth E. Abaja."
+    const canvas = document.getElementById("worldCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const houses = [
+      {
+        id: "campus",
+        name: "Campus & Profile House",
+        sign: "CAMPUS & PROFILE",
+        x: 34, y: 28, w: 176, h: 112,
+        roofColor: "#0284c7",
+        wallColor: "#e2e8f0",
+        visited: false,
+        details: "Maribel R. Ramosa — BS in Computer Engineering, PUP Parañaque Campus (2024–Present); Senior High School at Holy Rosary Academy of Las Piñas City (2022–2024). Location: Elias Aldana, Tabon 2, Las Piñas City."
+      },
+      {
+        id: "ojt",
+        name: "OJT Logistics House",
+        sign: "OJT OFFICE",
+        x: 430, y: 28, w: 176, h: 112,
+        roofColor: "#7e22ce",
+        wallColor: "#ede9fe",
+        visited: false,
+        details: "IT Intern (OJT) at Oneworld Alliance Logistics Corporation (Parañaque City) — data encoding and data entry for accurate records, plus basic technical assistance for computer hardware and software tasks."
+      },
+      {
+        id: "skills",
+        name: "Competencies Cottage",
+        sign: "SKILLS HOUSE",
+        x: 232, y: 168, w: 176, h: 108,
+        roofColor: "#e11d48",
+        wallColor: "#ffe4e6",
+        visited: false,
+        details: "Key Competencies: Communication Skills, Teamwork and Collaboration, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, and Willingness to Learn."
+      },
+      {
+        id: "hardware",
+        name: "Hardware & Circuit House",
+        sign: "HARDWARE LAB",
+        x: 34, y: 318, w: 176, h: 112,
+        roofColor: "#059669",
+        wallColor: "#d1fae5",
+        visited: false,
+        details: "Fire Detector and Alarm System (Hardware/Arduino: assembly, circuit integration, system testing) & Rectifier — AC to DC Converter (Electronics Hardware: circuit construction, component testing, output verification)."
+      },
+      {
+        id: "software",
+        name: "Code & Reference House",
+        sign: "CODE & REF",
+        x: 430, y: 318, w: 176, h: 112,
+        roofColor: "#d97706",
+        wallColor: "#fef3c7",
+        visited: false,
+        details: "Numerical Methods Final Project & Operating System Final Project (software/coding, algorithm simulation, planning & documentation). Character Reference: Kenneth E. Abaja (College Instructor)."
+      }
     ];
 
-    let secret = "";
-    let guesses = [];
-    let unlockedCount = 0;
-    let gameOver = false;
+    const cars = [
+      { x: -70, y: 152, w: 54, h: 22, vx: 1.9, dir: 1, body: "#38bdf8", roof: "#e0f2fe" },
+      { x: 680, y: 292, w: 54, h: 22, vx: -2.1, dir: -1, body: "#f59e0b", roof: "#fef3c7" }
+    ];
 
-    function renderClues() {
-      const el = document.getElementById("clues");
-      el.innerHTML = "";
-      infoUnlocks.forEach((text, i) => {
+    const trees = [
+      { x: 242, y: 54 },
+      { x: 398, y: 54 },
+      { x: 86, y: 184 },
+      { x: 554, y: 184 },
+      { x: 242, y: 395 },
+      { x: 398, y: 395 }
+    ];
+
+    const lamps = [
+      { x: 286, y: 142 },
+      { x: 354, y: 298 }
+    ];
+
+    const player = {
+      x: 320,
+      y: 290,
+      speed: 3.4,
+      targetX: null,
+      targetY: null,
+      walkCycle: 0,
+      isMoving: false,
+      facing: 1
+    };
+
+    const dirs = { up: false, down: false, left: false, right: false };
+
+    function setDir(d, val) {
+      dirs[d] = val;
+      if (val) {
+        player.targetX = null;
+        player.targetY = null;
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if (e.key === "ArrowUp" || k === "w") setDir("up", true);
+      if (e.key === "ArrowDown" || k === "s") setDir("down", true);
+      if (e.key === "ArrowLeft" || k === "a") setDir("left", true);
+      if (e.key === "ArrowRight" || k === "d") setDir("right", true);
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const k = e.key.toLowerCase();
+      if (e.key === "ArrowUp" || k === "w") setDir("up", false);
+      if (e.key === "ArrowDown" || k === "s") setDir("down", false);
+      if (e.key === "ArrowLeft" || k === "a") setDir("left", false);
+      if (e.key === "ArrowRight" || k === "d") setDir("right", false);
+    });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      player.targetX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      player.targetY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    });
+
+    function renderList() {
+      const list = document.getElementById("placeList");
+      list.innerHTML = "";
+      let count = 0;
+      houses.forEach((h) => {
+        if (h.visited) count++;
         const div = document.createElement("div");
-        const isOpen = i < unlockedCount;
-        div.className = "clue" + (isOpen ? " open" : "");
-        div.textContent = isOpen ? text : `Locked Info #${i + 1} — Gumawa ng tamang hula para lumabas.`;
-        el.appendChild(div);
+        div.className = "place-box" + (h.visited ? " visited" : "");
+        div.innerHTML = h.visited
+          ? `<strong>${h.name} (Unlocked)</strong>${h.details}`
+          : `<strong>${h.name} (Locked)</strong>Palakarin si Maribel papunta sa <em>${h.sign}</em> para lumabas ang info.`;
+        list.appendChild(div);
       });
+      document.getElementById("visitedCount").textContent = count;
     }
 
-    function renderBoard() {
-      const board = document.getElementById("board");
-      board.innerHTML = "";
-      for (let r = 0; r < 6; r++) {
-        const row = document.createElement("div");
-        row.className = "row";
-        const g = guesses[r] || "";
-        for (let c = 0; c < 4; c++) {
-          const tile = document.createElement("div");
-          tile.className = "tile";
-          const ch = g[c] || "";
-          tile.textContent = ch;
-          if (g.length === 4) {
-            if (ch === secret[c]) {
-              tile.classList.add("correct");
-            } else if (secret.includes(ch)) {
-              tile.classList.add("present");
-            } else {
-              tile.classList.add("absent");
-            }
+    function checkHouseVisits() {
+      let zoneText = "Current Spot: Town Road";
+      for (const h of houses) {
+        const doorX = h.x + h.w / 2;
+        const doorY = h.y + h.h;
+        const nearHouse =
+          player.x >= h.x - 10 &&
+          player.x <= h.x + h.w + 10 &&
+          player.y >= h.y + 24 &&
+          player.y <= doorY + 18;
+
+        if (nearHouse || Math.hypot(player.x - doorX, player.y - doorY) < 28) {
+          zoneText = `Current Spot: ${h.name}`;
+          if (!h.visited) {
+            h.visited = true;
+            renderList();
           }
-          row.appendChild(tile);
         }
-        board.appendChild(row);
       }
+      document.getElementById("currentZone").textContent = zoneText;
     }
 
-    function newGame() {
-      secret = secrets[Math.floor(Math.random() * secrets.length)];
-      guesses = [];
-      unlockedCount = 0;
-      gameOver = false;
-      document.getElementById("guessInput").value = "";
-      document.getElementById("msg").textContent = "Hint: 4-letter tech/circuit/code word (e.g., VOLT, CODE, NODE, PORT).";
-      renderBoard();
-      renderClues();
+    function unlockAll() {
+      houses.forEach(h => h.visited = true);
+      renderList();
     }
 
-    function submitGuess() {
-      if (gameOver) return;
-      const input = document.getElementById("guessInput");
-      const word = input.value.trim().toUpperCase();
-      if (!/^[A-Z]{4}$/.test(word)) {
-        document.getElementById("msg").textContent = "Maglagay ng eksaktong 4 letters (A–Z).";
-        return;
+    function resetWalk() {
+      player.x = 320;
+      player.y = 290;
+      player.targetX = null;
+      player.targetY = null;
+      player.isMoving = false;
+      houses.forEach(h => h.visited = false);
+      renderList();
+      checkHouseVisits();
+    }
+
+    function update() {
+      let dx = 0;
+      let dy = 0;
+      if (dirs.left) dx -= 1;
+      if (dirs.right) dx += 1;
+      if (dirs.up) dy -= 1;
+      if (dirs.down) dy += 1;
+
+      player.isMoving = false;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        player.x += (dx / len) * player.speed;
+        player.y += (dy / len) * player.speed;
+        player.isMoving = true;
+        if (dx < 0) player.facing = -1;
+        if (dx > 0) player.facing = 1;
+      } else if (player.targetX !== null && player.targetY !== null) {
+        const tx = player.targetX - player.x;
+        const ty = player.targetY - player.y;
+        const dist = Math.hypot(tx, ty);
+        if (dist > 3) {
+          player.x += (tx / dist) * player.speed;
+          player.y += (ty / dist) * player.speed;
+          player.isMoving = true;
+          if (tx < -1) player.facing = -1;
+          if (tx > 1) player.facing = 1;
+        } else {
+          player.targetX = null;
+          player.targetY = null;
+        }
       }
 
-      guesses.push(word);
-      input.value = "";
-
-      const matchedLetters = [...word].filter((ch, idx) => ch === secret[idx] || secret.includes(ch)).length;
-      if (matchedLetters > 0 && unlockedCount < infoUnlocks.length) {
-        unlockedCount = Math.min(infoUnlocks.length, unlockedCount + 1);
-      }
-
-      renderBoard();
-      renderClues();
-
-      if (word === secret) {
-        unlockedCount = infoUnlocks.length;
-        renderClues();
-        gameOver = true;
-        document.getElementById("msg").textContent = `Galing! Na-crack mo ang code (${secret}) at lumabas lahat ng info!`;
-      } else if (guesses.length >= 6) {
-        gameOver = true;
-        document.getElementById("msg").textContent = `Tapos na ang 6 tries. Secret code: ${secret}. Click "New Code" para maglaro ulit.`;
+      if (player.isMoving) {
+        player.walkCycle += 0.24;
       } else {
-        document.getElementById("msg").textContent = `Try ${guesses.length}/6 — Green: tamang spot, Amber: ibang spot, Gray: wala sa code.`;
+        player.walkCycle = 0;
+      }
+
+      player.x = Math.max(22, Math.min(canvas.width - 22, player.x));
+      player.y = Math.max(38, Math.min(canvas.height - 18, player.y));
+
+      // Move decorative cars along roads
+      for (const c of cars) {
+        c.x += c.vx;
+        if (c.vx > 0 && c.x > canvas.width + 60) c.x = -75;
+        if (c.vx < 0 && c.x + c.w < -60) c.x = canvas.width + 75;
+      }
+
+      checkHouseVisits();
+    }
+
+    function drawRoadsAndProps() {
+      // Grass base
+      ctx.fillStyle = "#10241e";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Horizontal main roads
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(0, 146, canvas.width, 34);
+      ctx.fillRect(0, 286, canvas.width, 34);
+
+      // Vertical avenue
+      ctx.fillRect(298, 0, 44, canvas.height);
+
+      // Road lane dashes
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 10]);
+      ctx.beginPath();
+      ctx.moveTo(0, 163);
+      ctx.lineTo(canvas.width, 163);
+      ctx.moveTo(0, 303);
+      ctx.lineTo(canvas.width, 303);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Crosswalk bars near center intersection
+      ctx.fillStyle = "rgba(248, 250, 252, 0.72)";
+      for (let i = 0; i < 4; i++) {
+        ctx.fillRect(284, 150 + i * 7, 10, 4);
+        ctx.fillRect(346, 150 + i * 7, 10, 4);
+      }
+
+      // Trees
+      for (const t of trees) {
+        ctx.fillStyle = "#78350f";
+        ctx.fillRect(t.x - 3, t.y + 8, 6, 10);
+        ctx.fillStyle = "#16a34a";
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath();
+        ctx.arc(t.x - 4, t.y - 3, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Street lamps
+      for (const l of lamps) {
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(l.x, l.y + 12);
+        ctx.lineTo(l.x, l.y - 10);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(l.x, l.y - 12, 4, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    newGame();
+    function drawCars() {
+      for (const c of cars) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+
+        // Car body
+        ctx.fillStyle = c.body;
+        ctx.beginPath();
+        ctx.roundRect(0, 2, c.w, c.h - 4, 6);
+        ctx.fill();
+
+        // Car cabin roof
+        ctx.fillStyle = c.roof;
+        ctx.beginPath();
+        ctx.roundRect(11, -3, c.w - 22, 10, 4);
+        ctx.fill();
+
+        // Wheels
+        ctx.fillStyle = "#090d16";
+        ctx.beginPath();
+        ctx.arc(13, c.h - 2, 4.5, 0, Math.PI * 2);
+        ctx.arc(c.w - 13, c.h - 2, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    function drawHouse(h) {
+      const wallTop = h.y + 32;
+      const wallHeight = h.h - 32;
+
+      // Yard pad
+      ctx.fillStyle = h.visited ? "rgba(52, 211, 153, 0.16)" : "rgba(15, 23, 42, 0.42)";
+      ctx.beginPath();
+      ctx.roundRect(h.x - 6, h.y + 12, h.w + 12, h.h - 6, 12);
+      ctx.fill();
+
+      // Pitched roof
+      ctx.fillStyle = h.roofColor;
+      ctx.beginPath();
+      ctx.moveTo(h.x - 8, wallTop);
+      ctx.lineTo(h.x + h.w * 0.22, h.y + 6);
+      ctx.lineTo(h.x + h.w * 0.78, h.y + 6);
+      ctx.lineTo(h.x + h.w + 8, wallTop);
+      ctx.closePath();
+      ctx.fill();
+
+      // Wall
+      ctx.fillStyle = h.wallColor;
+      ctx.strokeStyle = h.visited ? "#34d399" : "rgba(15, 23, 42, 0.45)";
+      ctx.lineWidth = h.visited ? 3 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(h.x + 6, wallTop, h.w - 12, wallHeight, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Door
+      const doorW = 22;
+      const doorH = 32;
+      const doorX = h.x + h.w / 2 - doorW / 2;
+      const doorY = wallTop + wallHeight - doorH;
+      ctx.fillStyle = "#5c3a21";
+      ctx.beginPath();
+      ctx.roundRect(doorX, doorY, doorW, doorH, [5, 5, 0, 0]);
+      ctx.fill();
+
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(doorX + doorW - 5, doorY + doorH / 2, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Windows
+      ctx.fillStyle = "#bae6fd";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.4;
+      const winW = 24;
+      const winH = 20;
+      const winY = wallTop + 12;
+      ctx.fillRect(h.x + 18, winY, winW, winH);
+      ctx.strokeRect(h.x + 18, winY, winW, winH);
+      ctx.fillRect(h.x + h.w - 18 - winW, winY, winW, winH);
+      ctx.strokeRect(h.x + h.w - 18 - winW, winY, winW, winH);
+
+      // Signboard
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(h.x + 18, h.y + 7, h.w - 36, 19, 6);
+      ctx.fill();
+
+      ctx.fillStyle = h.visited ? "#6ee7b7" : "#f8fafc";
+      ctx.font = "bold 10px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(h.visited ? `${h.sign} ✓` : h.sign, h.x + h.w / 2, h.y + 17);
+    }
+
+    function drawCharacter(x, y, walkCycle, isMoving, facing) {
+      const bob = isMoving ? Math.abs(Math.sin(walkCycle)) * 2.5 : 0;
+      const legSwing = isMoving ? Math.sin(walkCycle) * 5 : 0;
+      const armSwing = isMoving ? -Math.sin(walkCycle) * 4 : 0;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(0, 16, 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Long hair back
+      ctx.fillStyle = "#18181b";
+      ctx.beginPath();
+      ctx.roundRect(-11, -24 - bob, 22, 26, 10);
+      ctx.fill();
+
+      // Legs
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-4, 3 - bob);
+      ctx.lineTo(-4 - legSwing * 0.5, 14);
+      ctx.moveTo(4, 3 - bob);
+      ctx.lineTo(4 + legSwing * 0.5, 14);
+      ctx.stroke();
+
+      // Shoes
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.ellipse(-4 - legSwing * 0.5, 15, 3.8, 2.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(4 + legSwing * 0.5, 15, 3.8, 2.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Blazer & white shirt
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.roundRect(-9, -10 - bob, 18, 15, 5);
+      ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.moveTo(-4, -10 - bob);
+      ctx.lineTo(4, -10 - bob);
+      ctx.lineTo(0, -2 - bob);
+      ctx.closePath();
+      ctx.fill();
+
+      // Arms
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(-9, -8 - bob);
+      ctx.lineTo(-12, 1 - bob + armSwing * 0.5);
+      ctx.moveTo(9, -8 - bob);
+      ctx.lineTo(12, 1 - bob - armSwing * 0.5);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = "#f4c7a1";
+      ctx.beginPath();
+      ctx.arc(0, -18 - bob, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair top
+      ctx.fillStyle = "#18181b";
+      ctx.beginPath();
+      ctx.arc(0, -19.5 - bob, 9.8, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes + glasses
+      const eyeOffset = facing * 1.2;
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(-3.2 + eyeOffset, -18 - bob, 1.2, 0, Math.PI * 2);
+      ctx.arc(3.2 + eyeOffset, -18 - bob, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(-6.2 + eyeOffset, -20.5 - bob, 5.2, 4.5);
+      ctx.strokeRect(1.0 + eyeOffset, -20.5 - bob, 5.2, 4.5);
+      ctx.beginPath();
+      ctx.moveTo(-1.0 + eyeOffset, -18.5 - bob);
+      ctx.lineTo(1.0 + eyeOffset, -18.5 - bob);
+      ctx.stroke();
+
+      // Smile
+      ctx.strokeStyle = "#9a3412";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(eyeOffset, -15.2 - bob, 2.2, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Name tag
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.beginPath();
+      ctx.roundRect(-24, -42 - bob, 48, 13, 6);
+      ctx.fill();
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 9px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("MARIBEL", 0, -32.5 - bob);
+
+      ctx.restore();
+    }
+
+    function draw() {
+      drawRoadsAndProps();
+      for (const h of houses) {
+        drawHouse(h);
+      }
+      drawCars();
+      drawCharacter(player.x, player.y, player.walkCycle, player.isMoving, player.facing);
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    renderList();
+    loop();
   </script>
 </body>
 </html>
