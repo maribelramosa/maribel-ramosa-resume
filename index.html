@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — Interactive CpE Resume</title>
+  <title>Maribel R. Ramosa — Interactive CpE Resume & Arcade</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -15,6 +15,7 @@
       --accent-2: #a855f7;
       --ok: #22c55e;
       --warn: #f59e0b;
+      --bad: #ef4444;
       --border: rgba(255, 255, 255, 0.1);
     }
 
@@ -249,7 +250,20 @@
       margin-bottom: 14px;
     }
 
-    .quiz-option {
+    .arcade-hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .choice-btn {
       display: block;
       width: 100%;
       text-align: left;
@@ -263,11 +277,16 @@
       font-size: 0.92rem;
     }
 
-    .quiz-option:hover {
+    .choice-btn:hover:not(:disabled) {
       border-color: var(--accent);
     }
 
-    .quiz-feedback {
+    .choice-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .feedback {
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 10px;
@@ -275,18 +294,18 @@
       display: none;
     }
 
-    .quiz-feedback.ok {
+    .feedback.ok {
       display: block;
       background: rgba(34, 197, 94, 0.16);
       border: 1px solid var(--ok);
       color: #dcfce7;
     }
 
-    .quiz-feedback.retry {
+    .feedback.bad {
       display: block;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--warn);
-      color: #fef3c7;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--bad);
+      color: #fee2e2;
     }
 
     ul {
@@ -316,7 +335,7 @@
         color: #111;
         padding: 0;
       }
-      .topbar, .tabs, .filter-bar, #quest-tab-btn {
+      .topbar, .tabs, .filter-bar, #arcade-tab-btn {
         display: none !important;
       }
       .section {
@@ -363,7 +382,7 @@
           <span class="pill">IT Intern (OJT)</span>
           <span class="pill">Las Piñas City</span>
         </div>
-        <p class="meta" id="contact-line">
+        <p class="meta">
           Phone: [Add Contact Number] • Email: [Add Email] • Location: Elias Aldana, Tabon 2, Las Piñas City
         </p>
       </div>
@@ -373,7 +392,7 @@
       <button class="btn active" data-tab="overview" onclick="openTab('overview', this)">Profile &amp; Education</button>
       <button class="btn" data-tab="projects" onclick="openTab('projects', this)">Projects &amp; OJT</button>
       <button class="btn" data-tab="skills" onclick="openTab('skills', this)">Skill Matrix</button>
-      <button class="btn primary" id="quest-tab-btn" data-tab="quest" onclick="openTab('quest', this)">Recruiter Quest (+XP)</button>
+      <button class="btn primary" id="arcade-tab-btn" data-tab="arcade" onclick="openTab('arcade', this)">Play Game Arcade</button>
     </nav>
 
     <section id="overview" class="section active">
@@ -465,27 +484,26 @@
       </div>
     </section>
 
-    <section id="quest" class="section">
-      <h2>Recruiter Mini-Quest</h2>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
-        <strong>Scenario:</strong> A team needs someone who can help verify an AC-to-DC circuit output, assist with basic hardware/software troubleshooting, and keep documentation organized during a project sprint. Which combination best fits Maribel's background?
-      </p>
-      <button class="quiz-option" onclick="answerQuest(false, this)">
-        A. Only pure mobile game design with no hardware or documentation experience
-      </button>
-      <button class="quiz-option" onclick="answerQuest(true, this)">
-        B. Hands-on electronics testing (Rectifier/Arduino), IT intern technical/data support, and structured planning/documentation
-      </button>
-      <button class="quiz-option" onclick="answerQuest(false, this)">
-        C. High-frequency stock trading with zero teamwork or testing background
-      </button>
-      <div class="quiz-feedback" id="quiz-feedback"></div>
+    <section id="arcade" class="section">
+      <h2>CpE Lab &amp; Recruiter Rush (Mini-Game)</h2>
+      <div class="arcade-hud">
+        <div><strong>Round:</strong> <span id="round-label">1 / 4</span></div>
+        <div><strong>Score:</strong> <span id="score-label">0</span> pts</div>
+        <div><strong>HP:</strong> <span id="hp-label">3 / 3</span></div>
+        <button class="btn" onclick="startGame()">Restart Game</button>
+      </div>
+      <div class="card" id="game-box">
+        <span class="tag" id="game-tag">Stage 1</span>
+        <h3 id="game-prompt">Loading scenario...</h3>
+        <div id="game-choices"></div>
+        <div class="feedback" id="game-feedback"></div>
+        <button class="btn primary" id="next-btn" style="display:none; margin-top: 12px;" onclick="nextRound()">Next Stage →</button>
+      </div>
     </section>
   </div>
 
   <script>
     let xp = 20;
-    let questSolved = false;
     const visitedTabs = new Set(["overview"]);
 
     const skillsData = {
@@ -499,6 +517,50 @@
       "Attention to Detail": "Key for circuit component checks, output verification, and clean data entry.",
       "Willingness to Learn": "Drives growth across emerging engineering tools, systems, and workplace workflows."
     };
+
+    const levels = [
+      {
+        tag: "Hardware / Arduino",
+        prompt: "Nag-false alarm ang Arduino Fire Detector & Alarm System bago ang demo. Ano ang unang hakbang?",
+        choices: [
+          { text: "A. I-check ang sensor wiring, circuit integration, at i-test ang system output", ok: true, tip: "Tama! Circuit integration at system testing ang susi sa pag-isolate ng false triggers." },
+          { text: "B. Tanggalin ang alarm buzzer para walang tunog kahit may glitch", ok: false, tip: "Hindi safe—kailangang i-verify ang circuit at sensor testing." },
+          { text: "C. I-skip ang testing at diretso na sa presentation", ok: false, tip: "Bawas HP—dapat ma-validate muna ang hardware bago i-demo." }
+        ]
+      },
+      {
+        tag: "Electronics Hardware",
+        prompt: "Sa Rectifier (AC to DC Converter) build, kailangang i-verify kung maayos ang output voltage.",
+        choices: [
+          { text: "A. Balewalain ang component testing at mag-assume na tama na", ok: false, tip: "Bawas HP—mahalaga ang component testing at output verification sa rectifier circuit." },
+          { text: "B. Magsagawa ng component check at output verification bago i-load", ok: true, tip: "Galing! Maingat na component testing at output verification ang nagpapatibay ng power stage." },
+          { text: "C. Palitan lahat ng parts nang walang sukatan", ok: false, tip: "Hindi praktikal—i-verify muna ang components at output." }
+        ]
+      },
+      {
+        tag: "Software / Coding",
+        prompt: "Sa Numerical Methods at Operating System simulation project, may lumabas na kakaibang output.",
+        choices: [
+          { text: "A. I-validate ang computational logic/algorithm at i-check ang documentation", ok: true, tip: "Tama! Pag-validate ng computational solutions at malinaw na documentation ang nag-aayos ng bugs." },
+          { text: "B. Burahin ang buong simulation at magsimula sa zero nang walang logs", ok: false, tip: "Bawas HP—mas mabilis i-debug kapag may validation at documentation." },
+          { text: "C. Hayaan lang dahil 'simulation' naman", ok: false, tip: "Bawas HP—kailangang tama ang algorithm simulation at validation." }
+        ]
+      },
+      {
+        tag: "IT Intern (OJT)",
+        prompt: "Sa logistics office OJT, kailangan ng accurate records at mabilis na basic IT assistance.",
+        choices: [
+          { text: "A. I-prioritize ang attention to detail sa data encoding at ayusin ang basic hardware/software issues", ok: true, tip: "Panalo! Accurate data encoding at basic hardware/software support ang nagpapanatiling smooth ng operations." },
+          { text: "B. Mag-encode nang padalos-dalos kahit may typos sa records", ok: false, tip: "Bawas HP—kailangan ng attention to detail para accurate ang records." },
+          { text: "C. Itago ang basic technical issue imbes na i-assist", ok: false, tip: "Bawas HP—mahalaga ang proactive technical assistance at teamwork." }
+        ]
+      }
+    ];
+
+    let roundIndex = 0;
+    let score = 0;
+    let hp = 3;
+    let gameAwardedXP = false;
 
     function addXP(amount) {
       xp = Math.min(100, xp + amount);
@@ -517,6 +579,9 @@
       if (!visitedTabs.has(tabId)) {
         visitedTabs.add(tabId);
         addXP(15);
+      }
+      if (tabId === "arcade" && roundIndex === 0 && score === 0 && hp === 3) {
+        renderRound();
       }
     }
 
@@ -546,22 +611,83 @@
       });
     }
 
-    function answerQuest(isCorrect) {
-      const fb = document.getElementById("quiz-feedback");
-      if (isCorrect) {
-        fb.className = "quiz-feedback ok";
-        fb.textContent = "Tama! Her experience in hardware/circuit testing, OS/numerical software projects, IT internship support, and documentation fits that workflow.";
-        if (!questSolved) {
-          questSolved = true;
-          addXP(20);
-        }
-      } else {
-        fb.className = "quiz-feedback retry";
-        fb.textContent = "Subukan ulit! Tingnan ang projects at OJT experience niya sa hardware testing, software/simulation, at documentation.";
+    function startGame() {
+      roundIndex = 0;
+      score = 0;
+      hp = 3;
+      updateHUD();
+      renderRound();
+    }
+
+    function updateHUD() {
+      document.getElementById("round-label").textContent = `${Math.min(roundIndex + 1, levels.length)} / ${levels.length}`;
+      document.getElementById("score-label").textContent = score;
+      document.getElementById("hp-label").textContent = `${hp} / 3`;
+    }
+
+    function renderRound() {
+      const fb = document.getElementById("game-feedback");
+      const nextBtn = document.getElementById("next-btn");
+      const choicesEl = document.getElementById("game-choices");
+      fb.className = "feedback";
+      fb.style.display = "none";
+      nextBtn.style.display = "none";
+      choicesEl.innerHTML = "";
+
+      if (hp <= 0) {
+        document.getElementById("game-tag").textContent = "System Alert";
+        document.getElementById("game-prompt").textContent = `Naubos ang HP (Score: ${score} pts). I-click ang "Restart Game" para subukan ulit!`;
+        return;
       }
+
+      if (roundIndex >= levels.length) {
+        document.getElementById("game-tag").textContent = "Arcade Complete!";
+        document.getElementById("game-prompt").textContent = `Tapos na ang 4 stages! Final Score: ${score} pts with ${hp} HP left.`;
+        if (!gameAwardedXP) {
+          gameAwardedXP = true;
+          addXP(25);
+        }
+        return;
+      }
+
+      const item = levels[roundIndex];
+      document.getElementById("game-tag").textContent = `Stage ${roundIndex + 1} • ${item.tag}`;
+      document.getElementById("game-prompt").textContent = item.prompt;
+
+      item.choices.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = ch.text;
+        btn.onclick = () => selectChoice(ch);
+        choicesEl.appendChild(btn);
+      });
+      updateHUD();
+    }
+
+    function selectChoice(ch) {
+      document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+      const fb = document.getElementById("game-feedback");
+      fb.style.display = "block";
+      if (ch.ok) {
+        score += 25;
+        fb.className = "feedback ok";
+        fb.textContent = `+25 pts — ${ch.tip}`;
+      } else {
+        hp = Math.max(0, hp - 1);
+        fb.className = "feedback bad";
+        fb.textContent = `-1 HP — ${ch.tip}`;
+      }
+      updateHUD();
+      document.getElementById("next-btn").style.display = "inline-block";
+    }
+
+    function nextRound() {
+      roundIndex++;
+      renderRound();
     }
 
     renderSkills();
+    renderRound();
   </script>
 </body>
 </html>
