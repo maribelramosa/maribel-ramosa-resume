@@ -116,7 +116,7 @@
       </div>
       <div>
         <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Cute Space-Buns Edition</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Complete Resume Walk</div>
       </div>
     </div>
     <div class="controls">
@@ -130,7 +130,7 @@
   </div>
 
   <div class="stage">
-    <canvas id="game" width="1160" height="535"></canvas>
+    <canvas id="game" width="1160" height="540"></canvas>
   </div>
 
   <div class="foot">
@@ -147,7 +147,7 @@
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const GROUND_Y = 432;
+    const GROUND_Y = 436;
     const START_X = 120;
     const PIT_START = 1760;
     const PIT_END = 1910;
@@ -156,9 +156,9 @@
     const GLIDE_START = 3360;
     const GLIDE_END = 3740;
     const OJT_START = 3740;
-    const OJT_END = 4860;
-    const BALLOON_X = 5760;
-    const WORLD_W = 6260;
+    const OJT_END = 4920;
+    const BALLOON_X = 5840;
+    const WORLD_W = 6360;
 
     let soundOn = true;
     let autoWalk = false;
@@ -224,7 +224,7 @@
     let cameraX = 0;
     const keys = {};
 
-    const stageStops = [START_X, 1120, 2240, 3550, 4120, BALLOON_X];
+    const stageStops = [START_X, 1120, 2240, 3550, 4180, BALLOON_X];
     let stopIdx = 0;
 
     const sparkles = Array.from({ length: 32 }, (_, i) => ({
@@ -318,3 +318,341 @@
         });
       }
     }
+
+    function getStageInfo() {
+      if (player.inBalloon || player.x >= BALLOON_X - 10) return { num: 5, label: "STAGE 5/5: BALLOON FLIGHT" };
+      if (player.x >= OJT_START) return { num: 4, label: "STAGE 4/5: OJT & PROJECTS" };
+      if (player.x >= GLIDE_START) return { num: 3, label: "STAGE 3/5: SKY GLIDE TRANSITION" };
+      if (player.x >= UW_START) return { num: 2, label: "STAGE 2/5: UNDERWATER SWIM" };
+      return { num: 1, label: "STAGE 1/5: ABOUT & EDU" };
+    }
+
+    function stepAnim(key, active, speed = 0.045) {
+      if (active) cardAnim[key] = Math.min(1, cardAnim[key] + speed);
+    }
+
+    function update() {
+      const uw = player.x >= UW_START && player.x <= UW_END;
+      const gliding = player.x >= GLIDE_START && player.x <= GLIDE_END;
+      const overPit = player.x > PIT_START - 12 && player.x < PIT_END;
+
+      if (overPit && !player.dropping && player.y >= GROUND_Y - player.h - 2) {
+        player.dropping = true;
+        player.vy = 8.4;
+        spawnSplash(player.x + 18, GROUND_Y, "#ffe066");
+        tone(280, 0.24, "sawtooth", 0.05);
+      }
+
+      if (!player.inBalloon) {
+        player.vx = 0;
+        if (keys["arrowleft"] || keys["a"]) { player.vx = -player.speed; player.facing = -1; }
+        else if (keys["arrowright"] || keys["d"] || autoWalk) { player.vx = player.speed; player.facing = 1; }
+
+        if (player.vx !== 0) {
+          player.walk += 0.25;
+          stepTick++;
+          if (!uw && !gliding && player.y >= GROUND_Y - player.h - 1 && stepTick % 16 === 0) {
+            tone(260 + (stepTick % 20) * 2, 0.04, "triangle", 0.03);
+          }
+        }
+        player.x = Math.max(40, Math.min(BALLOON_X + 20, player.x + player.vx));
+
+        if (uw) {
+          player.vy += 0.13;
+          player.vy = Math.max(-4.5, Math.min(2.3, player.vy));
+          player.y += player.vy;
+          if (player.y < 170) player.y = 170;
+          if (player.y > GROUND_Y - player.h) player.y = GROUND_Y - player.h;
+        } else if (gliding) {
+          player.vy += 0.08;
+          player.vy = Math.max(-5.5, Math.min(1.6, player.vy));
+          player.y += player.vy;
+          if (player.y < 110) player.y = 110;
+          if (player.y > GROUND_Y - player.h - 60) player.y = GROUND_Y - player.h - 60;
+        } else {
+          player.vy += 0.52;
+          player.y += player.vy;
+          const floorY = overPit ? canvas.height + 120 : GROUND_Y - player.h;
+          if (player.y >= floorY) {
+            player.y = floorY;
+            player.vy = 0;
+            player.dropping = false;
+          }
+          if (player.y > canvas.height + 40) {
+            player.x = PIT_END + 14;
+            player.y = 220;
+            player.vy = 0;
+            player.dropping = false;
+            spawnSplash(player.x, 120, "#ff9ec7");
+          }
+        }
+
+        if (player.x >= BALLOON_X - 10) {
+          player.inBalloon = true;
+          player.balloonY = player.y;
+          autoWalk = false;
+          document.getElementById("autoBtn").textContent = "AUTO-WALK: OFF";
+          wipeAlpha = 0.55;
+          chime();
+        }
+      } else {
+        player.balloonY -= 1.3;
+        player.y = player.balloonY;
+        if (player.balloonY < 105) player.balloonY = 105;
+      }
+
+      stepAnim("intro", player.x > 40);
+      stepAnim("edu", player.x > 520);
+      stepAnim("contact", player.x > 1050);
+      stepAnim("m0", player.x > 1750);
+      stepAnim("m1", player.x > 2050);
+      stepAnim("m2", player.x > 2380);
+      stepAnim("m3", player.x > 2700);
+      stepAnim("comp", player.x > 1950);
+      stepAnim("ojt", player.x > 3520);
+      stepAnim("proj", player.x > 4320);
+      stepAnim("ref", player.x > 4760);
+      stepAnim("done", player.inBalloon);
+
+      for (let i = splash.length - 1; i >= 0; i--) {
+        const s = splash[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.life--;
+        if (s.life <= 0) splash.splice(i, 1);
+      }
+
+      const st = getStageInfo();
+      if (st.num !== lastStage) {
+        lastStage = st.num;
+        wipeAlpha = 0.55;
+        toast = { text: `${st.label} — Transition!`, alpha: 1.5 };
+        if (st.num > 1) chime();
+      }
+      if (wipeAlpha > 0) wipeAlpha = Math.max(0, wipeAlpha - 0.03);
+      if (toast.alpha > 0) toast.alpha = Math.max(0, toast.alpha - 0.012);
+
+      const pct = Math.min(100, Math.max(0, Math.round(((player.x - START_X) / (BALLOON_X - START_X)) * 100)));
+      document.getElementById("stagePill").textContent = st.label;
+      document.getElementById("progPill").textContent = `PROGRESS: ${pct}%`;
+
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.27));
+    }
+
+    function wrapLines(text, maxChars) {
+      const words = text.split(" ");
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if ((cur + " " + w).trim().length > maxChars) {
+          lines.push(cur.trim());
+          cur = w;
+        } else {
+          cur = (cur + " " + w).trim();
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function ribbon(x, y, w, text, col = "#ff2e88") {
+      ctx.fillStyle = "rgba(24,2,17,0.35)";
+      ctx.fillRect(x + 4, y + 4, w, 34);
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, w, 34);
+      ctx.strokeStyle = "#fff2f8";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(x, y, w, 34);
+      ctx.fillStyle = "#ffe066";
+      ctx.font = "bold 13px Courier New";
+      ctx.fillText(text, x + 12, y + 22);
+    }
+
+    function animatedBoard(animKey, x, y, w, h, title, paragraphs, bg = "#5a103b", mode = "slideUp") {
+      const p = Math.min(1, cardAnim[animKey] || 0);
+      if (p <= 0.01) return;
+      const e = easeOutBack(p);
+      let ox = 0, oy = 0;
+      if (mode === "slideUp") oy = (1 - e) * 70;
+      else if (mode === "slideLeft") ox = (1 - e) * 90;
+      else if (mode === "float") oy = (1 - e) * -55;
+
+      const dx = x + ox, dy = y + oy;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, p * 1.25);
+
+      ctx.fillStyle = "rgba(24,2,17,0.42)";
+      ctx.fillRect(dx + 6, dy + 6, w, h);
+      ctx.fillStyle = bg;
+      ctx.fillRect(dx, dy, w, h);
+      ctx.fillStyle = "#3b092b";
+      ctx.fillRect(dx, dy, w, 30);
+      ctx.strokeStyle = "#fff2f8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(dx, dy, w, h);
+
+      ctx.fillStyle = "#ffe066";
+      ctx.font = "bold 13px Courier New";
+      ctx.fillText(title, dx + 12, dy + 20);
+
+      ctx.fillStyle = "#fff8fc";
+      ctx.font = "bold 11.5px Courier New";
+      let ly = dy + 48;
+      const maxChars = Math.max(18, Math.floor((w - 24) / 7.2));
+      for (const para of paragraphs) {
+        for (const line of wrapLines(para, maxChars)) {
+          if (ly < dy + h - 10) {
+            ctx.fillText(line, dx + 12, ly);
+            ly += 17;
+          }
+        }
+        ly += 4;
+      }
+      ctx.restore();
+    }
+
+    function drawCuteCharacter(t) {
+      const x = player.x - cameraX;
+      const bob = player.vx !== 0 ? Math.sin(player.walk) * 2.5 : Math.sin(t * 0.004) * 1.5;
+      const y = player.y + bob;
+      const sw = player.vx !== 0 ? Math.sin(player.walk) * 6 : 0;
+      const blink = Math.sin(t * 0.0025) > 0.96;
+      const ox = player.facing * 2.2;
+
+      ctx.fillStyle = "#2c1625";
+      ctx.beginPath();
+      ctx.ellipse(x + 18 - player.facing * 4, y + 32, 9, 17, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bunLift = Math.sin(player.walk * 0.5) * 1.5;
+      ctx.fillStyle = "#2c1625";
+      ctx.beginPath(); ctx.arc(x + 8, y + 6 + bunLift, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 28, y + 6 + bunLift, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff2f8";
+      ctx.beginPath(); ctx.arc(x + 8, y + 6 + bunLift, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 28, y + 6 + bunLift, 2.2, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#fde2d4";
+      ctx.beginPath(); ctx.ellipse(x + 18, y + 18, 13.5, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#2c1625";
+      ctx.beginPath();
+      ctx.moveTo(x + 4, y + 16);
+      ctx.quadraticCurveTo(x + 18, y + 2, x + 32, y + 16);
+      ctx.lineTo(x + 29, y + 20);
+      ctx.lineTo(x + 23, y + 14);
+      ctx.lineTo(x + 18, y + 21);
+      ctx.lineTo(x + 13, y + 14);
+      ctx.lineTo(x + 7, y + 20);
+      ctx.closePath();
+      ctx.fill();
+
+      if (blink) {
+        ctx.strokeStyle = "#2c1625"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 10 + ox, y + 21); ctx.lineTo(x + 15 + ox, y + 21);
+        ctx.moveTo(x + 21 + ox, y + 21); ctx.lineTo(x + 26 + ox, y + 21);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#3a2d4a";
+        ctx.beginPath(); ctx.arc(x + 12.5 + ox, y + 21, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 23.5 + ox, y + 21, 3.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(x + 11.4 + ox, y + 19.8, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 22.4 + ox, y + 19.8, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "rgba(255, 105, 165, 0.65)";
+      ctx.beginPath(); ctx.arc(x + 9 + ox, y + 25, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 27 + ox, y + 25, 2.2, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = "#e63946"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(x + 18 + ox, y + 26.5, 2.8, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+
+      ctx.fillStyle = "#e63946";
+      ctx.fillRect(x + 7, y + 30, 22, 11);
+      ctx.fillStyle = "#ffe066";
+      ctx.fillRect(x + 16, y + 31, 4, 6);
+
+      ctx.fillStyle = "#e63946";
+      ctx.fillRect(x + 2, y + 32 + sw * 0.35, 5, 9);
+      ctx.fillRect(x + 29, y + 32 - sw * 0.35, 5, 9);
+      ctx.fillStyle = "#4a0e35";
+      ctx.fillRect(x + 10, y + 41 + sw * 0.5, 6, 11);
+      ctx.fillRect(x + 20, y + 41 - sw * 0.5, 6, 11);
+    }
+
+    function draw(t = 0) {
+      const blend = Math.max(0, Math.min(1, (player.x - OJT_START) / (BALLOON_X - OJT_START)));
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      sky.addColorStop(0, lerpColor("#ff569e", "#c9184a", blend));
+      sky.addColorStop(1, lerpColor("#ffd9ea", "#ff85b8", blend));
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const sp of sparkles) {
+        const sx = sp.x - cameraX * 0.35;
+        const alpha = 0.35 + 0.5 * Math.sin(t * 0.004 + sp.phase);
+        ctx.fillStyle = `rgba(255, 242, 248, ${alpha.toFixed(2)})`;
+        ctx.fillRect(sx, sp.y, sp.r, sp.r);
+      }
+
+      ctx.fillStyle = "rgba(255, 242, 248, 0.72)";
+      for (let i = 0; i < 18; i++) {
+        const cx = i * 350 - (cameraX * 0.22) % 350;
+        ctx.fillRect(cx + 20, 48 + (i % 2) * 26, 96, 20);
+        ctx.fillRect(cx + 42, 34 + (i % 2) * 26, 54, 16);
+      }
+      ctx.fillStyle = "rgba(255, 118, 178, 0.52)";
+      for (let i = 0; i < 18; i++) {
+        const hx = i * 390 - (cameraX * 0.42) % 390;
+        ctx.beginPath(); ctx.arc(hx + 150, GROUND_Y, 135, Math.PI, 0); ctx.fill();
+      }
+
+      // STAGE 1: Intro + Objective + Education + Contact
+      animatedBoard("intro", 90 - cameraX, 118, 330, 168, "INTERACTIVE RESUME OF", [
+        "MARIBEL R. RAMOSA",
+        "BS in Computer Engineering",
+        "PUP Parañaque Campus",
+        "Elias Aldana Tabon 2, Las Piñas City"
+      ], "#ff2e88", "slideUp");
+
+      const l1X = 520 - cameraX;
+      ctx.fillStyle = "#ff2e88";
+      ctx.fillRect(l1X, GROUND_Y - 135, 18, 135);
+      ctx.fillRect(l1X + 100, GROUND_Y - 135, 18, 135);
+      ribbon(l1X - 16, GROUND_Y - 168, 152, "STAGE 1 • ABOUT");
+
+      animatedBoard("edu", 720 - cameraX, 114, 450, 178, "OBJECTIVE & EDUCATION", [
+        "Goal: Apply academic knowledge, extracurriculars & practical skills while developing tech, comms & problem-solving.",
+        "2024–Present: BS CpE, PUP Parañaque Campus",
+        "2022–2024: SHS, Holy Rosary Academy of Las Piñas"
+      ], "#5a103b", "slideLeft");
+
+      animatedBoard("contact", 1220 - cameraX, 136, 430, 152, "CONTACT DETAILS", [
+        "Mobile: 09916701167",
+        "Email: maribelramosa10@gmail.com",
+        "Address: Elias Aldana Tabon 2, Las Piñas City"
+      ], "#831843", "slideUp");
+
+      // STAGE 2: Underwater Matrix (4 Academic Projects + Competencies)
+      const uwX = UW_START - cameraX;
+      const uwW = UW_END - UW_START;
+      const uwGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      uwGrad.addColorStop(0, "#c9184a");
+      uwGrad.addColorStop(1, "#4a0e35");
+      ctx.fillStyle = uwGrad;
+      ctx.fillRect(uwX, 0, uwW, canvas.height);
+
+      ctx.fillStyle = "#ffe066";
+      for (let wx = 0; wx < uwW; wx += 28) {
+        const wy = 16 + Math.sin(t * 0.006 + wx * 0.04) * 5;
+        ctx.fillRect(uwX + wx, wy, 18, 6);
+      }
+      ribbon(uwX + 50, 34, 490, "STAGE 2 • UNDERWATER SKILLS MATRIX", "#ff2e88");
+
+      const matrix = [
+        ["m0", "1. FIRE DETECTOR", ["Fire Detector & Alarm System", "Arduino hardware & circuit testing", "Rating: ★★★"]],
+        ["m1", "2. RECTIFIER", ["Rectifier – AC to DC Converter", "Electronics build & verification", "Rating: ★★★"]],
+        ["m2", "3. NUMERICAL", ["Numerical Methods Final Project", "Coding, testing & validation", "Rating: ★★★"]],
+        ["m3", "4. OS PROJECT", ["Operating System Final Project", "Simulation & documentation", "Rating: ★★★"]]
+      ];
+      matrix.forEach((m, i) => {
+        const bx = uwX
