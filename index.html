@@ -6,17 +6,10 @@
   <title>Interactive Resume of Maribel R. Ramosa</title>
   <style>
     * { box-sizing: border-box; }
-    :root {
-      --panel: #3b092b;
-      --frame: #fff2f8;
-      --gold: #ffe066;
-      --hot: #ff2e88;
-      --soft: #ff9ec7;
-    }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(180deg, #ff569e 0%, #ff9bc5 55%, #ffd9ea 100%);
+      background: #1b1024;
       color: #fff8fc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
@@ -27,10 +20,10 @@
     }
     .hud {
       width: 100%;
-      max-width: 1120px;
-      background: rgba(59, 9, 43, 0.96);
-      border: 4px solid var(--frame);
-      box-shadow: 0 7px 0 #220318;
+      max-width: 1140px;
+      background: #2b1329;
+      border: 4px solid #ffe066;
+      box-shadow: 0 7px 0 #0d0611;
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
@@ -41,64 +34,51 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .portrait {
       width: 48px; height: 48px;
-      border: 3px solid var(--gold);
+      border: 3px solid #ffe066;
       background: #ffd6e8;
       display: grid; place-items: center;
       flex-shrink: 0;
     }
-    .title { font-size: 15px; font-weight: bold; color: var(--gold); }
+    .title { font-size: 15px; font-weight: bold; color: #ffe066; }
     .sub { font-size: 11px; color: #ffd6e8; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
     .pill {
-      background: #220318;
-      border: 2px solid var(--soft);
+      background: #140815;
+      border: 2px solid #ff85b8;
       padding: 5px 10px;
       font-weight: bold;
     }
     .btn {
-      background: var(--gold);
-      color: #220318;
-      border: 3px solid var(--frame);
-      padding: 6px 12px;
+      background: #ffe066;
+      color: #1b1024;
+      border: 3px solid #fff0f7;
+      padding: 6px 11px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #220318;
+      box-shadow: 0 3px 0 #0d0611;
     }
     .btn:active { transform: translateY(2px); }
     .stage {
       position: relative;
       width: 100%;
-      max-width: 1120px;
-      border: 4px solid var(--frame);
-      box-shadow: 0 12px 0 #220318;
+      max-width: 1140px;
+      border: 4px solid #ffe066;
+      box-shadow: 0 12px 0 #0d0611;
       overflow: hidden;
-      background: #ff7ab5;
+      background: #4ea8de;
     }
     canvas { display: block; width: 100%; height: auto; }
-    .err-banner {
-      display: none;
-      position: absolute;
-      inset: 12px;
-      background: #220318;
-      border: 3px solid var(--gold);
-      color: #ffe066;
-      padding: 14px;
-      font-size: 13px;
-      z-index: 30;
-      white-space: pre-wrap;
-    }
     .foot {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: #3b092b;
-      font-weight: bold;
+      color: #ffd6e8;
     }
     .touch { display: none; gap: 8px; }
     @media (max-width: 780px) { .touch { display: flex; } }
@@ -111,36 +91,36 @@
         <svg width="42" height="42" viewBox="0 0 42 42">
           <rect x="7" y="4" width="28" height="26" rx="9" fill="#2b1329"/>
           <rect x="11" y="10" width="20" height="16" rx="6" fill="#f4c095"/>
-          <rect x="10" y="7" width="22" height="5" rx="2" fill="#2b1329"/>
-          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
-          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
+          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
+          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
           <circle cx="16" cy="17.5" r="1.4" fill="#2b1329"/>
           <circle cx="26" cy="17.5" r="1.4" fill="#2b1329"/>
           <path d="M18 23 Q21 26 24 23" stroke="#ff2e88" stroke-width="1.8" fill="none"/>
-          <rect x="9" y="29" width="24" height="12" rx="4" fill="#4a0e35"/>
-          <polygon points="19,29 23,29 21,38" fill="#fff2f8"/>
+          <rect x="9" y="29" width="24" height="12" rx="4" fill="#e63946"/>
+          <polygon points="19,29 23,29 21,38" fill="#ffe066"/>
         </svg>
       </div>
       <div>
         <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Pink Journey Walk</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Video-Style Journey</div>
       </div>
     </div>
     <div class="controls">
-      <div class="pill" id="secPill">LEVEL 1: ABOUT</div>
+      <div class="pill" id="zonePill">LEVEL 1: ABOUT</div>
       <div class="pill" id="progPill">PROGRESS: 0%</div>
+      <button class="btn" id="autoBtn">AUTO-WALK: OFF</button>
+      <button class="btn" id="nextBtn">NEXT ZONE ▶</button>
       <button class="btn" id="sfxBtn">SOUND: ON</button>
       <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
   <div class="stage">
-    <canvas id="game" width="1120" height="510"></canvas>
-    <div class="err-banner" id="errBanner"></div>
+    <canvas id="game" width="1140" height="520"></canvas>
   </div>
 
   <div class="foot">
-    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Wheel: Glide</div>
+    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Scroll: Glide</div>
     <div class="touch">
       <button class="btn" id="tL">◀</button>
       <button class="btn" id="tR">▶</button>
@@ -150,32 +130,25 @@
   </div>
 
   <script>
-    const errBanner = document.getElementById("errBanner");
-    function showErr(msg) {
-      errBanner.style.display = "block";
-      errBanner.textContent = "Canvas Error:\n" + msg;
-    }
-    window.addEventListener("error", (e) => showErr(e.message || "Unknown error"));
-
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const GROUND_Y = 415;
-    const WORLD_W = 5520;
-    const PIT_START = 1660;
-    const PIT_END = 1775;
-    const UW_START = 1660;
-    const UW_END = 3040;
-    const OJT_START = 3040;
-    const OJT_END = 4220;
-    const BALLOON_X = 5160;
+    const GROUND_Y = 420;
+    const START_X = 120;
+    const PIT_START = 1980;
+    const PIT_END = 2120;
+    const UW_START = 1980;
+    const UW_END = 3420;
+    const OJT_START = 3420;
+    const OJT_END = 4680;
+    const BALLOON_X = 5620;
+    const WORLD_W = 6050;
 
     let soundOn = true;
+    let autoWalk = false;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let stepTick = 0;
-    let lastZone = "";
-    let toast = { text: "", alpha: 0 };
 
     function tone(freq, dur = 0.08, type = "triangle", vol = 0.06) {
       if (!soundOn || !AudioCtx) return;
@@ -202,47 +175,46 @@
     }
 
     const player = {
-      x: 110, y: GROUND_Y - 48, w: 32, h: 48,
-      vx: 0, vy: 0, speed: 4.5, facing: 1, walk: 0,
+      x: START_X, y: GROUND_Y - 48, w: 32, h: 48,
+      vx: 0, vy: 0, speed: 4.8, facing: 1, walk: 0,
       inBalloon: false, balloonY: 0, dropping: false
     };
     let cameraX = 0;
     const keys = {};
 
-    const confetti = Array.from({ length: 36 }, (_, i) => ({
-      x: BALLOON_X - 180 + (i * 19) % 360,
-      y: 60 + (i * 37) % 340,
-      s: 4 + (i % 4),
-      col: ["#ffe066", "#fff2f8", "#ff2e88", "#ff9ec7"][i % 4],
-      spd: 0.5 + (i % 3) * 0.25
-    }));
+    const zoneStops = [START_X, 980, 1560, 2320, 3860, BALLOON_X];
+    let stopIdx = 0;
 
     document.getElementById("sfxBtn").onclick = (e) => {
       soundOn = !soundOn;
       e.target.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
     };
-
-    function resetGame() {
-      player.x = 110;
+    document.getElementById("autoBtn").onclick = (e) => {
+      autoWalk = !autoWalk;
+      e.target.textContent = autoWalk ? "AUTO-WALK: ON" : "AUTO-WALK: OFF";
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      stopIdx = (stopIdx + 1) % zoneStops.length;
+      const target = zoneStops[stopIdx];
+      player.x = target;
+      player.inBalloon = target >= BALLOON_X;
+      player.balloonY = GROUND_Y - 48;
       player.y = GROUND_Y - 48;
-      player.vx = 0;
-      player.vy = 0;
-      player.inBalloon = false;
       player.dropping = false;
-      lastZone = "";
-      toast.alpha = 0;
-    }
-    document.getElementById("resetBtn").onclick = resetGame;
+      chime();
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      stopIdx = 0;
+      autoWalk = false;
+      document.getElementById("autoBtn").textContent = "AUTO-WALK: OFF";
+      player.x = START_X; player.y = GROUND_Y - 48; player.vx = 0; player.vy = 0;
+      player.inBalloon = false; player.dropping = false;
+    };
 
     function hop() {
-      const underwater = player.x >= UW_START && player.x <= UW_END;
-      if (underwater) {
-        player.vy = -5.6;
-        tone(430, 0.07, "sine", 0.06);
-      } else if (player.y >= GROUND_Y - player.h - 1) {
-        player.vy = -9.6;
-        tone(500, 0.08, "sine", 0.07);
-      }
+      const uw = player.x >= UW_START && player.x <= UW_END;
+      if (uw) { player.vy = -5.6; tone(430, 0.07, "sine", 0.06); }
+      else if (player.y >= GROUND_Y - player.h - 1) { player.vy = -9.6; tone(500, 0.08, "sine", 0.07); }
     }
 
     const bind = (id, k) => {
@@ -259,10 +231,7 @@
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === " " || k === "w" || k === "arrowup") {
-        e.preventDefault();
-        hop();
-      }
+      if (k === " " || k === "w" || k === "arrowup") { e.preventDefault(); hop(); }
     });
     window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
 
@@ -270,54 +239,39 @@
       e.preventDefault();
       if (player.inBalloon) return;
       player.facing = e.deltaY >= 0 ? 1 : -1;
-      player.x = Math.max(40, Math.min(WORLD_W - 140, player.x + e.deltaY * 0.45));
+      player.x = Math.max(40, Math.min(BALLOON_X + 20, player.x + e.deltaY * 0.55));
       player.walk += 0.35;
     }, { passive: false });
 
-    function getZoneName() {
-      if (player.x < 1180) return "LEVEL 1: ABOUT";
-      if (player.x < UW_START) return "EDUCATION & CONTACT";
-      if (player.x < UW_END) return "LEVEL 2: SKILLS MATRIX";
-      if (player.x < OJT_END) return "LEVEL 3: OJT EXPERIENCE";
-      return "LEVEL 4: PROJECTS & BALLOON";
-    }
-
     function update() {
-      const zone = getZoneName();
-      if (zone !== lastZone) {
-        lastZone = zone;
-        toast = { text: zone, alpha: 1.4 };
-        if (player.x > 160) chime();
-      }
-      if (toast.alpha > 0) toast.alpha = Math.max(0, toast.alpha - 0.012);
-
-      const underwater = player.x >= UW_START && player.x <= UW_END;
+      const uw = player.x >= UW_START && player.x <= UW_END;
       const overPit = player.x > PIT_START - 12 && player.x < PIT_END;
 
       if (overPit && !player.dropping && player.y >= GROUND_Y - player.h - 2) {
         player.dropping = true;
-        player.vy = 7.8;
-        tone(290, 0.22, "sawtooth", 0.045);
+        player.vy = 8.2;
+        tone(280, 0.22, "sawtooth", 0.045);
       }
 
       if (!player.inBalloon) {
         player.vx = 0;
         if (keys["arrowleft"] || keys["a"]) { player.vx = -player.speed; player.facing = -1; }
-        if (keys["arrowright"] || keys["d"]) { player.vx = player.speed; player.facing = 1; }
+        else if (keys["arrowright"] || keys["d"] || autoWalk) { player.vx = player.speed; player.facing = 1; }
+
         if (player.vx !== 0) {
-          player.walk += 0.24;
+          player.walk += 0.25;
           stepTick++;
-          if (!underwater && player.y >= GROUND_Y - player.h - 1 && stepTick % 16 === 0) {
+          if (!uw && player.y >= GROUND_Y - player.h - 1 && stepTick % 16 === 0) {
             tone(260 + (stepTick % 20) * 2, 0.04, "triangle", 0.03);
           }
         }
-        player.x = Math.max(40, Math.min(WORLD_W - 140, player.x + player.vx));
+        player.x = Math.max(40, Math.min(BALLOON_X + 20, player.x + player.vx));
 
-        if (underwater) {
+        if (uw) {
           player.vy += 0.13;
           player.vy = Math.max(-4.5, Math.min(2.3, player.vy));
           player.y += player.vy;
-          if (player.y < 155) player.y = 155;
+          if (player.y < 165) player.y = 165;
           if (player.y > GROUND_Y - player.h) player.y = GROUND_Y - player.h;
         } else {
           player.vy += 0.52;
@@ -329,112 +283,221 @@
             player.dropping = false;
           }
           if (player.y > canvas.height + 40) {
-            player.x = PIT_END + 10;
+            player.x = PIT_END + 14;
             player.y = GROUND_Y - 120;
             player.vy = 0;
             player.dropping = false;
           }
         }
 
-        if (player.x >= BALLOON_X - 15) {
+        if (player.x >= BALLOON_X - 10) {
           player.inBalloon = true;
           player.balloonY = player.y;
+          autoWalk = false;
+          document.getElementById("autoBtn").textContent = "AUTO-WALK: OFF";
           chime();
         }
       } else {
         player.balloonY -= 1.25;
         player.y = player.balloonY;
-        if (player.balloonY < 95) player.balloonY = 95;
+        if (player.balloonY < 105) player.balloonY = 105;
       }
 
-      const pct = Math.min(100, Math.max(0, Math.round(((player.x - 40) / (BALLOON_X - 40)) * 100)));
-      document.getElementById("secPill").textContent = zone;
+      const pct = Math.min(100, Math.max(0, Math.round(((player.x - START_X) / (BALLOON_X - START_X)) * 100)));
+      let zName = "LEVEL 1: ABOUT";
+      if (player.x >= BALLOON_X - 10 || player.inBalloon) zName = "BALLOON: PROJECTS & REF";
+      else if (player.x >= OJT_START) zName = "LEVEL 3: OJT EXPERIENCE";
+      else if (player.x >= UW_START) zName = "LEVEL 2: SKILLS MATRIX";
+      else if (player.x >= 1350) zName = "EDUCATION & CONTACT";
+
+      document.getElementById("zonePill").textContent = zName;
       document.getElementById("progPill").textContent = `PROGRESS: ${pct}%`;
 
       cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.27));
     }
 
-    function wrapLines(text, maxChars) {
-      const words = text.split(" ");
-      const lines = [];
-      let cur = "";
-      for (const w of words) {
-        if ((cur + " " + w).trim().length > maxChars) {
-          lines.push(cur.trim());
-          cur = w;
-        } else {
-          cur = (cur + " " + w).trim();
-        }
-      }
-      if (cur) lines.push(cur);
-      return lines;
+    function ribbon(x, y, w, text, col = "#d62828") {
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, w, 34);
+      ctx.strokeStyle = "#fff0f7";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(x, y, w, 34);
+      ctx.fillStyle = "#ffe066";
+      ctx.font = "bold 13px Courier New";
+      ctx.fillText(text, x + 12, y + 22);
     }
 
-    function cardBox(x, y, w, h, head, paragraphs, bg = "#5a103b", accent = "#ffe066") {
-      ctx.fillStyle = "rgba(34, 3, 24, 0.45)";
-      ctx.fillRect(x + 6, y + 6, w, h);
+    function board(x, y, w, h, title, lines, bg = "#2b1329") {
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.fillRect(x + 5, y + 5, w, h);
       ctx.fillStyle = bg;
       ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = "#3b092b";
-      ctx.fillRect(x, y, w, 30);
-      ctx.strokeStyle = "#fff2f8";
+      ctx.strokeStyle = "#ffe066";
       ctx.lineWidth = 3;
       ctx.strokeRect(x, y, w, h);
-
-      ctx.fillStyle = accent;
+      ctx.fillStyle = "#ffe066";
       ctx.font = "bold 13px Courier New";
-      ctx.fillText(head, x + 12, y + 20);
-
+      ctx.fillText(title, x + 12, y + 22);
       ctx.fillStyle = "#fff8fc";
       ctx.font = "bold 11.5px Courier New";
-      let ly = y + 48;
-      const maxChars = Math.max(18, Math.floor((w - 24) / 7.2));
-      for (const p of paragraphs) {
-        for (const line of wrapLines(p, maxChars)) {
-          if (ly < y + h - 10) {
-            ctx.fillText(line, x + 12, ly);
-            ly += 17;
-          }
-        }
-        ly += 4;
-      }
+      lines.forEach((ln, i) => ctx.fillText(ln, x + 12, y + 45 + i * 18));
     }
 
-    function drawMaribel(t) {
+    function drawGirl(t) {
       const x = player.x - cameraX;
       const y = player.y + (player.vx !== 0 ? Math.sin(player.walk) * 2 : Math.sin(t * 0.004) * 1);
-      const swing = player.vx !== 0 ? Math.sin(player.walk) * 6 : 0;
+      const sw = player.vx !== 0 ? Math.sin(player.walk) * 6 : 0;
 
+      // Hair + bow
       ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 2, y + 1, 28, 26);
+      ctx.fillStyle = "#ff2e88"; ctx.fillRect(x + 11, y - 3, 10, 6);
+      // Face
       ctx.fillStyle = "#f4c095"; ctx.fillRect(x + 7, y + 5, 18, 14);
-      ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 7, y + 4, 18, 4);
+      // Glasses + eyes
       const ox = player.facing * 2;
-      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 1.5;
       ctx.strokeRect(x + 8 + ox, y + 9, 6, 5);
       ctx.strokeRect(x + 17 + ox, y + 9, 6, 5);
       ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 10 + ox, y + 11, 2, 2); ctx.fillRect(x + 19 + ox, y + 11, 2, 2);
-      ctx.fillStyle = "#ff2e88"; ctx.fillRect(x + 13 + ox, y + 16, 6, 2);
-      ctx.fillStyle = "#691442"; ctx.fillRect(x + 5, y + 20, 22, 15);
-      ctx.fillStyle = "#fff2f8"; ctx.fillRect(x + 14, y + 20, 4, 11);
-      ctx.fillStyle = "#691442";
-      ctx.fillRect(x + 1, y + 22 + swing * 0.4, 5, 10);
-      ctx.fillRect(x + 26, y + 22 - swing * 0.4, 5, 10);
-      ctx.fillStyle = "#3b092b";
-      ctx.fillRect(x + 8, y + 35 + swing * 0.5, 6, 13);
-      ctx.fillRect(x + 18, y + 35 - swing * 0.5, 6, 13);
+      // Blazer + shirt
+      ctx.fillStyle = "#e63946"; ctx.fillRect(x + 5, y + 20, 22, 15);
+      ctx.fillStyle = "#ffe066"; ctx.fillRect(x + 14, y + 20, 4, 11);
+      // Arms & legs
+      ctx.fillStyle = "#e63946";
+      ctx.fillRect(x + 1, y + 22 + sw * 0.4, 5, 10);
+      ctx.fillRect(x + 26, y + 22 - sw * 0.4, 5, 10);
+      ctx.fillStyle = "#1d3557";
+      ctx.fillRect(x + 8, y + 35 + sw * 0.5, 6, 13);
+      ctx.fillRect(x + 18, y + 35 - sw * 0.5, 6, 13);
     }
 
     function draw(t = 0) {
+      // Sky + clouds
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-      sky.addColorStop(0, "#ff569e");
-      sky.addColorStop(1, "#ffd9ea");
+      sky.addColorStop(0, "#4ea8de");
+      sky.addColorStop(1, "#bde0fe");
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "rgba(255, 242, 248, 0.72)";
+      ctx.fillStyle = "#ffffff";
       for (let i = 0; i < 18; i++) {
-        const cx = i * 340 - (cameraX * 0.22) % 340;
-        ctx.fillRect(cx + 20, 48 + (i % 2) * 24, 96, 20);
-        ctx.fillRect(cx + 42, 34 + (i % 2) * 24, 54, 16);
+        const cx = i * 350 - (cameraX * 0.22) % 350;
+        ctx.fillRect(cx + 20, 45 + (i % 2) * 28, 92, 20);
       }
-      ctx.fillStyle = "rgba(255, 128, 184, 0.55)";
+
+      // 1. Intro wall + pyramid + LEVEL 1 ABOUT ramp
+      const wX = 95 - cameraX;
+      ctx.fillStyle = "#c1121f"; ctx.fillRect(wX, 145, 310, 145);
+      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 4; ctx.strokeRect(wX, 145, 310, 145);
+      ctx.fillStyle = "#ffe066"; ctx.font = "bold 14px Courier New";
+      ctx.fillText("Interactive Resume of", wX + 16, 178);
+      ctx.font = "bold 24px Courier New";
+      ctx.fillText("MARIBEL RAMOSA", wX + 16, 216);
+      ctx.font = "bold 12px Courier New";
+      ctx.fillText("BS CpE • PUP Parañaque", wX + 16, 248);
+
+      // Pyramid
+      const pX = 620 - cameraX;
+      ctx.fillStyle = "#e9c46a";
+      ctx.beginPath(); ctx.moveTo(pX, GROUND_Y); ctx.lineTo(pX + 150, 210); ctx.lineTo(pX + 300, GROUND_Y); ctx.fill();
+
+      // LEVEL 1 arch + ABOUT slope
+      const l1X = 950 - cameraX;
+      ctx.fillStyle = "#d62828";
+      ctx.fillRect(l1X, GROUND_Y - 135, 18, 135);
+      ctx.fillRect(l1X + 95, GROUND_Y - 135, 18, 135);
+      ribbon(l1X - 10, GROUND_Y - 168, 134, "LEVEL 1!");
+      ctx.fillStyle = "#f77f00";
+      ctx.beginPath(); ctx.moveTo(l1X + 113, GROUND_Y); ctx.lineTo(l1X + 330, 225); ctx.lineTo(l1X + 330, GROUND_Y); ctx.fill();
+      ctx.fillStyle = "#ffe066"; ctx.font = "bold 22px Courier New";
+      ctx.fillText("ABOUT", l1X + 225, 290);
+
+      // Education & Contact boards
+      board(1360 - cameraX, 125, 530, 145, "EDUCATION & OBJECTIVE", [
+        "Goal: Apply academic & practical skills in tech & comms.",
+        "2024–Present: BS Computer Engineering, PUP Parañaque",
+        "2022–2024: Senior High School, Holy Rosary Academy",
+        "09916701167 • maribelramosa10@gmail.com"
+      ]);
+
+      // 2. Underwater Matrix (with fish/crabs style rows)
+      const uwX = UW_START - cameraX;
+      const uwW = UW_END - UW_START;
+      ctx.fillStyle = "#0077b6"; ctx.fillRect(uwX, 0, uwW, canvas.height);
+      ribbon(uwX + 60, 26, 460, "SKILLS & PROJECTS MATRIX (UNDERWATER)", "#ff2e88");
+
+      const items = [
+        ["FIRE DETECTOR", "Arduino • ★★★"],
+        ["RECTIFIER", "AC-DC • ★★★"],
+        ["NUMERICAL", "Methods • ★★★"],
+        ["OS PROJECT", "Coding • ★★★"]
+      ];
+      items.forEach((it, i) => {
+        const bx = uwX + 90 + i * 310;
+        board(bx, 110, 270, 86, it[0], [it[1]], "#023e8a");
+        // Coral / seaweed accent
+        ctx.fillStyle = "#ff85b8";
+        ctx.fillRect(bx + 20, GROUND_Y - 42, 14, 42);
+      });
+      board(uwX + 120, 235, 1120, 96, "COMPETENCIES", [
+        "Communication • Teamwork & Collaboration • Problem-Solving • Critical Thinking • Adaptability",
+        "Time Management • Organizational Skills • Attention to Detail • Willingness to Learn"
+      ], "#03045e");
+
+      // 3. Crane & OJT Zone
+      const crX = 3760 - cameraX;
+      ctx.strokeStyle = "#d62828"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 20, 100); ctx.lineTo(crX + 260, 130); ctx.stroke();
+      ribbon(3470 - cameraX, 32, 420, "WORKING EXPERIENCE (OJT)", "#d62828");
+      board(3500 - cameraX, 125, 560, 145, "ONEWORLD ALLIANCE LOGISTICS CORP.", [
+        "Role: IT Intern (On-the-Job Trainee) • Parañaque City",
+        "• Performed data encoding and accurate record entry",
+        "• Assisted with basic hardware & software tasks"
+      ], "#2b2d42");
+
+      // 4. Projects, Reference & Balloon Lift
+      ribbon(4760 - cameraX, 32, 430, "PROJECTS & REFERENCE", "#ff2e88");
+      board(4760 - cameraX, 105, 470, 165, "ACADEMIC PROJECTS", [
+        "1. Fire Detector & Alarm System (Arduino)",
+        "2. Rectifier – AC to DC Converter",
+        "3. Numerical Methods Final Project",
+        "4. Operating System Final Project"
+      ], "#2b1329");
+      board(5260 - cameraX, 195, 340, 110, "REFERENCE", [
+        "Kenneth E. Abaja (Instructor)",
+        "09218889227",
+        "kenneth.abaja08@gmail.com"
+      ], "#590d22");
+
+      // Ground + pit gap + hazard stripes
+      ctx.fillStyle = "#8d5524";
+      ctx.fillRect(0, GROUND_Y, PIT_START - cameraX, canvas.height - GROUND_Y);
+      ctx.fillRect(PIT_END - cameraX, GROUND_Y, WORLD_W - PIT_END, canvas.height - GROUND_Y);
+      ctx.fillStyle = "#52b788";
+      ctx.fillRect(0, GROUND_Y, PIT_START - cameraX, 18);
+      ctx.fillRect(PIT_END - cameraX, GROUND_Y, WORLD_W - PIT_END, 18);
+
+      const hzX = OJT_START - cameraX;
+      ctx.fillStyle = "#ffe066"; ctx.fillRect(hzX, GROUND_Y - 12, OJT_END - OJT_START, 12);
+      ctx.fillStyle = "#1b1024";
+      for (let s = 0; s < OJT_END - OJT_START; s += 36) ctx.fillRect(hzX + s, GROUND_Y - 12, 16, 12);
+
+      // Hot-air balloon
+      const blX = BALLOON_X - cameraX;
+      const blY = player.inBalloon ? player.balloonY - 135 : GROUND_Y - 180;
+      ctx.fillStyle = "#ff2e88"; ctx.beginPath(); ctx.arc(blX, blY, 46, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(blX, blY, 24, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#691442"; ctx.fillRect(blX - 20, blY + 42, 40, 24);
+
+      drawGirl(t);
+    }
+
+    function loop(t = 0) {
+      update();
+      draw(t);
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
