@@ -6,10 +6,17 @@
   <title>Interactive Resume of Maribel R. Ramosa</title>
   <style>
     * { box-sizing: border-box; }
+    :root {
+      --panel: #3b092b;
+      --frame: #fff2f8;
+      --gold: #ffe066;
+      --hot: #ff2e88;
+      --soft: #ff9ec7;
+    }
     body {
       margin: 0;
       min-height: 100vh;
-      background: #1b1024;
+      background: linear-gradient(180deg, #4a0e35 0%, #24051a 100%);
       color: #fff8fc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
@@ -20,10 +27,10 @@
     }
     .hud {
       width: 100%;
-      max-width: 1140px;
-      background: #2b1329;
-      border: 4px solid #ffe066;
-      box-shadow: 0 7px 0 #0d0611;
+      max-width: 1160px;
+      background: rgba(59, 9, 43, 0.96);
+      border: 4px solid var(--frame);
+      box-shadow: 0 7px 0 #180211;
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
@@ -34,44 +41,44 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .portrait {
       width: 48px; height: 48px;
-      border: 3px solid #ffe066;
+      border: 3px solid var(--gold);
       background: #ffd6e8;
       display: grid; place-items: center;
       flex-shrink: 0;
     }
-    .title { font-size: 15px; font-weight: bold; color: #ffe066; }
+    .title { font-size: 15px; font-weight: bold; color: var(--gold); }
     .sub { font-size: 11px; color: #ffd6e8; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
     .pill {
-      background: #140815;
-      border: 2px solid #ff85b8;
+      background: #1d0315;
+      border: 2px solid var(--soft);
       padding: 5px 10px;
       font-weight: bold;
     }
     .btn {
-      background: #ffe066;
-      color: #1b1024;
-      border: 3px solid #fff0f7;
+      background: var(--gold);
+      color: #24051a;
+      border: 3px solid var(--frame);
       padding: 6px 11px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #0d0611;
+      box-shadow: 0 3px 0 #180211;
     }
     .btn:active { transform: translateY(2px); }
     .stage {
       position: relative;
       width: 100%;
-      max-width: 1140px;
-      border: 4px solid #ffe066;
-      box-shadow: 0 12px 0 #0d0611;
+      max-width: 1160px;
+      border: 4px solid var(--frame);
+      box-shadow: 0 12px 0 #180211;
       overflow: hidden;
-      background: #4ea8de;
+      background: #ff7ab5;
     }
     canvas { display: block; width: 100%; height: auto; }
     .foot {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -91,18 +98,19 @@
         <svg width="42" height="42" viewBox="0 0 42 42">
           <rect x="7" y="4" width="28" height="26" rx="9" fill="#2b1329"/>
           <rect x="11" y="10" width="20" height="16" rx="6" fill="#f4c095"/>
-          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
-          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
+          <rect x="10" y="7" width="22" height="5" rx="2" fill="#2b1329"/>
+          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
+          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
           <circle cx="16" cy="17.5" r="1.4" fill="#2b1329"/>
           <circle cx="26" cy="17.5" r="1.4" fill="#2b1329"/>
           <path d="M18 23 Q21 26 24 23" stroke="#ff2e88" stroke-width="1.8" fill="none"/>
-          <rect x="9" y="29" width="24" height="12" rx="4" fill="#e63946"/>
-          <polygon points="19,29 23,29 21,38" fill="#ffe066"/>
+          <rect x="9" y="29" width="24" height="12" rx="4" fill="#691442"/>
+          <polygon points="19,29 23,29 21,38" fill="#fff2f8"/>
         </svg>
       </div>
       <div>
         <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Video-Style Journey</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Polished Pink Journey</div>
       </div>
     </div>
     <div class="controls">
@@ -116,11 +124,11 @@
   </div>
 
   <div class="stage">
-    <canvas id="game" width="1140" height="520"></canvas>
+    <canvas id="game" width="1160" height="530"></canvas>
   </div>
 
   <div class="foot">
-    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Scroll: Glide</div>
+    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Wheel: Glide</div>
     <div class="touch">
       <button class="btn" id="tL">◀</button>
       <button class="btn" id="tR">▶</button>
@@ -133,22 +141,25 @@
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const GROUND_Y = 420;
+    const GROUND_Y = 428;
     const START_X = 120;
     const PIT_START = 1980;
-    const PIT_END = 2120;
+    const PIT_END = 2125;
     const UW_START = 1980;
-    const UW_END = 3420;
-    const OJT_START = 3420;
-    const OJT_END = 4680;
-    const BALLOON_X = 5620;
-    const WORLD_W = 6050;
+    const UW_END = 3460;
+    const OJT_START = 3460;
+    const OJT_END = 4720;
+    const BALLOON_X = 5660;
+    const WORLD_W = 6120;
 
     let soundOn = true;
     let autoWalk = false;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let stepTick = 0;
+    let lastZone = "";
+    let toast = { text: "", alpha: 0 };
+    let splash = [];
 
     function tone(freq, dur = 0.08, type = "triangle", vol = 0.06) {
       if (!soundOn || !AudioCtx) return;
@@ -174,6 +185,18 @@
       setTimeout(() => tone(783.99, 0.18, "triangle", 0.085), 170);
     }
 
+    function hexToRgb(hex) {
+      const n = parseInt(hex.replace("#", ""), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function lerpColor(a, b, t) {
+      const c1 = hexToRgb(a), c2 = hexToRgb(b);
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+      const bl = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+      return `rgb(${r},${g},${bl})`;
+    }
+
     const player = {
       x: START_X, y: GROUND_Y - 48, w: 32, h: 48,
       vx: 0, vy: 0, speed: 4.8, facing: 1, walk: 0,
@@ -182,8 +205,23 @@
     let cameraX = 0;
     const keys = {};
 
-    const zoneStops = [START_X, 980, 1560, 2320, 3860, BALLOON_X];
+    const zoneStops = [START_X, 1020, 1560, 2360, 3880, BALLOON_X];
     let stopIdx = 0;
+
+    const sparkles = Array.from({ length: 28 }, (_, i) => ({
+      x: (i * 220) % WORLD_W,
+      y: 35 + (i * 41) % 270,
+      r: 2 + (i % 3),
+      phase: i * 0.7
+    }));
+
+    const confetti = Array.from({ length: 42 }, (_, i) => ({
+      x: BALLOON_X - 220 + (i * 18) % 440,
+      y: 40 + (i * 33) % 380,
+      s: 4 + (i % 4),
+      col: ["#ffe066", "#fff2f8", "#ff2e88", "#ff9ec7"][i % 4],
+      spd: 0.55 + (i % 3) * 0.25
+    }));
 
     document.getElementById("sfxBtn").onclick = (e) => {
       soundOn = !soundOn;
@@ -209,6 +247,8 @@
       document.getElementById("autoBtn").textContent = "AUTO-WALK: OFF";
       player.x = START_X; player.y = GROUND_Y - 48; player.vx = 0; player.vy = 0;
       player.inBalloon = false; player.dropping = false;
+      lastZone = "";
+      toast.alpha = 0;
     };
 
     function hop() {
@@ -243,6 +283,17 @@
       player.walk += 0.35;
     }, { passive: false });
 
+    function spawnSplash(wx, wy) {
+      for (let i = 0; i < 14; i++) {
+        splash.push({
+          x: wx, y: wy,
+          vx: (Math.random() - 0.5) * 5,
+          vy: -1.5 - Math.random() * 4.2,
+          life: 28 + Math.random() * 14
+        });
+      }
+    }
+
     function update() {
       const uw = player.x >= UW_START && player.x <= UW_END;
       const overPit = player.x > PIT_START - 12 && player.x < PIT_END;
@@ -250,6 +301,7 @@
       if (overPit && !player.dropping && player.y >= GROUND_Y - player.h - 2) {
         player.dropping = true;
         player.vy = 8.2;
+        spawnSplash(player.x + 16, GROUND_Y);
         tone(280, 0.22, "sawtooth", 0.045);
       }
 
@@ -271,7 +323,7 @@
           player.vy += 0.13;
           player.vy = Math.max(-4.5, Math.min(2.3, player.vy));
           player.y += player.vy;
-          if (player.y < 165) player.y = 165;
+          if (player.y < 170) player.y = 170;
           if (player.y > GROUND_Y - player.h) player.y = GROUND_Y - player.h;
         } else {
           player.vy += 0.52;
@@ -303,6 +355,12 @@
         if (player.balloonY < 105) player.balloonY = 105;
       }
 
+      for (let i = splash.length - 1; i >= 0; i--) {
+        const s = splash[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.life--;
+        if (s.life <= 0) splash.splice(i, 1);
+      }
+
       const pct = Math.min(100, Math.max(0, Math.round(((player.x - START_X) / (BALLOON_X - START_X)) * 100)));
       let zName = "LEVEL 1: ABOUT";
       if (player.x >= BALLOON_X - 10 || player.inBalloon) zName = "BALLOON: PROJECTS & REF";
@@ -310,16 +368,41 @@
       else if (player.x >= UW_START) zName = "LEVEL 2: SKILLS MATRIX";
       else if (player.x >= 1350) zName = "EDUCATION & CONTACT";
 
+      if (zName !== lastZone) {
+        lastZone = zName;
+        toast = { text: zName, alpha: 1.45 };
+        if (player.x > 180) chime();
+      }
+      if (toast.alpha > 0) toast.alpha = Math.max(0, toast.alpha - 0.012);
+
       document.getElementById("zonePill").textContent = zName;
       document.getElementById("progPill").textContent = `PROGRESS: ${pct}%`;
 
       cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.27));
     }
 
-    function ribbon(x, y, w, text, col = "#d62828") {
+    function wrapLines(text, maxChars) {
+      const words = text.split(" ");
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if ((cur + " " + w).trim().length > maxChars) {
+          lines.push(cur.trim());
+          cur = w;
+        } else {
+          cur = (cur + " " + w).trim();
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function ribbon(x, y, w, text, col = "#ff2e88") {
+      ctx.fillStyle = "rgba(24,2,17,0.35)";
+      ctx.fillRect(x + 4, y + 4, w, 34);
       ctx.fillStyle = col;
       ctx.fillRect(x, y, w, 34);
-      ctx.strokeStyle = "#fff0f7";
+      ctx.strokeStyle = "#fff2f8";
       ctx.lineWidth = 2.5;
       ctx.strokeRect(x, y, w, 34);
       ctx.fillStyle = "#ffe066";
@@ -327,20 +410,34 @@
       ctx.fillText(text, x + 12, y + 22);
     }
 
-    function board(x, y, w, h, title, lines, bg = "#2b1329") {
-      ctx.fillStyle = "rgba(0,0,0,0.35)";
-      ctx.fillRect(x + 5, y + 5, w, h);
+    function board(x, y, w, h, title, paragraphs, bg = "#5a103b") {
+      ctx.fillStyle = "rgba(24,2,17,0.42)";
+      ctx.fillRect(x + 6, y + 6, w, h);
       ctx.fillStyle = bg;
       ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = "#ffe066";
+      ctx.fillStyle = "#3b092b";
+      ctx.fillRect(x, y, w, 30);
+      ctx.strokeStyle = "#fff2f8";
       ctx.lineWidth = 3;
       ctx.strokeRect(x, y, w, h);
+
       ctx.fillStyle = "#ffe066";
       ctx.font = "bold 13px Courier New";
-      ctx.fillText(title, x + 12, y + 22);
+      ctx.fillText(title, x + 12, y + 20);
+
       ctx.fillStyle = "#fff8fc";
       ctx.font = "bold 11.5px Courier New";
-      lines.forEach((ln, i) => ctx.fillText(ln, x + 12, y + 45 + i * 18));
+      let ly = y + 48;
+      const maxChars = Math.max(18, Math.floor((w - 24) / 7.2));
+      for (const p of paragraphs) {
+        for (const line of wrapLines(p, maxChars)) {
+          if (ly < y + h - 10) {
+            ctx.fillText(line, x + 12, ly);
+            ly += 17;
+          }
+        }
+        ly += 4;
+      }
     }
 
     function drawGirl(t) {
@@ -348,148 +445,204 @@
       const y = player.y + (player.vx !== 0 ? Math.sin(player.walk) * 2 : Math.sin(t * 0.004) * 1);
       const sw = player.vx !== 0 ? Math.sin(player.walk) * 6 : 0;
 
-      // Hair + bow
       ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 2, y + 1, 28, 26);
-      ctx.fillStyle = "#ff2e88"; ctx.fillRect(x + 11, y - 3, 10, 6);
-      // Face
+      ctx.fillStyle = "#ffe066"; ctx.fillRect(x + 11, y - 3, 10, 6);
       ctx.fillStyle = "#f4c095"; ctx.fillRect(x + 7, y + 5, 18, 14);
-      // Glasses + eyes
       const ox = player.facing * 2;
-      ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 1.5;
       ctx.strokeRect(x + 8 + ox, y + 9, 6, 5);
       ctx.strokeRect(x + 17 + ox, y + 9, 6, 5);
       ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 10 + ox, y + 11, 2, 2); ctx.fillRect(x + 19 + ox, y + 11, 2, 2);
-      // Blazer + shirt
-      ctx.fillStyle = "#e63946"; ctx.fillRect(x + 5, y + 20, 22, 15);
-      ctx.fillStyle = "#ffe066"; ctx.fillRect(x + 14, y + 20, 4, 11);
-      // Arms & legs
-      ctx.fillStyle = "#e63946";
+      ctx.fillStyle = "#691442"; ctx.fillRect(x + 5, y + 20, 22, 15);
+      ctx.fillStyle = "#fff2f8"; ctx.fillRect(x + 14, y + 20, 4, 11);
+      ctx.fillStyle = "#691442";
       ctx.fillRect(x + 1, y + 22 + sw * 0.4, 5, 10);
       ctx.fillRect(x + 26, y + 22 - sw * 0.4, 5, 10);
-      ctx.fillStyle = "#1d3557";
+      ctx.fillStyle = "#3b092b";
       ctx.fillRect(x + 8, y + 35 + sw * 0.5, 6, 13);
       ctx.fillRect(x + 18, y + 35 - sw * 0.5, 6, 13);
     }
 
     function draw(t = 0) {
-      // Sky + clouds
+      // Smooth zone-blended pink sky
+      const blend = Math.max(0, Math.min(1, (player.x - OJT_START) / (BALLOON_X - OJT_START)));
+      const topCol = lerpColor("#ff569e", "#c9184a", blend);
+      const botCol = lerpColor("#ffd9ea", "#ff85b8", blend);
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-      sky.addColorStop(0, "#4ea8de");
-      sky.addColorStop(1, "#bde0fe");
+      sky.addColorStop(0, topCol);
+      sky.addColorStop(1, botCol);
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "#ffffff";
-      for (let i = 0; i < 18; i++) {
-        const cx = i * 350 - (cameraX * 0.22) % 350;
-        ctx.fillRect(cx + 20, 45 + (i % 2) * 28, 92, 20);
+      // Sparkles
+      for (const sp of sparkles) {
+        const sx = sp.x - cameraX * 0.35;
+        const alpha = 0.35 + 0.5 * Math.sin(t * 0.004 + sp.phase);
+        ctx.fillStyle = `rgba(255, 242, 248, ${alpha.toFixed(2)})`;
+        ctx.fillRect(sx, sp.y, sp.r, sp.r);
       }
 
-      // 1. Intro wall + pyramid + LEVEL 1 ABOUT ramp
-      const wX = 95 - cameraX;
-      ctx.fillStyle = "#c1121f"; ctx.fillRect(wX, 145, 310, 145);
-      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 4; ctx.strokeRect(wX, 145, 310, 145);
-      ctx.fillStyle = "#ffe066"; ctx.font = "bold 14px Courier New";
-      ctx.fillText("Interactive Resume of", wX + 16, 178);
-      ctx.font = "bold 24px Courier New";
-      ctx.fillText("MARIBEL RAMOSA", wX + 16, 216);
-      ctx.font = "bold 12px Courier New";
-      ctx.fillText("BS CpE • PUP Parañaque", wX + 16, 248);
+      // Parallax clouds & hills
+      ctx.fillStyle = "rgba(255, 242, 248, 0.72)";
+      for (let i = 0; i < 18; i++) {
+        const cx = i * 350 - (cameraX * 0.22) % 350;
+        ctx.fillRect(cx + 20, 48 + (i % 2) * 26, 96, 20);
+        ctx.fillRect(cx + 42, 34 + (i % 2) * 26, 54, 16);
+      }
+      ctx.fillStyle = "rgba(255, 118, 178, 0.52)";
+      for (let i = 0; i < 18; i++) {
+        const hx = i * 390 - (cameraX * 0.42) % 390;
+        ctx.beginPath(); ctx.arc(hx + 150, GROUND_Y, 135, Math.PI, 0); ctx.fill();
+      }
 
-      // Pyramid
-      const pX = 620 - cameraX;
-      ctx.fillStyle = "#e9c46a";
-      ctx.beginPath(); ctx.moveTo(pX, GROUND_Y); ctx.lineTo(pX + 150, 210); ctx.lineTo(pX + 300, GROUND_Y); ctx.fill();
+      // 1. Intro wall + Level 1 About
+      board(90 - cameraX, 128, 320, 152, "INTERACTIVE RESUME OF", [
+        "MARIBEL R. RAMOSA",
+        "BS Computer Engineering",
+        "PUP Parañaque Campus",
+        "Elias Aldana Tabon 2, Las Piñas"
+      ], "#ff2e88");
 
-      // LEVEL 1 arch + ABOUT slope
-      const l1X = 950 - cameraX;
-      ctx.fillStyle = "#d62828";
+      const l1X = 520 - cameraX;
+      ctx.fillStyle = "#ff2e88";
       ctx.fillRect(l1X, GROUND_Y - 135, 18, 135);
-      ctx.fillRect(l1X + 95, GROUND_Y - 135, 18, 135);
-      ribbon(l1X - 10, GROUND_Y - 168, 134, "LEVEL 1!");
-      ctx.fillStyle = "#f77f00";
-      ctx.beginPath(); ctx.moveTo(l1X + 113, GROUND_Y); ctx.lineTo(l1X + 330, 225); ctx.lineTo(l1X + 330, GROUND_Y); ctx.fill();
-      ctx.fillStyle = "#ffe066"; ctx.font = "bold 22px Courier New";
-      ctx.fillText("ABOUT", l1X + 225, 290);
+      ctx.fillRect(l1X + 100, GROUND_Y - 135, 18, 135);
+      ribbon(l1X - 16, GROUND_Y - 168, 152, "LEVEL 1 • ABOUT");
 
-      // Education & Contact boards
-      board(1360 - cameraX, 125, 530, 145, "EDUCATION & OBJECTIVE", [
-        "Goal: Apply academic & practical skills in tech & comms.",
-        "2024–Present: BS Computer Engineering, PUP Parañaque",
-        "2022–2024: Senior High School, Holy Rosary Academy",
-        "09916701167 • maribelramosa10@gmail.com"
+      board(720 - cameraX, 128, 430, 155, "OBJECTIVE & EDUCATION", [
+        "Goal: Apply academic & practical skills while growing in tech, comms, and problem-solving.",
+        "2024–Present: BS CpE, PUP Parañaque",
+        "2022–2024: SHS, Holy Rosary Academy"
       ]);
 
-      // 2. Underwater Matrix (with fish/crabs style rows)
+      board(1220 - cameraX, 148, 410, 132, "CONTACT DETAILS", [
+        "Mobile: 09916701167",
+        "Email: maribelramosa10@gmail.com",
+        "Las Piñas City, Metro Manila"
+      ], "#831843");
+
+      // 2. Underwater Skills Matrix (with waterline & fish/coral)
       const uwX = UW_START - cameraX;
       const uwW = UW_END - UW_START;
-      ctx.fillStyle = "#0077b6"; ctx.fillRect(uwX, 0, uwW, canvas.height);
-      ribbon(uwX + 60, 26, 460, "SKILLS & PROJECTS MATRIX (UNDERWATER)", "#ff2e88");
+      const uwGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      uwGrad.addColorStop(0, "#c9184a");
+      uwGrad.addColorStop(1, "#4a0e35");
+      ctx.fillStyle = uwGrad;
+      ctx.fillRect(uwX, 0, uwW, canvas.height);
 
-      const items = [
-        ["FIRE DETECTOR", "Arduino • ★★★"],
-        ["RECTIFIER", "AC-DC • ★★★"],
-        ["NUMERICAL", "Methods • ★★★"],
-        ["OS PROJECT", "Coding • ★★★"]
+      ctx.fillStyle = "#ffe066";
+      for (let wx = 0; wx < uwW; wx += 28) {
+        const wy = 16 + Math.sin(t * 0.006 + wx * 0.04) * 5;
+        ctx.fillRect(uwX + wx, wy, 18, 6);
+      }
+
+      ribbon(uwX + 50, 34, 470, "LEVEL 2 • SKILLS & PROJECTS MATRIX", "#ff2e88");
+
+      const matrix = [
+        ["ARDUINO", ["Fire Detector & Alarm System", "Circuit assembly & testing", "Rating: ★★★"]],
+        ["RECTIFIER", ["AC to DC Converter", "Hardware build & check", "Rating: ★★★"]],
+        ["NUMERICAL", ["Numerical Methods Project", "Coding & validation", "Rating: ★★★"]],
+        ["OS / SOFT", ["Operating System Project", "Simulation & docs", "Rating: ★★★"]]
       ];
-      items.forEach((it, i) => {
-        const bx = uwX + 90 + i * 310;
-        board(bx, 110, 270, 86, it[0], [it[1]], "#023e8a");
-        // Coral / seaweed accent
-        ctx.fillStyle = "#ff85b8";
-        ctx.fillRect(bx + 20, GROUND_Y - 42, 14, 42);
+      matrix.forEach((m, i) => {
+        const bx = uwX + 65 + i * 330;
+        board(bx, 96, 300, 122, m[0], m[1], "#6b1144");
+        ctx.fillStyle = "#ff9ec7";
+        ctx.fillRect(bx + 24, GROUND_Y - 40, 14, 40);
+        // Cute pixel fish
+        const fx = bx + 110 + Math.sin(t * 0.003 + i) * 35;
+        ctx.fillStyle = "#ffe066";
+        ctx.fillRect(fx, GROUND_Y - 56, 22, 10);
       });
-      board(uwX + 120, 235, 1120, 96, "COMPETENCIES", [
+
+      board(uwX + 110, 246, 1140, 108, "KEY COMPETENCIES MATRIX", [
         "Communication • Teamwork & Collaboration • Problem-Solving • Critical Thinking • Adaptability",
         "Time Management • Organizational Skills • Attention to Detail • Willingness to Learn"
-      ], "#03045e");
+      ], "#9d174d");
 
       // 3. Crane & OJT Zone
-      const crX = 3760 - cameraX;
-      ctx.strokeStyle = "#d62828"; ctx.lineWidth = 6;
+      const crX = 3780 - cameraX;
+      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 20, 100); ctx.lineTo(crX + 260, 130); ctx.stroke();
-      ribbon(3470 - cameraX, 32, 420, "WORKING EXPERIENCE (OJT)", "#d62828");
-      board(3500 - cameraX, 125, 560, 145, "ONEWORLD ALLIANCE LOGISTICS CORP.", [
-        "Role: IT Intern (On-the-Job Trainee) • Parañaque City",
-        "• Performed data encoding and accurate record entry",
-        "• Assisted with basic hardware & software tasks"
-      ], "#2b2d42");
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(crX + 230, 128); ctx.lineTo(crX + 230, 200); ctx.stroke();
+
+      ribbon(3510 - cameraX, 34, 430, "LEVEL 3 • WORKING EXPERIENCE", "#ff2e88");
+      board(3510 - cameraX, 126, 540, 158, "ONEWORLD ALLIANCE LOGISTICS CORP.", [
+        "Role: IT Intern (OJT) • Parañaque City",
+        "• Data encoding and accurate record entry",
+        "• Basic computer hardware & software support"
+      ], "#691442");
 
       // 4. Projects, Reference & Balloon Lift
-      ribbon(4760 - cameraX, 32, 430, "PROJECTS & REFERENCE", "#ff2e88");
-      board(4760 - cameraX, 105, 470, 165, "ACADEMIC PROJECTS", [
+      ribbon(4770 - cameraX, 34, 430, "LEVEL 4 • PROJECTS & REFERENCE", "#ff2e88");
+      board(4770 - cameraX, 108, 460, 178, "ACADEMIC PROJECTS", [
         "1. Fire Detector & Alarm System (Arduino)",
         "2. Rectifier – AC to DC Converter",
         "3. Numerical Methods Final Project",
         "4. Operating System Final Project"
-      ], "#2b1329");
-      board(5260 - cameraX, 195, 340, 110, "REFERENCE", [
-        "Kenneth E. Abaja (Instructor)",
+      ], "#831843");
+
+      board(5270 - cameraX, 198, 355, 122, "REFERENCE", [
+        "Kenneth E. Abaja (College Instructor)",
         "09218889227",
         "kenneth.abaja08@gmail.com"
-      ], "#590d22");
+      ], "#500724");
 
-      // Ground + pit gap + hazard stripes
-      ctx.fillStyle = "#8d5524";
+      // Ground segments with pit gap
+      ctx.fillStyle = "#6e1743";
       ctx.fillRect(0, GROUND_Y, PIT_START - cameraX, canvas.height - GROUND_Y);
       ctx.fillRect(PIT_END - cameraX, GROUND_Y, WORLD_W - PIT_END, canvas.height - GROUND_Y);
-      ctx.fillStyle = "#52b788";
+      ctx.fillStyle = "#ff2e88";
       ctx.fillRect(0, GROUND_Y, PIT_START - cameraX, 18);
       ctx.fillRect(PIT_END - cameraX, GROUND_Y, WORLD_W - PIT_END, 18);
 
+      // Hazard stripes in OJT zone
       const hzX = OJT_START - cameraX;
-      ctx.fillStyle = "#ffe066"; ctx.fillRect(hzX, GROUND_Y - 12, OJT_END - OJT_START, 12);
-      ctx.fillStyle = "#1b1024";
+      ctx.fillStyle = "#ffe066";
+      ctx.fillRect(hzX, GROUND_Y - 12, OJT_END - OJT_START, 12);
+      ctx.fillStyle = "#3b092b";
       for (let s = 0; s < OJT_END - OJT_START; s += 36) ctx.fillRect(hzX + s, GROUND_Y - 12, 16, 12);
 
-      // Hot-air balloon
+      // Splash particles
+      for (const s of splash) {
+        ctx.fillStyle = "#fff2f8";
+        ctx.fillRect(s.x - cameraX, s.y, 5, 5);
+      }
+
+      // Hot-air balloon + confetti
       const blX = BALLOON_X - cameraX;
       const blY = player.inBalloon ? player.balloonY - 135 : GROUND_Y - 180;
+      if (player.inBalloon) {
+        for (const cf of confetti) {
+          cf.y = (cf.y + cf.spd) % canvas.height;
+          ctx.fillStyle = cf.col;
+          ctx.fillRect(cf.x - cameraX, cf.y, cf.s, cf.s);
+        }
+      }
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(blX - 24, blY + 34); ctx.lineTo(blX - 16, blY + 66);
+      ctx.moveTo(blX + 24, blY + 34); ctx.lineTo(blX + 16, blY + 66);
+      ctx.stroke();
       ctx.fillStyle = "#ff2e88"; ctx.beginPath(); ctx.arc(blX, blY, 46, Math.PI, 0); ctx.fill();
       ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(blX, blY, 24, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = "#691442"; ctx.fillRect(blX - 20, blY + 42, 40, 24);
+      ctx.fillStyle = "#5a103b"; ctx.fillRect(blX - 20, blY + 42, 40, 24);
 
       drawGirl(t);
+
+      // Zone transition toast
+      if (toast.alpha > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, toast.alpha);
+        ctx.fillStyle = "#3b092b";
+        ctx.fillRect(canvas.width / 2 - 190, 22, 380, 38);
+        ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 3;
+        ctx.strokeRect(canvas.width / 2 - 190, 22, 380, 38);
+        ctx.fillStyle = "#ffe066"; ctx.font = "bold 14px Courier New";
+        ctx.fillText(toast.text, canvas.width / 2 - 165, 46);
+        ctx.restore();
+      }
     }
 
     function loop(t = 0) {
