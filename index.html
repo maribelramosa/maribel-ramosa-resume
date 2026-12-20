@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Pixel Quest Resume (Platformer)</title>
+  <title>Maribel's Pixel Quest Resume</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     body {
       margin: 0;
-      background: #0d1326;
+      background: #10162b;
       color: #f8fafc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
@@ -18,10 +18,10 @@
       padding: 12px;
       gap: 10px;
     }
-    .topbar {
+    .hud {
       width: 100%;
-      max-width: 960px;
-      background: #1b263b;
+      max-width: 980px;
+      background: #1c2541;
       border: 4px solid #f4e8c1;
       box-shadow: 0 6px 0 #070a14;
       padding: 10px 14px;
@@ -31,55 +31,87 @@
       align-items: center;
       gap: 10px;
     }
-    .brand { font-size: 17px; font-weight: bold; color: #ffd166; }
-    .stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; align-items: center; }
-    .badge {
-      background: #0d1326;
-      border: 2px solid #06d6a0;
-      padding: 4px 10px;
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #ffd166;
+      background: #0b132b;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      color: #ffd166;
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .frame {
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .name { font-size: 16px; font-weight: bold; color: #ffd166; }
+    .role { font-size: 11px; color: #cbd5e1; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .pill { background: #0b132b; border: 2px solid #06d6a0; padding: 5px 9px; }
+    .stage {
       position: relative;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       border: 4px solid #f4e8c1;
       box-shadow: 0 10px 0 #070a14;
+      background: #4ea8de;
       overflow: hidden;
-      background: #5c94fc;
     }
     canvas { display: block; width: 100%; height: auto; }
-    .hud-help {
-      width: 100%;
-      max-width: 960px;
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.88);
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+      z-index: 15;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-overlay h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 38px);
+      color: #ffd166;
+      text-shadow: 0 4px 0 #000;
     }
     .btn {
       background: #ffd166;
-      color: #0d1326;
+      color: #0b132b;
       border: 3px solid #f4e8c1;
-      padding: 6px 12px;
+      padding: 8px 16px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #070a14;
+      box-shadow: 0 4px 0 #070a14;
     }
     .btn:active { transform: translateY(2px); }
-    .touch-pad {
+    .footer-bar {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .touch {
       display: none;
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    @media (max-width: 780px) { .touch-pad { display: flex; } }
+    @media (max-width: 780px) { .touch { display: flex; } }
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.82);
+      background: rgba(5, 8, 18, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -89,19 +121,19 @@
     .modal-bg.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 580px;
-      background: #1b263b;
+      max-width: 600px;
+      background: #1c2541;
       border: 4px solid #f4e8c1;
       box-shadow: 0 10px 0 #000;
       padding: 20px;
       line-height: 1.55;
     }
     .modal h2 { margin: 0 0 10px; color: #ffd166; }
-    .modal ul { padding-left: 18px; margin: 8px 0 16px; }
+    .modal ul { margin: 8px 0 14px; padding-left: 18px; }
     .modal li { margin-bottom: 6px; }
-    .chip {
+    .tag {
       display: inline-block;
-      background: #0d1326;
+      background: #0b132b;
       border: 2px solid #ffd166;
       padding: 3px 8px;
       margin: 3px;
@@ -110,202 +142,190 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">MARIBEL'S PIXEL QUEST RESUME</div>
-    <div class="stats">
-      <div class="badge" id="hpText">HP: ♥♥♥</div>
-      <div class="badge" id="coinText">COINS: 0 / 5</div>
-      <div class="badge" id="flagText">FLAGS: 0 / 5</div>
-      <button class="btn" id="soundBtn">SFX: ON</button>
-      <button class="btn" id="restartBtn">RESTART</button>
+  <div class="hud">
+    <div class="profile">
+      <div class="avatar" id="avatarBox">MR</div>
+      <div>
+        <div class="name">Maribel R. Ramosa</div>
+        <div class="role">BS Computer Engineering • PUP Parañaque • Las Piñas City</div>
+      </div>
+    </div>
+    <div class="pills">
+      <div class="pill" id="hpHud">HP: ♥♥♥</div>
+      <div class="pill" id="coinHud">COINS: 0/5</div>
+      <div class="pill" id="questHud">QUESTS: 0/5</div>
+      <button class="btn" id="refBtn">CONTACT & REF</button>
+      <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
-  <div class="frame">
-    <canvas id="game" width="960" height="460"></canvas>
+  <div class="stage">
+    <div class="start-overlay" id="startOverlay">
+      <div>PIXEL QUEST RESUME EDITION</div>
+      <h1>MARIBEL'S PIXEL QUEST</h1>
+      <p style="max-width:520px; font-size:13px; color:#e2e8f0; margin:0;">
+        Lakbayin ang 5 resume checkpoints, basagin ang ? blocks, mangolekta ng coins, at buksan ang Treasure Chest sa dulo!
+      </p>
+      <button class="btn" id="startBtn">▶ START GAME</button>
+    </div>
+    <canvas id="game" width="980" height="460"></canvas>
   </div>
 
-  <div class="hud-help">
-    <div>A/D or ←/→: Run • W/↑/Space: Jump (Double Jump!) • Touch Flags or Hit Question Blocks</div>
-    <div>Goal: Collect all 5 Coins & reach the Castle Flag!</div>
+  <div class="footer-bar">
+    <div>Controls: A/D or ←/→ Move • W/↑/Space Jump (Double Jump)</div>
+    <div>09916701167 • maribelramosa10@gmail.com</div>
   </div>
 
-  <div class="touch-pad">
+  <div class="touch">
     <div style="display:flex; gap:8px;">
-      <button class="btn" id="leftBtn">◀</button>
-      <button class="btn" id="rightBtn">▶</button>
+      <button class="btn" id="btnLeft">◀</button>
+      <button class="btn" id="btnRight">▶</button>
     </div>
-    <button class="btn" id="jumpBtn">JUMP ▲</button>
+    <button class="btn" id="btnJump">JUMP ▲</button>
   </div>
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h2 id="modalTitle">Checkpoint</h2>
-      <div id="modalContent"></div>
+      <h2 id="modalTitle">Quest</h2>
+      <div id="modalBody"></div>
       <div style="text-align:right; margin-top:14px;">
-        <button class="btn" id="closeModalBtn">KEEP PLAYING</button>
+        <button class="btn" id="closeModal">CONTINUE</button>
       </div>
     </div>
   </div>
 
   <script>
+    // Optional: ilagay dito ang direct URL ng photo mo kung gusto mo lumabas sa avatar box
+    const PHOTO_URL = "";
+
+    const avatarBox = document.getElementById("avatarBox");
+    if (PHOTO_URL) {
+      avatarBox.innerHTML = `<img src="${PHOTO_URL}" alt="Maribel R. Ramosa" />`;
+    }
+
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    // Simple Web Audio chiptune SFX
-    let soundOn = true;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let audioCtx = null;
-    function beep(freq = 520, dur = 0.09, type = "square") {
-      if (!soundOn) return;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    }
-
-    const WORLD_W = 2900;
+    const WORLD_W = 3050;
     const GROUND_Y = 390;
     let cameraX = 0;
+    let gameStarted = false;
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function sfx(freq, dur = 0.09, type = "square") {
+      if (!actx) actx = new AudioCtx();
+      const o = actx.createOscillator();
+      const g = actx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + dur);
+    }
 
     const player = {
       x: 70, y: GROUND_Y - 42, w: 30, h: 42,
-      vx: 0, vy: 0, speed: 4.3, jumpPower: -12.2,
-      jumps: 0, hp: 3, invuln: 0, facing: 1, anim: 0
+      vx: 0, vy: 0, speed: 4.4, jumpPower: -12.3,
+      jumps: 0, hp: 3, invuln: 0, anim: 0
     };
 
     const platforms = [
       { x: 0, y: GROUND_Y, w: WORLD_W, h: 70 },
-      { x: 280, y: 310, w: 150, h: 22 },
-      { x: 640, y: 270, w: 170, h: 22 },
-      { x: 1120, y: 300, w: 180, h: 22 },
-      { x: 1580, y: 260, w: 200, h: 22 },
-      { x: 2120, y: 295, w: 180, h: 22 },
-      { x: 2430, y: 245, w: 140, h: 22 }
+      { x: 310, y: 310, w: 150, h: 22 },
+      { x: 760, y: 275, w: 170, h: 22 },
+      { x: 1260, y: 300, w: 170, h: 22 },
+      { x: 1760, y: 265, w: 190, h: 22 },
+      { x: 2290, y: 295, w: 170, h: 22 }
     ];
 
-    const checkpoints = [
-      {
-        id: "obj", x: 220, label: "OBJECTIVE", done: false,
-        title: "Stage 1: Career Objective",
-        html: `<p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
-               <p>To apply academic knowledge, extracurricular experiences, and practical skills in a professional environment while developing technical, communication, and problem-solving skills.</p>`
-      },
-      {
-        id: "edu", x: 710, label: "EDUCATION", done: false,
-        title: "Stage 2: Education",
-        html: `<ul>
-          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — PUP Parañaque Campus</li>
-          <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
-        </ul>`
-      },
-      {
-        id: "exp", x: 1210, label: "OJT GUILD", done: false,
-        title: "Stage 3: Work Experience",
-        html: `<p><strong>IT Intern (OJT)</strong> — Oneworld Alliance Logistics Corp., Parañaque City</p>
-               <ul>
-                 <li>Data encoding and data entry for accurate records.</li>
-                 <li>Basic technical assistance for hardware and software.</li>
-               </ul>`
-      },
-      {
-        id: "proj", x: 1690, label: "PROJECTS", done: false,
-        title: "Stage 4: Academic Projects",
-        html: `<ul>
-          <li><strong>Fire Detector & Alarm System</strong> (Arduino / Hardware)</li>
-          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
-          <li><strong>Numerical Methods Final Project</strong> (Software / Coding)</li>
-          <li><strong>Operating System Final Project</strong> (Software / Coding)</li>
-        </ul>`
-      },
-      {
-        id: "skills", x: 2210, label: "SKILLS & REF", done: false,
-        title: "Stage 5: Competencies & Reference",
-        html: `<div>
-          <span class="chip">Communication</span><span class="chip">Teamwork</span>
-          <span class="chip">Problem-Solving</span><span class="chip">Critical Thinking</span>
-          <span class="chip">Adaptability</span><span class="chip">Time Management</span>
-          <span class="chip">Organization</span><span class="chip">Attention to Detail</span>
-        </div>
-        <p style="margin-top:12px;"><strong>Reference:</strong> Kenneth E. Abaja (College Instructor) • 09218889227 • kenneth.abaja08@gmail.com</p>
-        <p><strong>Contact:</strong> 09916701167 • maribelramosa10@gmail.com • Las Piñas City</p>`
-      }
+    const blocks = [
+      { x: 365, y: 215, size: 36, hit: false, title: "Career Objective", html: `<p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>` },
+      { x: 825, y: 180, size: 36, hit: false, title: "Education", html: `<ul><li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li><li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li></ul>` },
+      { x: 1325, y: 205, size: 36, hit: false, title: "Work Experience (OJT)", html: `<p><strong>IT Intern</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p><ul><li>Performed data encoding and data entry tasks to maintain accurate records.</li><li>Provided basic technical assistance with computer hardware and software-related tasks.</li></ul>` },
+      { x: 1835, y: 170, size: 36, hit: false, title: "Academic Projects", html: `<ul><li><strong>Fire Detector & Alarm System</strong> (Arduino/Hardware) — assembly, circuit integration, testing.</li><li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware) — construction & output verification.</li><li><strong>Numerical Methods Final Project</strong> (Software/Coding) — coding, testing & validation.</li><li><strong>Operating System Final Project</strong> (Software/Coding) — algorithm simulation & documentation.</li></ul>` },
+      { x: 2355, y: 200, size: 36, hit: false, title: "Key Competencies", html: `<div><span class="tag">Communication Skills</span><span class="tag">Teamwork & Collaboration</span><span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Time Management</span><span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span><span class="tag">Willingness to Learn</span></div>` }
     ];
 
     const coins = [
-      { x: 345, y: 265, r: 11, taken: false },
-      { x: 720, y: 225, r: 11, taken: false },
-      { x: 1205, y: 255, r: 11, taken: false },
-      { x: 1675, y: 215, r: 11, taken: false },
-      { x: 2495, y: 200, r: 11, taken: false }
+      { x: 250, y: 345, taken: false },
+      { x: 700, y: 345, taken: false },
+      { x: 1200, y: 345, taken: false },
+      { x: 1700, y: 345, taken: false },
+      { x: 2550, y: 345, taken: false }
     ];
 
     const enemies = [
-      { x: 500, y: GROUND_Y - 28, w: 32, h: 28, minX: 460, maxX: 640, vx: 1.5, alive: true },
-      { x: 1420, y: GROUND_Y - 28, w: 32, h: 28, minX: 1360, maxX: 1560, vx: 1.8, alive: true },
-      { x: 1960, y: GROUND_Y - 28, w: 32, h: 28, minX: 1890, maxX: 2100, vx: 2.0, alive: true }
+      { x: 540, y: GROUND_Y - 28, w: 32, h: 28, minX: 480, maxX: 690, vx: 1.5, alive: true },
+      { x: 1510, y: GROUND_Y - 28, w: 32, h: 28, minX: 1450, maxX: 1680, vx: 1.8, alive: true },
+      { x: 2050, y: GROUND_Y - 28, w: 32, h: 28, minX: 1980, maxX: 2230, vx: 2.0, alive: true }
     ];
 
-    const castle = { x: 2690, y: GROUND_Y - 120, w: 110, h: 120, won: false };
+    const chest = { x: 2830, y: GROUND_Y - 56, w: 68, h: 56, opened: false };
     const keys = {};
 
     const modalBg = document.getElementById("modalBg");
     const modalTitle = document.getElementById("modalTitle");
-    const modalContent = document.getElementById("modalContent");
+    const modalBody = document.getElementById("modalBody");
 
-    function showModal(title, html) {
+    function openModal(title, html) {
       keys["arrowleft"] = keys["arrowright"] = keys["a"] = keys["d"] = false;
       player.vx = 0;
       modalTitle.textContent = title;
-      modalContent.innerHTML = html;
+      modalBody.innerHTML = html;
       modalBg.classList.add("open");
     }
 
-    function updateHUD() {
+    function syncHud() {
       const c = coins.filter(x => x.taken).length;
-      const f = checkpoints.filter(x => x.done).length;
-      document.getElementById("hpText").textContent = "HP: " + "♥".repeat(Math.max(0, player.hp));
-      document.getElementById("coinText").textContent = `COINS: ${c} / ${coins.length}`;
-      document.getElementById("flagText").textContent = `FLAGS: ${f} / ${checkpoints.length}`;
+      const q = blocks.filter(x => x.hit).length;
+      document.getElementById("hpHud").textContent = "HP: " + "♥".repeat(Math.max(0, player.hp));
+      document.getElementById("coinHud").textContent = `COINS: ${c}/5`;
+      document.getElementById("questHud").textContent = `QUESTS: ${q}/5`;
     }
 
     function jump() {
-      if (modalBg.classList.contains("open")) return;
+      if (!gameStarted || modalBg.classList.contains("open")) return;
       if (player.jumps < 2) {
         player.vy = player.jumpPower;
         player.jumps++;
-        beep(player.jumps === 1 ? 480 : 680, 0.09);
+        sfx(player.jumps === 1 ? 480 : 700, 0.09);
       }
     }
 
-    document.getElementById("closeModalBtn").onclick = () => modalBg.classList.remove("open");
-    document.getElementById("soundBtn").onclick = (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? "SFX: ON" : "SFX: OFF";
+    document.getElementById("startBtn").onclick = () => {
+      gameStarted = true;
+      document.getElementById("startOverlay").classList.add("hidden");
+      sfx(620, 0.14);
     };
-    document.getElementById("restartBtn").onclick = () => location.reload();
+    document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
+    document.getElementById("resetBtn").onclick = () => location.reload();
+    document.getElementById("refBtn").onclick = () => {
+      openModal("Contact & Reference", `
+        <p><strong>Maribel R. Ramosa</strong><br/>Elias Aldana Tabon 2, Las Piñas City<br/>09916701167 • maribelramosa10@gmail.com</p>
+        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>09218889227 • kenneth.abaja08@gmail.com</p>
+      `);
+    };
 
     const bindHold = (id, k) => {
       const el = document.getElementById(id);
       el.onpointerdown = () => keys[k] = true;
       el.onpointerup = el.onpointerleave = () => keys[k] = false;
     };
-    bindHold("leftBtn", "arrowleft");
-    bindHold("rightBtn", "arrowright");
-    document.getElementById("jumpBtn").onpointerdown = jump;
+    bindHold("btnLeft", "arrowleft");
+    bindHold("btnRight", "arrowright");
+    document.getElementById("btnJump").onpointerdown = jump;
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
       if (k === " " || k === "w" || k === "arrowup") {
-        if (modalBg.classList.contains("open")) {
+        if (!gameStarted) {
+          document.getElementById("startBtn").click();
+        } else if (modalBg.classList.contains("open")) {
           modalBg.classList.remove("open");
         } else {
           jump();
@@ -314,110 +334,86 @@
     });
     window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
 
-    function drawPixelCharacter() {
-      const px = player.x - cameraX;
-      const py = player.y;
-      if (player.invuln > 0 && Math.floor(player.invuln / 5) % 2 === 0) return;
-      // Hair / head
-      ctx.fillStyle = "#1f162e";
-      ctx.fillRect(px + 3, py, 24, 14);
-      ctx.fillStyle = "#ffd6a5";
-      ctx.fillRect(px + 6, py + 5, 18, 10);
-      // Blazer
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(px + 4, py + 15, 22, 16);
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(px + 13, py + 15, 4, 10);
-      // Legs (walk cycle)
-      const step = Math.sin(player.anim) * 4;
-      ctx.fillStyle = "#ffd166";
-      ctx.fillRect(px + 6, py + 31 + step * 0.4, 7, 11);
-      ctx.fillRect(px + 17, py + 31 - step * 0.4, 7, 11);
-    }
-
     function update() {
-      if (modalBg.classList.contains("open")) return;
+      if (!gameStarted || modalBg.classList.contains("open")) return;
 
       player.vx = 0;
-      if (keys["arrowleft"] || keys["a"]) { player.vx = -player.speed; player.facing = -1; }
-      if (keys["arrowright"] || keys["d"]) { player.vx = player.speed; player.facing = 1; }
+      if (keys["arrowleft"] || keys["a"]) player.vx = -player.speed;
+      if (keys["arrowright"] || keys["d"]) player.vx = player.speed;
       if (player.vx !== 0) player.anim += 0.28;
 
       player.x = Math.max(0, Math.min(WORLD_W - player.w, player.x + player.vx));
-      player.vy += 0.56;
       const prevBottom = player.y + player.h;
+      const prevTop = player.y;
+      player.vy += 0.56;
       player.y += player.vy;
 
       for (const p of platforms) {
-        if (
-          player.vy >= 0 &&
-          prevBottom <= p.y + 10 &&
-          player.y + player.h >= p.y &&
-          player.x + player.w > p.x &&
-          player.x < p.x + p.w
-        ) {
+        if (player.vy >= 0 && prevBottom <= p.y + 10 && player.y + player.h >= p.y && player.x + player.w > p.x && player.x < p.x + p.w) {
           player.y = p.y - player.h;
           player.vy = 0;
           player.jumps = 0;
         }
       }
 
-      if (player.invuln > 0) player.invuln--;
+      // ? Blocks (head bump unlocks resume section)
+      for (const b of blocks) {
+        const hitX = player.x + player.w > b.x && player.x < b.x + b.size;
+        const hitTop = player.vy < 0 && prevTop >= b.y + b.size - 8 && player.y <= b.y + b.size;
+        if (hitX && hitTop) {
+          player.y = b.y + b.size;
+          player.vy = 1.5;
+          if (!b.hit) {
+            b.hit = true;
+            sfx(780, 0.16);
+            syncHud();
+            openModal(`Unlocked: ${b.title}`, b.html);
+          }
+        }
+      }
 
       // Coins
       for (const c of coins) {
         if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 28) {
           c.taken = true;
-          beep(880, 0.12);
-          updateHUD();
+          sfx(920, 0.1);
+          syncHud();
         }
       }
 
-      // Checkpoints
-      for (const cp of checkpoints) {
-        if (!cp.done && Math.abs((player.x + player.w / 2) - cp.x) < 28 && player.y > 220) {
-          cp.done = true;
-          beep(660, 0.18);
-          updateHUD();
-          showModal(cp.title, cp.html);
-        }
-      }
+      if (player.invuln > 0) player.invuln--;
 
-      // Enemies (stomp or hurt)
+      // Enemies
       for (const e of enemies) {
         if (!e.alive) continue;
         e.x += e.vx;
         if (e.x < e.minX || e.x + e.w > e.maxX) e.vx *= -1;
-
-        const overlap =
-          player.x < e.x + e.w && player.x + player.w > e.x &&
-          player.y < e.y + e.h && player.y + player.h > e.y;
-
+        const overlap = player.x < e.x + e.w && player.x + player.w > e.x && player.y < e.y + e.h && player.y + player.h > e.y;
         if (overlap) {
           if (player.vy > 0 && prevBottom <= e.y + 14) {
             e.alive = false;
             player.vy = -8.5;
-            beep(320, 0.14);
+            sfx(320, 0.14);
           } else if (player.invuln === 0) {
             player.hp = Math.max(1, player.hp - 1);
             player.invuln = 65;
             player.vy = -6;
-            beep(180, 0.2, "sawtooth");
-            updateHUD();
+            sfx(180, 0.2, "sawtooth");
+            syncHud();
           }
         }
       }
 
-      // Castle win
-      if (!castle.won && player.x + player.w > castle.x + 25) {
-        castle.won = true;
-        beep(987, 0.35);
+      // Treasure Chest Win
+      if (!chest.opened && player.x + player.w > chest.x && player.x < chest.x + chest.w && player.y + player.h >= chest.y) {
+        chest.opened = true;
+        sfx(988, 0.35);
         const c = coins.filter(x => x.taken).length;
-        const f = checkpoints.filter(x => x.done).length;
-        showModal("YOU WIN! QUEST COMPLETE", `
-          <p>Nalaro mo ang Pixel Quest Resume ni <strong>Maribel R. Ramosa</strong>!</p>
-          <p><strong>Score:</strong> ${c}/5 Coins • ${f}/5 Checkpoints Unlocked</p>
-          <p><strong>Hire / Interview:</strong> maribelramosa10@gmail.com • 09916701167</p>
+        const q = blocks.filter(x => x.hit).length;
+        openModal("YOU WIN! QUEST COMPLETE", `
+          <p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
+          <p>Progress: <strong>${q}/5 Resume Blocks</strong> • <strong>${c}/5 Coins</strong></p>
+          <p>Email: <strong>maribelramosa10@gmail.com</strong> • Mobile: <strong>09916701167</strong></p>
         `);
       }
 
@@ -425,15 +421,23 @@
     }
 
     function draw() {
-      // Sky & hills
-      ctx.fillStyle = "#5c94fc";
+      ctx.fillStyle = "#4ea8de";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "#8ecae6";
-      for (let i = 0; i < 12; i++) {
-        const hx = i * 320 - (cameraX * 0.35) % 320;
+      // Clouds
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < 10; i++) {
+        const cx = i * 360 - (cameraX * 0.2) % 360;
+        ctx.fillRect(cx + 40, 65, 80, 22);
+        ctx.fillRect(cx + 58, 52, 44, 18);
+      }
+
+      // Hills
+      ctx.fillStyle = "#74c69d";
+      for (let i = 0; i < 10; i++) {
+        const hx = i * 380 - (cameraX * 0.4) % 380;
         ctx.beginPath();
-        ctx.arc(hx + 120, GROUND_Y, 120, Math.PI, 0);
+        ctx.arc(hx + 140, GROUND_Y, 130, Math.PI, 0);
         ctx.fill();
       }
 
@@ -443,26 +447,25 @@
         if (p.y === GROUND_Y) {
           ctx.fillStyle = "#6b4423";
           ctx.fillRect(px, p.y, p.w, p.h);
-          ctx.fillStyle = "#38b000";
+          ctx.fillStyle = "#2d936c";
           ctx.fillRect(px, p.y, p.w, 16);
         } else {
           ctx.fillStyle = "#bc6c25";
           ctx.fillRect(px, p.y, p.w, p.h);
-          ctx.fillStyle = "#dda15e";
-          ctx.fillRect(px, p.y, p.w, 6);
         }
       }
 
-      // Checkpoints
-      for (const cp of checkpoints) {
-        const cx = cp.x - cameraX;
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillRect(cx, GROUND_Y - 78, 6, 78);
-        ctx.fillStyle = cp.done ? "#06d6a0" : "#ef476f";
-        ctx.fillRect(cx + 6, GROUND_Y - 78, 34, 22);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 11px Courier New";
-        ctx.fillText(cp.label, cx - 22, GROUND_Y - 86);
+      // ? Blocks
+      for (const b of blocks) {
+        const bx = b.x - cameraX;
+        ctx.fillStyle = b.hit ? "#6c757d" : "#ffd166";
+        ctx.fillRect(bx, b.y, b.size, b.size);
+        ctx.strokeStyle = "#1d2d44";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(bx, b.y, b.size, b.size);
+        ctx.fillStyle = "#1d2d44";
+        ctx.font = "bold 20px Courier New";
+        ctx.fillText(b.hit ? "✓" : "?", bx + 12, b.y + 25);
       }
 
       // Coins
@@ -470,7 +473,7 @@
         if (c.taken) continue;
         ctx.fillStyle = "#ffd166";
         ctx.beginPath();
-        ctx.arc(c.x - cameraX, c.y, c.r, 0, Math.PI * 2);
+        ctx.arc(c.x - cameraX, c.y, 11, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#b5651d";
         ctx.lineWidth = 3;
@@ -480,21 +483,36 @@
       // Enemies
       for (const e of enemies) {
         if (!e.alive) continue;
-        ctx.fillStyle = "#9b2226";
+        ctx.fillStyle = "#d90429";
         ctx.fillRect(e.x - cameraX, e.y, e.w, e.h);
         ctx.fillStyle = "#fff";
         ctx.fillRect(e.x - cameraX + 6, e.y + 8, 6, 6);
         ctx.fillRect(e.x - cameraX + 20, e.y + 8, 6, 6);
       }
 
-      // Castle
-      const csx = castle.x - cameraX;
-      ctx.fillStyle = "#adb5bd";
-      ctx.fillRect(csx, castle.y, castle.w, castle.h);
-      ctx.fillStyle = "#d90429";
-      ctx.fillRect(csx + 42, castle.y + 52, 26, 68);
+      // Chest
+      const chx = chest.x - cameraX;
+      ctx.fillStyle = chest.opened ? "#52b788" : "#9c6644";
+      ctx.fillRect(chx, chest.y, chest.w, chest.h);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(chx + 26, chest.y + 18, 16, 16);
 
-      drawPixelCharacter();
+      // Player
+      const px = player.x - cameraX;
+      if (player.invuln === 0 || Math.floor(player.invuln / 5) % 2 === 0) {
+        ctx.fillStyle = "#1b1426";
+        ctx.fillRect(px + 3, player.y, 24, 14);
+        ctx.fillStyle = "#ffd6a5";
+        ctx.fillRect(px + 6, player.y + 5, 18, 10);
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(px + 4, player.y + 15, 22, 16);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(px + 13, player.y + 15, 4, 10);
+        const step = Math.sin(player.anim) * 4;
+        ctx.fillStyle = "#ffd166";
+        ctx.fillRect(px + 6, player.y + 31 + step * 0.4, 7, 11);
+        ctx.fillRect(px + 17, player.y + 31 - step * 0.4, 7, 11);
+      }
     }
 
     function loop() {
@@ -503,7 +521,7 @@
       requestAnimationFrame(loop);
     }
 
-    updateHUD();
+    syncHud();
     loop();
   </script>
 </body>
