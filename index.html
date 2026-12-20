@@ -3,37 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Cozy RPG Resume</title>
+  <title>Maribel's Pixel Quest Resume</title>
   <style>
-    :root {
-      --bg: #0f0d1d;
-      --frame: #f6e7c1;
-      --panel: #1d1934;
-      --panel2: #2b244d;
-      --gold: #ffd166;
-      --mint: #4ade80;
-      --ink: #f8fafc;
-    }
     * { box-sizing: border-box; image-rendering: pixelated; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, #2a214a 0%, var(--bg) 65%);
-      color: var(--ink);
+      background: #10162b;
+      color: #f8fafc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px;
+      min-height: 100vh;
+      padding: 12px;
       gap: 10px;
     }
     .hud {
       width: 100%;
       max-width: 980px;
-      background: var(--panel);
-      border: 4px solid var(--frame);
-      box-shadow: 0 6px 0 #07060d;
+      background: #1c2541;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 6px 0 #070a14;
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
@@ -41,68 +31,67 @@
       align-items: center;
       gap: 10px;
     }
-    .title { font-size: 16px; font-weight: bold; color: var(--gold); }
-    .sub { font-size: 12px; color: #cbd5e1; }
-    .stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
-    .pill {
-      background: var(--bg);
-      border: 2px solid var(--mint);
-      padding: 5px 10px;
-    }
-    .btn {
-      background: var(--gold);
-      color: var(--bg);
-      border: 3px solid var(--frame);
-      padding: 6px 12px;
-      font-family: inherit;
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #ffd166;
+      background: #0b132b;
+      display: grid;
+      place-items: center;
       font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #07060d;
+      color: #ffd166;
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .btn:active { transform: translateY(2px); }
-    .viewport {
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .name { font-size: 16px; font-weight: bold; color: #ffd166; }
+    .role { font-size: 11px; color: #cbd5e1; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .pill { background: #0b132b; border: 2px solid #06d6a0; padding: 5px 9px; }
+    .pill.hp { border-color: #fb7185; color: #fda4af; }
+    .stage {
       position: relative;
       width: 100%;
       max-width: 980px;
-      border: 4px solid var(--frame);
-      box-shadow: 0 12px 0 #07060d;
-      background: #17252a;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 10px 0 #070a14;
+      background: #4ea8de;
       overflow: hidden;
     }
-    canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-    .dialogue {
+    canvas { display: block; width: 100%; height: auto; }
+    .start-overlay {
       position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-      background: rgba(20, 16, 36, 0.96);
-      border: 4px solid var(--frame);
-      box-shadow: 0 6px 0 #000;
-      padding: 14px 18px;
-      display: none;
-      z-index: 20;
-    }
-    .dialogue.open { display: block; }
-    .dialogue-head {
+      inset: 0;
+      background: rgba(11, 19, 43, 0.88);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 8px;
-      color: var(--gold);
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+      z-index: 15;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-overlay h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 38px);
+      color: #ffd166;
+      text-shadow: 0 4px 0 #000;
+    }
+    .btn {
+      background: #ffd166;
+      color: #0b132b;
+      border: 3px solid #f4e8c1;
+      padding: 8px 16px;
+      font-family: inherit;
       font-weight: bold;
-      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #070a14;
     }
-    .dialogue-body { font-size: 13px; line-height: 1.55; color: #f1f5f9; }
-    .dialogue-body ul { margin: 6px 0 0; padding-left: 18px; }
-    .dialogue-body li { margin-bottom: 4px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag {
-      background: var(--panel2);
-      border: 2px solid var(--gold);
-      padding: 2px 8px;
-      font-size: 11px;
-    }
-    .controls {
+    .btn:active { transform: translateY(2px); }
+    .footer-bar {
       width: 100%;
       max-width: 980px;
       display: flex;
@@ -112,317 +101,432 @@
       gap: 8px;
       font-size: 12px;
     }
-    .dpad { display: none; gap: 8px; align-items: center; }
-    @media (max-width: 780px) { .dpad { display: flex; } }
+    .touch {
+      display: none;
+      width: 100%;
+      max-width: 980px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (max-width: 780px) { .touch { display: flex; } }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      background: #1c2541;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 10px 0 #000;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .modal h2 { margin: 0 0 10px; color: #ffd166; }
+    .modal ul { margin: 8px 0 14px; padding-left: 18px; }
+    .modal li { margin-bottom: 6px; }
+    .tag {
+      display: inline-block;
+      background: #0b132b;
+      border: 2px solid #ffd166;
+      padding: 3px 8px;
+      margin: 3px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="hud">
-    <div>
-      <div class="title">MARIBEL'S VILLAGE RESUME RPG</div>
-      <div class="sub">BS Computer Engineering • PUP Parañaque • Walk to houses/NPC or press E / Click</div>
-    </div>
-    <div class="stats">
-      <div class="pill" id="visitedPill">DISCOVERED: 0 / 6</div>
-      <button class="btn" id="interactBtn">INTERACT [E]</button>
-      <button class="btn" id="resetBtn">RESET</button>
-    </div>
-  </div>
-
-  <div class="viewport">
-    <canvas id="game" width="980" height="540"></canvas>
-    <div class="dialogue" id="dialogue">
-      <div class="dialogue-head">
-        <span id="dlgTitle">NPC</span>
-        <button class="btn" id="dlgClose" style="padding:3px 10px;font-size:11px;">CLOSE [ESC]</button>
+    <div class="profile">
+      <div class="avatar" id="avatarBox">MR</div>
+      <div>
+        <div class="name">Maribel R. Ramosa</div>
+        <div class="role">BS Computer Engineering • PUP Parañaque • Las Piñas City</div>
       </div>
-      <div class="dialogue-body" id="dlgBody"></div>
+    </div>
+    <div class="pills">
+      <div class="pill hp" id="hpHud">HP: ♥♥♥</div>
+      <div class="pill" id="coinHud">COINS: 0/5</div>
+      <div class="pill" id="questHud">BLOCKS: 0/5</div>
+      <button class="btn" id="refBtn">CONTACT &amp; REF</button>
+      <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
-  <div class="controls">
-    <div>Move: WASD / Arrows • Interact: E / Space / Click building</div>
-    <div class="dpad">
-      <button class="btn" id="mUp">▲</button>
-      <button class="btn" id="mLeft">◀</button>
-      <button class="btn" id="mDown">▼</button>
-      <button class="btn" id="mRight">▶</button>
+  <div class="stage">
+    <div class="start-overlay" id="startOverlay">
+      <div>PIXEL QUEST RESUME EDITION</div>
+      <h1>MARIBEL'S PIXEL QUEST</h1>
+      <p style="max-width:520px; font-size:13px; color:#e2e8f0; margin:0;">
+        Tumalon para i-bump ang 5 ? blocks, mangolekta ng coins, at buksan ang Treasure Chest sa dulo!
+      </p>
+      <button class="btn" id="startBtn">▶ START GAME</button>
     </div>
+    <canvas id="game" width="980" height="460"></canvas>
+  </div>
+
+  <div class="footer-bar">
+    <div>Controls: A/D or ←/→ Move • W/↑/Space Jump (Double Jump)</div>
     <div>09916701167 • maribelramosa10@gmail.com</div>
   </div>
 
+  <div class="touch">
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="btnLeft">◀</button>
+      <button class="btn" id="btnRight">▶</button>
+    </div>
+    <button class="btn" id="btnJump">JUMP ▲</button>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2 id="modalTitle">Quest</h2>
+      <div id="modalBody"></div>
+      <div style="text-align:right; margin-top:14px;">
+        <button class="btn" id="closeModal">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const PHOTO_URL = "";
+
+    const avatarBox = document.getElementById("avatarBox");
+    if (PHOTO_URL) {
+      avatarBox.innerHTML = `<img src="${PHOTO_URL}" alt="Maribel R. Ramosa" />`;
+    }
+
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const player = { x: 480, y: 295, w: 28, h: 34, speed: 3.3, dir: "down", step: 0 };
-    const keys = {};
+    const WORLD_W = 3050;
+    const GROUND_Y = 390;
+    let cameraX = 0;
+    let gameStarted = false;
+    let gameOver = false;
+    let onModalClose = null;
 
-    const buildings = [
-      {
-        id: "objective", name: "HOME COTTAGE", x: 110, y: 80, w: 185, h: 110, roof: "#b56576", doorX: 192, doorY: 162,
-        title: "Maribel R. Ramosa — Career Objective",
-        html: `<p><strong>Location:</strong> Elias Aldana Tabon 2, Las Piñas City</p>
-               <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>`
-      },
-      {
-        id: "education", name: "PUP ACADEMY", x: 398, y: 70, w: 195, h: 115, roof: "#457b9d", doorX: 484, doorY: 157,
-        title: "Education Guild",
-        html: `<ul>
-          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
-          <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
-        </ul>`
-      },
-      {
-        id: "ojt", name: "LOGISTICS GUILD", x: 690, y: 80, w: 185, h: 110, roof: "#e09f3e", doorX: 772, doorY: 162,
-        title: "Work Experience — OJT",
-        html: `<p><strong>IT Intern (On-the-Job Trainee)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p>
-               <ul>
-                 <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
-                 <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
-               </ul>`
-      },
-      {
-        id: "projects", name: "LAB WORKSHOP", x: 135, y: 345, w: 235, h: 115, roof: "#6a4c93", doorX: 242, doorY: 432,
-        title: "Academic Projects (Hardware & Software)",
-        html: `<ul>
-          <li><strong>Fire Detector & Alarm System</strong> (Arduino) — hardware assembly, circuit integration, testing.</li>
-          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics) — construction & output verification.</li>
-          <li><strong>Numerical Methods Final Project</strong> (Software) — coding, testing & validation.</li>
-          <li><strong>Operating System Final Project</strong> (Software) — algorithm simulation & documentation.</li>
-        </ul>`
-      },
-      {
-        id: "skills", name: "SKILL SHRINE", x: 615, y: 345, w: 235, h: 115, roof: "#2a9d8f", doorX: 722, doorY: 432,
-        title: "Key Competencies",
-        html: `<div class="tags">
-          <span class="tag">Communication Skills</span><span class="tag">Teamwork & Collaboration</span>
-          <span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span>
-          <span class="tag">Adaptability</span><span class="tag">Time Management</span>
-          <span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span>
-          <span class="tag">Willingness to Learn</span>
-        </div>`
-      }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function sfx(freq, dur = 0.09, type = "square") {
+      if (!actx) actx = new AudioCtx();
+      const o = actx.createOscillator();
+      const g = actx.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + dur);
+    }
+
+    const player = {
+      x: 70, y: GROUND_Y - 42, w: 30, h: 42,
+      vx: 0, vy: 0, speed: 4.4, jumpPower: -12.3,
+      jumps: 0, hp: 3, invuln: 0, anim: 0
+    };
+
+    const platforms = [
+      { x: 0, y: GROUND_Y, w: WORLD_W, h: 70 },
+      { x: 310, y: 310, w: 150, h: 22 },
+      { x: 760, y: 275, w: 170, h: 22 },
+      { x: 1260, y: 300, w: 170, h: 22 },
+      { x: 1760, y: 265, w: 190, h: 22 },
+      { x: 2290, y: 295, w: 170, h: 22 }
     ];
 
-    const npc = {
-      id: "mentor", name: "PROF. ABAJA", x: 490, y: 405, r: 16,
-      title: "Character Reference — Kenneth E. Abaja",
-      html: `<p><strong>College Instructor</strong></p>
-             <p>Phone: <strong>09218889227</strong><br/>Email: <strong>kenneth.abaja08@gmail.com</strong></p>
-             <p>Direct Contact for Maribel: <strong>09916701167</strong> • <strong>maribelramosa10@gmail.com</strong></p>`
-    };
+    const blocks = [
+      { x: 365, y: 215, size: 36, hit: false, title: "Career Objective", html: `<p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>` },
+      { x: 825, y: 180, size: 36, hit: false, title: "Education", html: `<ul><li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li><li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li></ul>` },
+      { x: 1325, y: 205, size: 36, hit: false, title: "Work Experience (OJT)", html: `<p><strong>IT Intern</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p><ul><li>Performed data encoding and data entry tasks to maintain accurate records.</li><li>Provided basic technical assistance with computer hardware and software-related tasks.</li></ul>` },
+      { x: 1835, y: 170, size: 36, hit: false, title: "Academic Projects", html: `<ul><li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware) — assembly, circuit integration, testing.</li><li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware) — construction &amp; output verification.</li><li><strong>Numerical Methods Final Project</strong> (Software/Coding) — coding, testing &amp; validation.</li><li><strong>Operating System Final Project</strong> (Software/Coding) — algorithm simulation &amp; documentation.</li></ul>` },
+      { x: 2355, y: 200, size: 36, hit: false, title: "Key Competencies", html: `<div><span class="tag">Communication Skills</span><span class="tag">Teamwork &amp; Collaboration</span><span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Time Management</span><span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span><span class="tag">Willingness to Learn</span></div>` }
+    ];
 
-    const visited = new Set();
-    const fireflies = Array.from({ length: 28 }, (_, i) => ({
-      x: (i * 97) % canvas.width,
-      y: (i * 61) % canvas.height,
-      phase: i * 0.7
-    }));
+    const coins = [
+      { x: 250, y: 345, taken: false },
+      { x: 700, y: 345, taken: false },
+      { x: 1200, y: 345, taken: false },
+      { x: 1700, y: 345, taken: false },
+      { x: 2550, y: 345, taken: false }
+    ];
 
-    const dlg = document.getElementById("dialogue");
-    const dlgTitle = document.getElementById("dlgTitle");
-    const dlgBody = document.getElementById("dlgBody");
+    const enemies = [
+      { x: 540, y: GROUND_Y - 28, w: 32, h: 28, minX: 480, maxX: 690, vx: 1.5, alive: true },
+      { x: 1510, y: GROUND_Y - 28, w: 32, h: 28, minX: 1450, maxX: 1680, vx: 1.8, alive: true },
+      { x: 2050, y: GROUND_Y - 28, w: 32, h: 28, minX: 1980, maxX: 2230, vx: 2.0, alive: true }
+    ];
 
-    function updateHud() {
-      document.getElementById("visitedPill").textContent =
-        `DISCOVERED: ${visited.size} / 6` + (visited.size === 6 ? " ★ COMPLETE!" : "");
+    const chest = { x: 2830, y: GROUND_Y - 56, w: 68, h: 56, opened: false };
+    const keys = {};
+
+    const modalBg = document.getElementById("modalBg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    function openModal(title, html, cb = null) {
+      keys["arrowleft"] = keys["arrowright"] = keys["a"] = keys["d"] = false;
+      player.vx = 0;
+      onModalClose = cb;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalBg.classList.add("open");
     }
 
-    function openStation(station) {
-      visited.add(station.id);
-      updateHud();
-      dlgTitle.textContent = station.title;
-      dlgBody.innerHTML = station.html;
-      dlg.classList.add("open");
+    function syncHud() {
+      const c = coins.filter(x => x.taken).length;
+      const q = blocks.filter(x => x.hit).length;
+      document.getElementById("hpHud").textContent = "HP: " + "♥".repeat(Math.max(0, player.hp)) + "♡".repeat(Math.max(0, 3 - player.hp));
+      document.getElementById("coinHud").textContent = `COINS: ${c}/5`;
+      document.getElementById("questHud").textContent = `BLOCKS: ${q}/5`;
     }
 
-    function nearestStation() {
-      const px = player.x + player.w / 2;
-      const py = player.y + player.h / 2;
-      if (Math.hypot(px - npc.x, py - npc.y) < 62) return npc;
-      for (const b of buildings) {
-        if (Math.hypot(px - b.doorX, py - (b.doorY + 14)) < 70) return b;
+    function jump() {
+      if (!gameStarted || gameOver || modalBg.classList.contains("open")) return;
+      if (player.jumps < 2) {
+        player.vy = player.jumpPower;
+        player.jumps++;
+        sfx(player.jumps === 1 ? 480 : 700, 0.09);
       }
-      return null;
     }
 
-    document.getElementById("interactBtn").onclick = () => {
-      const st = nearestStation();
-      if (st) openStation(st);
-      else {
-        dlgTitle.textContent = "Village Tip";
-        dlgBody.innerHTML = "<p>Lakad ka malapit sa pinto ng bahay o kay <strong>Prof. Abaja</strong>, tapos pindutin ang <strong>E</strong> (o i-click ang building).</p>";
-        dlg.classList.add("open");
+    document.getElementById("startBtn").onclick = () => {
+      gameStarted = true;
+      document.getElementById("startOverlay").classList.add("hidden");
+      sfx(620, 0.14);
+    };
+    document.getElementById("closeModal").onclick = () => {
+      modalBg.classList.remove("open");
+      if (onModalClose) {
+        const fn = onModalClose;
+        onModalClose = null;
+        fn();
       }
     };
-    document.getElementById("dlgClose").onclick = () => dlg.classList.remove("open");
-    document.getElementById("resetBtn").onclick = () => {
-      visited.clear();
-      player.x = 480;
-      player.y = 295;
-      dlg.classList.remove("open");
-      updateHud();
+    document.getElementById("resetBtn").onclick = () => location.reload();
+    document.getElementById("refBtn").onclick = () => {
+      openModal("Contact & Reference", `
+        <p><strong>Maribel R. Ramosa</strong><br/>Elias Aldana Tabon 2, Las Piñas City<br/>09916701167 • maribelramosa10@gmail.com</p>
+        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>09218889227 • kenneth.abaja08@gmail.com</p>
+      `);
     };
 
-    const bindBtn = (id, k) => {
+    const bindHold = (id, k) => {
       const el = document.getElementById(id);
       el.onpointerdown = () => keys[k] = true;
       el.onpointerup = el.onpointerleave = () => keys[k] = false;
     };
-    bindBtn("mUp", "arrowup");
-    bindBtn("mDown", "arrowdown");
-    bindBtn("mLeft", "arrowleft");
-    bindBtn("mRight", "arrowright");
+    bindHold("btnLeft", "arrowleft");
+    bindHold("btnRight", "arrowright");
+    document.getElementById("btnJump").onpointerdown = jump;
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === "escape") dlg.classList.remove("open");
-      if ((k === "e" || k === " ") && !dlg.classList.contains("open")) {
-        const st = nearestStation();
-        if (st) openStation(st);
+      if (k === " " || k === "w" || k === "arrowup") {
+        if (!gameStarted) {
+          document.getElementById("startBtn").click();
+        } else if (modalBg.classList.contains("open")) {
+          document.getElementById("closeModal").click();
+        } else {
+          jump();
+        }
       }
     });
     window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
 
-    canvas.addEventListener("click", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      if (Math.hypot(mx - npc.x, my - npc.y) < 36) {
-        player.x = npc.x - 14;
-        player.y = npc.y - 46;
-        openStation(npc);
-        return;
-      }
-      for (const b of buildings) {
-        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
-          player.x = b.doorX - 14;
-          player.y = b.doorY + 8;
-          openStation(b);
-          return;
-        }
-      }
-    });
-
     function update() {
-      if (dlg.classList.contains("open")) return;
-      let moving = false;
-      if (keys["arrowleft"] || keys["a"]) { player.x -= player.speed; player.dir = "left"; moving = true; }
-      if (keys["arrowright"] || keys["d"]) { player.x += player.speed; player.dir = "right"; moving = true; }
-      if (keys["arrowup"] || keys["w"]) { player.y -= player.speed; player.dir = "up"; moving = true; }
-      if (keys["arrowdown"] || keys["s"]) { player.y += player.speed; player.dir = "down"; moving = true; }
-      if (moving) player.step += 0.22;
-      player.x = Math.max(16, Math.min(canvas.width - player.w - 16, player.x));
-      player.y = Math.max(185, Math.min(canvas.height - player.h - 16, player.y));
-    }
+      if (!gameStarted || gameOver || modalBg.classList.contains("open")) return;
 
-    function drawTree(x, y) {
-      ctx.fillStyle = "#5c3a21";
-      ctx.fillRect(x - 6, y + 18, 12, 22);
-      ctx.fillStyle = "#1b4332";
-      ctx.beginPath();
-      ctx.arc(x, y + 10, 24, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#2d6a4f";
-      ctx.beginPath();
-      ctx.arc(x - 4, y + 5, 16, 0, Math.PI * 2);
-      ctx.fill();
-    }
+      player.vx = 0;
+      if (keys["arrowleft"] || keys["a"]) player.vx = -player.speed;
+      if (keys["arrowright"] || keys["d"]) player.vx = player.speed;
+      if (player.vx !== 0) player.anim += 0.28;
 
-    function draw(t) {
-      // Cozy RPG grass tiles
-      ctx.fillStyle = "#243b2c";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#2b4735";
-      for (let gx = 0; gx < canvas.width; gx += 40) {
-        for (let gy = 0; gy < canvas.height; gy += 40) {
-          if ((gx + gy) % 80 === 0) ctx.fillRect(gx, gy, 40, 40);
+      player.x = Math.max(0, Math.min(WORLD_W - player.w, player.x + player.vx));
+      const prevBottom = player.y + player.h;
+      const prevTop = player.y;
+      player.vy += 0.56;
+      player.y += player.vy;
+
+      for (const p of platforms) {
+        if (player.vy >= 0 && prevBottom <= p.y + 10 && player.y + player.h >= p.y && player.x + player.w > p.x && player.x < p.x + p.w) {
+          player.y = p.y - player.h;
+          player.vy = 0;
+          player.jumps = 0;
         }
       }
 
-      // Dirt village paths
-      ctx.fillStyle = "#8d6e63";
-      ctx.fillRect(190, 185, 595, 34);
-      ctx.fillRect(475, 185, 34, 260);
-      ctx.fillRect(235, 420, 500, 34);
-
-      // Trees
-      [[55, 120], [345, 115], [640, 120], [925, 130], [65, 390], [910, 395]].forEach(([x, y]) => drawTree(x, y));
-
-      // Buildings
-      for (const b of buildings) {
-        const done = visited.has(b.id);
-        ctx.fillStyle = "#00000055";
-        ctx.fillRect(b.x + 6, b.y + 8, b.w, b.h);
-        ctx.fillStyle = "#e9d8a6";
-        ctx.fillRect(b.x, b.y + 34, b.w, b.h - 34);
-        ctx.fillStyle = b.roof;
-        ctx.fillRect(b.x - 6, b.y, b.w + 12, 38);
-        // Door
-        ctx.fillStyle = "#4a2c18";
-        ctx.fillRect(b.doorX - 14, b.doorY, 28, 30);
-        // Warm window glow
-        ctx.fillStyle = done ? "#4ade80" : "#ffd166";
-        ctx.fillRect(b.x + 18, b.y + 52, 24, 20);
-        ctx.fillRect(b.x + b.w - 42, b.y + 52, 24, 20);
-        // Label
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 12px Courier New";
-        ctx.fillText((done ? "✓ " : "") + b.name, b.x + 10, b.y - 10);
+      for (const b of blocks) {
+        const hitX = player.x + player.w > b.x && player.x < b.x + b.size;
+        const hitTop = player.vy < 0 && prevTop >= b.y + b.size - 10 && player.y <= b.y + b.size;
+        if (hitX && hitTop) {
+          player.y = b.y + b.size;
+          player.vy = 1.5;
+          if (!b.hit) {
+            b.hit = true;
+            sfx(780, 0.16);
+            syncHud();
+            openModal(`Unlocked: ${b.title}`, b.html);
+          }
+        }
       }
 
-      // NPC
-      ctx.fillStyle = "#ffd166";
-      ctx.beginPath();
-      ctx.arc(npc.x, npc.y, npc.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#111827";
-      ctx.font = "bold 11px Courier New";
-      ctx.fillText("NPC", npc.x - 11, npc.y + 4);
-      ctx.fillStyle = "#f8fafc";
-      ctx.fillText(visited.has("mentor") ? "✓ PROF. ABAJA" : "PROF. ABAJA", npc.x - 38, npc.y - 24);
-
-      // Fireflies
-      for (const f of fireflies) {
-        const alpha = 0.25 + 0.55 * Math.sin(t * 0.003 + f.phase);
-        ctx.fillStyle = `rgba(255, 230, 128, ${alpha.toFixed(2)})`;
-        ctx.fillRect(f.x, f.y + Math.sin(t * 0.002 + f.phase) * 6, 4, 4);
+      for (const c of coins) {
+        if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 28) {
+          c.taken = true;
+          sfx(920, 0.1);
+          syncHud();
+        }
       }
 
-      // Player
-      const bob = Math.sin(player.step) * 2.5;
-      ctx.fillStyle = "#1b1426";
-      ctx.fillRect(player.x + 3, player.y + bob, 22, 12);
-      ctx.fillStyle = "#ffd6a5";
-      ctx.fillRect(player.x + 6, player.y + 5 + bob, 16, 8);
-      ctx.fillStyle = "#ffd166";
-      ctx.fillRect(player.x + 4, player.y + 14 + bob, 20, 12);
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(player.x + 6, player.y + 26, 6, 8);
-      ctx.fillRect(player.x + 16, player.y + 26, 6, 8);
+      if (player.invuln > 0) player.invuln--;
 
-      // Prompt if near station
-      const near = nearestStation();
-      if (near && !dlg.classList.contains("open")) {
-        ctx.fillStyle = "#0f0d1d";
-        ctx.fillRect(player.x - 24, player.y - 24, 76, 18);
-        ctx.strokeStyle = "#ffd166";
-        ctx.strokeRect(player.x - 24, player.y - 24, 76, 18);
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        e.x += e.vx;
+        if (e.x < e.minX || e.x + e.w > e.maxX) e.vx *= -1;
+        const overlap = player.x < e.x + e.w && player.x + player.w > e.x && player.y < e.y + e.h && player.y + player.h > e.y;
+        if (overlap) {
+          if (player.vy > 0 && prevBottom <= e.y + 14) {
+            e.alive = false;
+            player.vy = -8.5;
+            sfx(320, 0.14);
+          } else if (player.invuln === 0) {
+            player.hp -= 1;
+            player.invuln = 65;
+            player.vy = -6;
+            sfx(180, 0.2, "sawtooth");
+            syncHud();
+            if (player.hp <= 0) {
+              player.hp = 0;
+              gameOver = true;
+              syncHud();
+              openModal("GAME OVER", "<p>Naubos ang 3 HP mo. I-click ang Continue para mag-restart.</p>", () => location.reload());
+              return;
+            }
+          }
+        }
+      }
+
+      if (!chest.opened && player.x + player.w > chest.x && player.x < chest.x + chest.w && player.y + player.h >= chest.y) {
+        chest.opened = true;
+        sfx(988, 0.35);
+        const c = coins.filter(x => x.taken).length;
+        const q = blocks.filter(x => x.hit).length;
+        openModal("YOU WIN! QUEST COMPLETE", `
+          <p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
+          <p>Progress: <strong>${q}/5 Resume Blocks</strong> • <strong>${c}/5 Coins</strong></p>
+          <p>Email: <strong>maribelramosa10@gmail.com</strong> • Mobile: <strong>09916701167</strong></p>
+        `);
+      }
+
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.35));
+    }
+
+    function draw() {
+      ctx.fillStyle = "#4ea8de";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < 10; i++) {
+        const cx = i * 360 - (cameraX * 0.2) % 360;
+        ctx.fillRect(cx + 40, 65, 80, 22);
+        ctx.fillRect(cx + 58, 52, 44, 18);
+      }
+
+      ctx.fillStyle = "#74c69d";
+      for (let i = 0; i < 10; i++) {
+        const hx = i * 380 - (cameraX * 0.4) % 380;
+        ctx.beginPath();
+        ctx.arc(hx + 140, GROUND_Y, 130, Math.PI, 0);
+        ctx.fill();
+      }
+
+      for (const p of platforms) {
+        const px = p.x - cameraX;
+        if (p.y === GROUND_Y) {
+          ctx.fillStyle = "#6b4423";
+          ctx.fillRect(px, p.y, p.w, p.h);
+          ctx.fillStyle = "#2d936c";
+          ctx.fillRect(px, p.y, p.w, 16);
+        } else {
+          ctx.fillStyle = "#bc6c25";
+          ctx.fillRect(px, p.y, p.w, p.h);
+        }
+      }
+
+      for (const b of blocks) {
+        const bx = b.x - cameraX;
+        ctx.fillStyle = b.hit ? "#6c757d" : "#ffd166";
+        ctx.fillRect(bx, b.y, b.size, b.size);
+        ctx.strokeStyle = "#1d2d44";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(bx, b.y, b.size, b.size);
+        ctx.fillStyle = "#1d2d44";
+        ctx.font = "bold 20px Courier New";
+        ctx.fillText(b.hit ? "✓" : "?", bx + 12, b.y + 25);
+      }
+
+      for (const c of coins) {
+        if (c.taken) continue;
         ctx.fillStyle = "#ffd166";
-        ctx.font = "bold 11px Courier New";
-        ctx.fillText("[E] OPEN", player.x - 16, player.y - 11);
+        ctx.beginPath();
+        ctx.arc(c.x - cameraX, c.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#b5651d";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        ctx.fillStyle = "#d90429";
+        ctx.fillRect(e.x - cameraX, e.y, e.w, e.h);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(e.x - cameraX + 6, e.y + 8, 6, 6);
+        ctx.fillRect(e.x - cameraX + 20, e.y + 8, 6, 6);
+      }
+
+      const chx = chest.x - cameraX;
+      ctx.fillStyle = chest.opened ? "#52b788" : "#9c6644";
+      ctx.fillRect(chx, chest.y, chest.w, chest.h);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(chx + 26, chest.y + 18, 16, 16);
+
+      const px = player.x - cameraX;
+      if (player.invuln === 0 || Math.floor(player.invuln / 5) % 2 === 0) {
+        ctx.fillStyle = "#1b1426";
+        ctx.fillRect(px + 3, player.y, 24, 14);
+        ctx.fillStyle = "#ffd6a5";
+        ctx.fillRect(px + 6, player.y + 5, 18, 10);
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(px + 4, player.y + 15, 22, 16);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(px + 13, player.y + 15, 4, 10);
+        const step = Math.sin(player.anim) * 4;
+        ctx.fillStyle = "#ffd166";
+        ctx.fillRect(px + 6, player.y + 31 + step * 0.4, 7, 11);
+        ctx.fillRect(px + 17, player.y + 31 - step * 0.4, 7, 11);
       }
     }
 
-    function loop(t = 0) {
+    function loop() {
       update();
-      draw(t);
+      draw();
       requestAnimationFrame(loop);
     }
 
-    updateHud();
+    syncHud();
     loop();
   </script>
 </body>
