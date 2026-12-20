@@ -3,67 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Pixel Quest Resume</title>
+  <title>Maribel's Joyful Pixel Quest Resume</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     body {
       margin: 0;
-      background: #10162b;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #1b2845 0%, #0d1326 100%);
       color: #f8fafc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
       padding: 12px;
       gap: 10px;
     }
     .hud {
       width: 100%;
-      max-width: 980px;
-      background: #1c2541;
-      border: 4px solid #f4e8c1;
-      box-shadow: 0 6px 0 #070a14;
+      max-width: 1020px;
+      background: #233152;
+      border: 4px solid #f4d35e;
+      box-shadow: 0 6px 0 #090d1a;
       padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
       align-items: center;
-      gap: 10px;
     }
+    @media (max-width: 820px) { .hud { grid-template-columns: 1fr; } }
     .profile { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border: 3px solid #ffd166;
-      background: #0b132b;
+    .avatar-frame {
+      width: 56px;
+      height: 56px;
+      border: 3px solid #f4d35e;
+      background: #8ecae6;
       display: grid;
       place-items: center;
-      font-weight: bold;
-      color: #ffd166;
       overflow: hidden;
       flex-shrink: 0;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .name { font-size: 16px; font-weight: bold; color: #ffd166; }
-    .role { font-size: 11px; color: #cbd5e1; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
-    .pill { background: #0b132b; border: 2px solid #06d6a0; padding: 5px 9px; }
-    .pill.hp { border-color: #fb7185; color: #fda4af; }
+    .name { font-size: 15px; font-weight: bold; color: #ffe66d; }
+    .meta { font-size: 11px; color: #e2e8f0; line-height: 1.4; }
+    .hp-hearts { color: #ff595e; letter-spacing: 2px; }
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      justify-content: center;
+    }
+    .stat-item {
+      background: #141d33;
+      border: 2px solid #6ba4d9;
+      padding: 4px 9px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: #ffd166;
+      color: #141d33;
+      border: 3px solid #fff3b0;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #090d1a;
+    }
+    .btn:active { transform: translateY(2px); }
     .stage {
       position: relative;
       width: 100%;
-      max-width: 980px;
-      border: 4px solid #f4e8c1;
-      box-shadow: 0 10px 0 #070a14;
-      background: #4ea8de;
+      max-width: 1020px;
+      border: 4px solid #f4d35e;
+      box-shadow: 0 12px 0 #090d1a;
       overflow: hidden;
+      background: #67b7f7;
     }
     canvas { display: block; width: 100%; height: auto; }
-    .start-overlay {
+    .start-screen {
       position: absolute;
       inset: 0;
-      background: rgba(11, 19, 43, 0.88);
+      background: rgba(16, 26, 54, 0.88);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -73,38 +92,27 @@
       gap: 12px;
       z-index: 15;
     }
-    .start-overlay.hidden { display: none; }
-    .start-overlay h1 {
+    .start-screen.hidden { display: none; }
+    .start-screen h1 {
       margin: 0;
       font-size: clamp(24px, 4vw, 38px);
       color: #ffd166;
-      text-shadow: 0 4px 0 #000;
+      text-shadow: 0 4px 0 #090d1a;
     }
-    .btn {
-      background: #ffd166;
-      color: #0b132b;
-      border: 3px solid #f4e8c1;
-      padding: 8px 16px;
-      font-family: inherit;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #070a14;
-    }
-    .btn:active { transform: translateY(2px); }
     .footer-bar {
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
       font-size: 12px;
+      color: #e2e8f0;
     }
     .touch {
       display: none;
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       justify-content: space-between;
       gap: 10px;
     }
@@ -112,7 +120,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.84);
+      background: rgba(7, 11, 24, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -122,10 +130,10 @@
     .modal-bg.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 600px;
-      background: #1c2541;
-      border: 4px solid #f4e8c1;
-      box-shadow: 0 10px 0 #000;
+      max-width: 610px;
+      background: #1d2b4f;
+      border: 4px solid #ffd166;
+      box-shadow: 0 10px 0 #050814;
       padding: 20px;
       line-height: 1.55;
     }
@@ -134,7 +142,7 @@
     .modal li { margin-bottom: 6px; }
     .tag {
       display: inline-block;
-      background: #0b132b;
+      background: #101930;
       border: 2px solid #ffd166;
       padding: 3px 8px;
       margin: 3px;
@@ -145,40 +153,63 @@
 <body>
   <div class="hud">
     <div class="profile">
-      <div class="avatar" id="avatarBox">MR</div>
+      <div class="avatar-frame" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <rect x="8" y="4" width="32" height="30" rx="10" fill="#1e162e"/>
+          <rect x="12" y="10" width="24" height="19" rx="7" fill="#f4c095"/>
+          <rect x="10" y="7" width="28" height="6" rx="3" fill="#1e162e"/>
+          <rect x="14" y="16" width="8" height="6" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="26" y="16" width="8" height="6" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+          <line x1="22" y1="19" x2="26" y2="19" stroke="#e2e8f0" stroke-width="2"/>
+          <circle cx="18" cy="19" r="1.6" fill="#0f172a"/>
+          <circle cx="30" cy="19" r="1.6" fill="#0f172a"/>
+          <path d="M20 25 Q24 28 28 25" stroke="#a855f7" stroke-width="2" fill="none"/>
+          <rect x="10" y="31" width="28" height="15" rx="4" fill="#111827"/>
+          <polygon points="22,31 26,31 24,42" fill="#f8fafc"/>
+        </svg>
+      </div>
       <div>
-        <div class="name">Maribel R. Ramosa</div>
-        <div class="role">BS Computer Engineering • PUP Parañaque • Las Piñas City</div>
+        <div class="name">MARIBEL R. RAMOSA</div>
+        <div class="meta">
+          LV 2024 CpE • <span class="hp-hearts" id="hudHearts">♥♥♥</span><br/>
+          QUEST: UNLOCK RESUME
+        </div>
       </div>
     </div>
-    <div class="pills">
-      <div class="pill hp" id="hpHud">HP: ♥♥♥</div>
-      <div class="pill" id="coinHud">COINS: 0/5</div>
-      <div class="pill" id="questHud">BLOCKS: 0/5</div>
+
+    <div class="stats-grid">
+      <div class="stat-item" id="hudCoins">COINS: 00/05</div>
+      <div class="stat-item" id="hudBlocks">BLOCKS: 00/05</div>
+      <div class="stat-item" id="hudStage">STAGE: PUP PARAÑAQUE</div>
+      <div class="stat-item" id="hudScore">SCORE: 00000</div>
+      <div class="stat-item" id="hudTime">TIME: 000</div>
+    </div>
+
+    <div class="actions">
       <button class="btn" id="refBtn">CONTACT &amp; REF</button>
       <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
   <div class="stage">
-    <div class="start-overlay" id="startOverlay">
-      <div>PIXEL QUEST RESUME EDITION</div>
+    <div class="start-screen" id="startScreen">
+      <div>JOYFUL PIXEL QUEST EDITION</div>
       <h1>MARIBEL'S PIXEL QUEST</h1>
-      <p style="max-width:520px; font-size:13px; color:#e2e8f0; margin:0;">
-        Tumalon para i-bump ang 5 ? blocks, mangolekta ng coins, at buksan ang Treasure Chest sa dulo!
+      <p style="max-width:540px;font-size:13px;color:#e2e8f0;margin:0;">
+        Tumalon para i-bump ang 5 <strong>?</strong> blocks, mangolekta ng coins, umiwas sa bugs, at buksan ang Treasure Chest sa castle!
       </p>
-      <button class="btn" id="startBtn">▶ START GAME</button>
+      <button class="btn" id="startBtn">▶ START QUEST</button>
     </div>
-    <canvas id="game" width="980" height="460"></canvas>
+    <canvas id="game" width="1020" height="480"></canvas>
   </div>
 
   <div class="footer-bar">
-    <div>Controls: A/D or ←/→ Move • W/↑/Space Jump (Double Jump)</div>
-    <div>09916701167 • maribelramosa10@gmail.com</div>
+    <div>Controls: A/D or ←/→ Move • W/↑/Space Jump (Double Jump) • Stomp bugs from above!</div>
+    <div>09916701167 • maribelramosa10@gmail.com • Las Piñas City</div>
   </div>
 
   <div class="touch">
-    <div style="display:flex; gap:8px;">
+    <div style="display:flex;gap:8px;">
       <button class="btn" id="btnLeft">◀</button>
       <button class="btn" id="btnRight">▶</button>
     </div>
@@ -187,30 +218,27 @@
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h2 id="modalTitle">Quest</h2>
+      <h2 id="modalTitle">Unlocked</h2>
       <div id="modalBody"></div>
-      <div style="text-align:right; margin-top:14px;">
+      <div style="text-align:right;margin-top:14px;">
         <button class="btn" id="closeModal">CONTINUE</button>
       </div>
     </div>
   </div>
 
   <script>
-    const PHOTO_URL = "";
-
-    const avatarBox = document.getElementById("avatarBox");
-    if (PHOTO_URL) {
-      avatarBox.innerHTML = `<img src="${PHOTO_URL}" alt="Maribel R. Ramosa" />`;
-    }
-
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const WORLD_W = 3050;
-    const GROUND_Y = 390;
+    const WORLD_W = 3200;
+    const GROUND_Y = 400;
+    const MAX_HP = 3;
+
     let cameraX = 0;
-    let gameStarted = false;
+    let started = false;
     let gameOver = false;
+    let score = 0;
+    let elapsed = 0;
     let onModalClose = null;
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -221,7 +249,7 @@
       const g = actx.createGain();
       o.type = type;
       o.frequency.value = freq;
-      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.setValueAtTime(0.07, actx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
       o.connect(g);
       g.connect(actx.destination);
@@ -230,48 +258,106 @@
     }
 
     const player = {
-      x: 70, y: GROUND_Y - 42, w: 30, h: 42,
-      vx: 0, vy: 0, speed: 4.4, jumpPower: -12.3,
-      jumps: 0, hp: 3, invuln: 0, anim: 0
+      x: 80, y: GROUND_Y - 46, w: 32, h: 46,
+      vx: 0, vy: 0, speed: 4.5, jumpPower: -12.6,
+      jumps: 0, hp: MAX_HP, invuln: 0, anim: 0, facing: 1
     };
 
     const platforms = [
-      { x: 0, y: GROUND_Y, w: WORLD_W, h: 70 },
-      { x: 310, y: 310, w: 150, h: 22 },
-      { x: 760, y: 275, w: 170, h: 22 },
-      { x: 1260, y: 300, w: 170, h: 22 },
-      { x: 1760, y: 265, w: 190, h: 22 },
-      { x: 2290, y: 295, w: 170, h: 22 }
+      { x: 0, y: GROUND_Y, w: WORLD_W, h: 80 },
+      { x: 310, y: 318, w: 170, h: 24 },
+      { x: 790, y: 280, w: 190, h: 24 },
+      { x: 1310, y: 306, w: 190, h: 24 },
+      { x: 1840, y: 270, w: 210, h: 24 },
+      { x: 2380, y: 300, w: 180, h: 24 }
     ];
 
     const blocks = [
-      { x: 365, y: 215, size: 36, hit: false, title: "Career Objective", html: `<p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>` },
-      { x: 825, y: 180, size: 36, hit: false, title: "Education", html: `<ul><li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li><li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li></ul>` },
-      { x: 1325, y: 205, size: 36, hit: false, title: "Work Experience (OJT)", html: `<p><strong>IT Intern</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p><ul><li>Performed data encoding and data entry tasks to maintain accurate records.</li><li>Provided basic technical assistance with computer hardware and software-related tasks.</li></ul>` },
-      { x: 1835, y: 170, size: 36, hit: false, title: "Academic Projects", html: `<ul><li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware) — assembly, circuit integration, testing.</li><li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware) — construction &amp; output verification.</li><li><strong>Numerical Methods Final Project</strong> (Software/Coding) — coding, testing &amp; validation.</li><li><strong>Operating System Final Project</strong> (Software/Coding) — algorithm simulation &amp; documentation.</li></ul>` },
-      { x: 2355, y: 200, size: 36, hit: false, title: "Key Competencies", html: `<div><span class="tag">Communication Skills</span><span class="tag">Teamwork &amp; Collaboration</span><span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Time Management</span><span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span><span class="tag">Willingness to Learn</span></div>` }
+      {
+        x: 377, y: 216, size: 38, hit: false, bump: 0, tag: "CAREER OBJECTIVE",
+        title: "Career Objective — Maribel R. Ramosa",
+        html: `<p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>`
+      },
+      {
+        x: 866, y: 178, size: 38, hit: false, bump: 0, tag: "EDUCATION",
+        title: "Education",
+        html: `<ul>
+          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
+          <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
+        </ul>`
+      },
+      {
+        x: 1386, y: 204, size: 38, hit: false, bump: 0, tag: "OJT WORK",
+        title: "Work Experience — IT Intern",
+        html: `<p><strong>Oneworld Alliance Logistics Corporation</strong> (Parañaque City)</p>
+               <ul>
+                 <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
+                 <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
+               </ul>`
+      },
+      {
+        x: 1926, y: 168, size: 38, hit: false, bump: 0, tag: "PROJECTS",
+        title: "Academic Projects",
+        html: `<ul>
+          <li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware)</li>
+          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
+          <li><strong>Numerical Methods Final Project</strong> (Software/Coding)</li>
+          <li><strong>Operating System Final Project</strong> (Software/Coding)</li>
+        </ul>`
+      },
+      {
+        x: 2451, y: 198, size: 38, hit: false, bump: 0, tag: "COMPETENCIES",
+        title: "Key Competencies",
+        html: `<div>
+          <span class="tag">Communication Skills</span><span class="tag">Teamwork &amp; Collaboration</span>
+          <span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span>
+          <span class="tag">Adaptability</span><span class="tag">Time Management</span>
+          <span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span>
+          <span class="tag">Willingness to Learn</span>
+        </div>`
+      }
     ];
 
     const coins = [
-      { x: 250, y: 345, taken: false },
-      { x: 700, y: 345, taken: false },
-      { x: 1200, y: 345, taken: false },
-      { x: 1700, y: 345, taken: false },
-      { x: 2550, y: 345, taken: false }
+      { x: 255, y: 350, taken: false },
+      { x: 720, y: 350, taken: false },
+      { x: 1245, y: 350, taken: false },
+      { x: 1775, y: 350, taken: false },
+      { x: 2630, y: 350, taken: false }
     ];
 
     const enemies = [
-      { x: 540, y: GROUND_Y - 28, w: 32, h: 28, minX: 480, maxX: 690, vx: 1.5, alive: true },
-      { x: 1510, y: GROUND_Y - 28, w: 32, h: 28, minX: 1450, maxX: 1680, vx: 1.8, alive: true },
-      { x: 2050, y: GROUND_Y - 28, w: 32, h: 28, minX: 1980, maxX: 2230, vx: 2.0, alive: true }
+      { x: 560, y: GROUND_Y - 28, w: 32, h: 28, minX: 500, maxX: 730, vx: 1.5, alive: true },
+      { x: 1580, y: GROUND_Y - 28, w: 32, h: 28, minX: 1515, maxX: 1770, vx: 1.8, alive: true },
+      { x: 2140, y: GROUND_Y - 28, w: 32, h: 28, minX: 2065, maxX: 2320, vx: 2.0, alive: true }
     ];
 
-    const chest = { x: 2830, y: GROUND_Y - 56, w: 68, h: 56, opened: false };
+    const popups = [];
+    const chest = { x: 2945, y: GROUND_Y - 60, w: 74, h: 60, opened: false };
     const keys = {};
 
     const modalBg = document.getElementById("modalBg");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
+
+    function pad(n, len) { return String(Math.max(0, Math.floor(n))).padStart(len, "0"); }
+
+    function syncHud() {
+      const c = coins.filter(x => x.taken).length;
+      const b = blocks.filter(x => x.hit).length;
+      document.getElementById("hudHearts").textContent = "♥".repeat(player.hp) + "♡".repeat(MAX_HP - player.hp);
+      document.getElementById("hudCoins").textContent = `COINS: ${pad(c, 2)}/05`;
+      document.getElementById("hudBlocks").textContent = `BLOCKS: ${pad(b, 2)}/05`;
+      document.getElementById("hudScore").textContent = `SCORE: ${pad(score, 5)}`;
+      document.getElementById("hudTime").textContent = `TIME: ${pad(elapsed, 3)}`;
+
+      let stage = "PUP PARAÑAQUE";
+      if (player.x > 2500) stage = "VICTORY CASTLE";
+      else if (player.x > 1800) stage = "PROJECT LAB";
+      else if (player.x > 1250) stage = "LOGISTICS OJT";
+      else if (player.x > 750) stage = "EDUCATION";
+      document.getElementById("hudStage").textContent = `STAGE: ${stage}`;
+    }
 
     function openModal(title, html, cb = null) {
       keys["arrowleft"] = keys["arrowright"] = keys["a"] = keys["d"] = false;
@@ -282,252 +368,19 @@
       modalBg.classList.add("open");
     }
 
-    function syncHud() {
-      const c = coins.filter(x => x.taken).length;
-      const q = blocks.filter(x => x.hit).length;
-      document.getElementById("hpHud").textContent = "HP: " + "♥".repeat(Math.max(0, player.hp)) + "♡".repeat(Math.max(0, 3 - player.hp));
-      document.getElementById("coinHud").textContent = `COINS: ${c}/5`;
-      document.getElementById("questHud").textContent = `BLOCKS: ${q}/5`;
-    }
-
     function jump() {
-      if (!gameStarted || gameOver || modalBg.classList.contains("open")) return;
+      if (!started || gameOver || modalBg.classList.contains("open")) return;
       if (player.jumps < 2) {
         player.vy = player.jumpPower;
         player.jumps++;
-        sfx(player.jumps === 1 ? 480 : 700, 0.09);
+        sfx(player.jumps === 1 ? 500 : 720, 0.09);
       }
     }
 
     document.getElementById("startBtn").onclick = () => {
-      gameStarted = true;
-      document.getElementById("startOverlay").classList.add("hidden");
-      sfx(620, 0.14);
+      started = true;
+      document.getElementById("startScreen").classList.add("hidden");
+      sfx(660, 0.14);
     };
     document.getElementById("closeModal").onclick = () => {
-      modalBg.classList.remove("open");
-      if (onModalClose) {
-        const fn = onModalClose;
-        onModalClose = null;
-        fn();
-      }
-    };
-    document.getElementById("resetBtn").onclick = () => location.reload();
-    document.getElementById("refBtn").onclick = () => {
-      openModal("Contact & Reference", `
-        <p><strong>Maribel R. Ramosa</strong><br/>Elias Aldana Tabon 2, Las Piñas City<br/>09916701167 • maribelramosa10@gmail.com</p>
-        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>09218889227 • kenneth.abaja08@gmail.com</p>
-      `);
-    };
-
-    const bindHold = (id, k) => {
-      const el = document.getElementById(id);
-      el.onpointerdown = () => keys[k] = true;
-      el.onpointerup = el.onpointerleave = () => keys[k] = false;
-    };
-    bindHold("btnLeft", "arrowleft");
-    bindHold("btnRight", "arrowright");
-    document.getElementById("btnJump").onpointerdown = jump;
-
-    window.addEventListener("keydown", (e) => {
-      const k = e.key.toLowerCase();
-      keys[k] = true;
-      if (k === " " || k === "w" || k === "arrowup") {
-        if (!gameStarted) {
-          document.getElementById("startBtn").click();
-        } else if (modalBg.classList.contains("open")) {
-          document.getElementById("closeModal").click();
-        } else {
-          jump();
-        }
-      }
-    });
-    window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
-
-    function update() {
-      if (!gameStarted || gameOver || modalBg.classList.contains("open")) return;
-
-      player.vx = 0;
-      if (keys["arrowleft"] || keys["a"]) player.vx = -player.speed;
-      if (keys["arrowright"] || keys["d"]) player.vx = player.speed;
-      if (player.vx !== 0) player.anim += 0.28;
-
-      player.x = Math.max(0, Math.min(WORLD_W - player.w, player.x + player.vx));
-      const prevBottom = player.y + player.h;
-      const prevTop = player.y;
-      player.vy += 0.56;
-      player.y += player.vy;
-
-      for (const p of platforms) {
-        if (player.vy >= 0 && prevBottom <= p.y + 10 && player.y + player.h >= p.y && player.x + player.w > p.x && player.x < p.x + p.w) {
-          player.y = p.y - player.h;
-          player.vy = 0;
-          player.jumps = 0;
-        }
-      }
-
-      for (const b of blocks) {
-        const hitX = player.x + player.w > b.x && player.x < b.x + b.size;
-        const hitTop = player.vy < 0 && prevTop >= b.y + b.size - 10 && player.y <= b.y + b.size;
-        if (hitX && hitTop) {
-          player.y = b.y + b.size;
-          player.vy = 1.5;
-          if (!b.hit) {
-            b.hit = true;
-            sfx(780, 0.16);
-            syncHud();
-            openModal(`Unlocked: ${b.title}`, b.html);
-          }
-        }
-      }
-
-      for (const c of coins) {
-        if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 28) {
-          c.taken = true;
-          sfx(920, 0.1);
-          syncHud();
-        }
-      }
-
-      if (player.invuln > 0) player.invuln--;
-
-      for (const e of enemies) {
-        if (!e.alive) continue;
-        e.x += e.vx;
-        if (e.x < e.minX || e.x + e.w > e.maxX) e.vx *= -1;
-        const overlap = player.x < e.x + e.w && player.x + player.w > e.x && player.y < e.y + e.h && player.y + player.h > e.y;
-        if (overlap) {
-          if (player.vy > 0 && prevBottom <= e.y + 14) {
-            e.alive = false;
-            player.vy = -8.5;
-            sfx(320, 0.14);
-          } else if (player.invuln === 0) {
-            player.hp -= 1;
-            player.invuln = 65;
-            player.vy = -6;
-            sfx(180, 0.2, "sawtooth");
-            syncHud();
-            if (player.hp <= 0) {
-              player.hp = 0;
-              gameOver = true;
-              syncHud();
-              openModal("GAME OVER", "<p>Naubos ang 3 HP mo. I-click ang Continue para mag-restart.</p>", () => location.reload());
-              return;
-            }
-          }
-        }
-      }
-
-      if (!chest.opened && player.x + player.w > chest.x && player.x < chest.x + chest.w && player.y + player.h >= chest.y) {
-        chest.opened = true;
-        sfx(988, 0.35);
-        const c = coins.filter(x => x.taken).length;
-        const q = blocks.filter(x => x.hit).length;
-        openModal("YOU WIN! QUEST COMPLETE", `
-          <p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
-          <p>Progress: <strong>${q}/5 Resume Blocks</strong> • <strong>${c}/5 Coins</strong></p>
-          <p>Email: <strong>maribelramosa10@gmail.com</strong> • Mobile: <strong>09916701167</strong></p>
-        `);
-      }
-
-      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.35));
-    }
-
-    function draw() {
-      ctx.fillStyle = "#4ea8de";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "#ffffff";
-      for (let i = 0; i < 10; i++) {
-        const cx = i * 360 - (cameraX * 0.2) % 360;
-        ctx.fillRect(cx + 40, 65, 80, 22);
-        ctx.fillRect(cx + 58, 52, 44, 18);
-      }
-
-      ctx.fillStyle = "#74c69d";
-      for (let i = 0; i < 10; i++) {
-        const hx = i * 380 - (cameraX * 0.4) % 380;
-        ctx.beginPath();
-        ctx.arc(hx + 140, GROUND_Y, 130, Math.PI, 0);
-        ctx.fill();
-      }
-
-      for (const p of platforms) {
-        const px = p.x - cameraX;
-        if (p.y === GROUND_Y) {
-          ctx.fillStyle = "#6b4423";
-          ctx.fillRect(px, p.y, p.w, p.h);
-          ctx.fillStyle = "#2d936c";
-          ctx.fillRect(px, p.y, p.w, 16);
-        } else {
-          ctx.fillStyle = "#bc6c25";
-          ctx.fillRect(px, p.y, p.w, p.h);
-        }
-      }
-
-      for (const b of blocks) {
-        const bx = b.x - cameraX;
-        ctx.fillStyle = b.hit ? "#6c757d" : "#ffd166";
-        ctx.fillRect(bx, b.y, b.size, b.size);
-        ctx.strokeStyle = "#1d2d44";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(bx, b.y, b.size, b.size);
-        ctx.fillStyle = "#1d2d44";
-        ctx.font = "bold 20px Courier New";
-        ctx.fillText(b.hit ? "✓" : "?", bx + 12, b.y + 25);
-      }
-
-      for (const c of coins) {
-        if (c.taken) continue;
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath();
-        ctx.arc(c.x - cameraX, c.y, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#b5651d";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-      }
-
-      for (const e of enemies) {
-        if (!e.alive) continue;
-        ctx.fillStyle = "#d90429";
-        ctx.fillRect(e.x - cameraX, e.y, e.w, e.h);
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(e.x - cameraX + 6, e.y + 8, 6, 6);
-        ctx.fillRect(e.x - cameraX + 20, e.y + 8, 6, 6);
-      }
-
-      const chx = chest.x - cameraX;
-      ctx.fillStyle = chest.opened ? "#52b788" : "#9c6644";
-      ctx.fillRect(chx, chest.y, chest.w, chest.h);
-      ctx.fillStyle = "#ffd166";
-      ctx.fillRect(chx + 26, chest.y + 18, 16, 16);
-
-      const px = player.x - cameraX;
-      if (player.invuln === 0 || Math.floor(player.invuln / 5) % 2 === 0) {
-        ctx.fillStyle = "#1b1426";
-        ctx.fillRect(px + 3, player.y, 24, 14);
-        ctx.fillStyle = "#ffd6a5";
-        ctx.fillRect(px + 6, player.y + 5, 18, 10);
-        ctx.fillStyle = "#111827";
-        ctx.fillRect(px + 4, player.y + 15, 22, 16);
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillRect(px + 13, player.y + 15, 4, 10);
-        const step = Math.sin(player.anim) * 4;
-        ctx.fillStyle = "#ffd166";
-        ctx.fillRect(px + 6, player.y + 31 + step * 0.4, 7, 11);
-        ctx.fillRect(px + 17, player.y + 31 - step * 0.4, 7, 11);
-      }
-    }
-
-    function loop() {
-      update();
-      draw();
-      requestAnimationFrame(loop);
-    }
-
-    syncHud();
-    loop();
-  </script>
-</body>
-</html>
+      modalBg.
