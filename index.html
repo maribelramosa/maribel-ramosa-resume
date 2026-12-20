@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Village Resume RPG — Final Edition</title>
+  <title>Maribel's Village Resume RPG — Deluxe Edition</title>
   <style>
     :root {
-      --bg: #0b0a17;
+      --bg: #090814;
       --frame: #f7e6be;
-      --panel: #19152e;
-      --panel2: #282147;
+      --panel: #17132b;
+      --panel2: #261f45;
       --gold: #ffd166;
       --mint: #4ade80;
       --rose: #fb7185;
@@ -19,8 +19,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, #34265c 0%, var(--bg) 68%);
+      background: radial-gradient(circle at 50% 0%, #372663 0%, var(--bg) 70%);
       color: var(--ink);
       font-family: "Courier New", Courier, monospace;
       display: flex;
@@ -76,7 +75,7 @@
     .damage-flash {
       position: absolute;
       inset: 0;
-      background: rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.38);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.14s ease;
@@ -118,7 +117,7 @@
     .end-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(9, 7, 19, 0.93);
+      background: rgba(9, 7, 19, 0.94);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -154,7 +153,7 @@
   <div class="hud">
     <div>
       <div class="title">MARIBEL'S VILLAGE RESUME RPG</div>
-      <div class="sub">BS Computer Engineering • PUP Parañaque • Avoid foes, open all 6 stations, enter Victory Gate!</div>
+      <div class="sub">BS Computer Engineering • PUP Parañaque • Open all 6 stations, dodge foes, enter Victory Gate!</div>
     </div>
     <div class="stats">
       <div class="pill hp" id="hpPill">HP: ♥♥♥</div>
@@ -178,3 +177,494 @@
     </div>
 
     <div class="end-overlay" id="endOverlay">
+      <h1 id="endTitle">YOU WIN!</h1>
+      <p id="endDesc" style="max-width:600px; line-height:1.6; font-size:14px; margin:0;"></p>
+      <div id="endStats" style="font-size:13px; color:#ffd166;"></div>
+      <button class="btn" id="endRetryBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div>Move: WASD / Arrows • Interact: E / Space / Click • Dodge Stalkers!</div>
+    <div class="dpad">
+      <button class="btn" id="mUp">▲</button>
+      <button class="btn" id="mLeft">◀</button>
+      <button class="btn" id="mDown">▼</button>
+      <button class="btn" id="mRight">▶</button>
+    </div>
+    <div>09916701167 • maribelramosa10@gmail.com</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const MAX_HP = 3;
+    let sfxEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, dur = 0.12, type = "square") {
+      if (!sfxEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    const player = {
+      x: 496, y: 292, w: 30, h: 38,
+      speed: 3.45, dir: "down", step: 0,
+      hp: MAX_HP, invuln: 0
+    };
+    const keys = {};
+    let gameEnded = false;
+
+    const buildings = [
+      {
+        id: "objective", name: "HOME COTTAGE", x: 96, y: 74, w: 196, h: 112, roof: "#b56576", doorX: 194, doorY: 158,
+        title: "Maribel R. Ramosa — Career Objective",
+        html: `<p><strong>Location:</strong> Elias Aldana Tabon 2, Las Piñas City</p>
+               <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>`
+      },
+      {
+        id: "education", name: "PUP ACADEMY", x: 412, y: 64, w: 204, h: 118, roof: "#3a86ff", doorX: 514, doorY: 154,
+        title: "Education Guild",
+        html: `<ul>
+          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
+          <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
+        </ul>`
+      },
+      {
+        id: "ojt", name: "LOGISTICS GUILD", x: 728, y: 74, w: 196, h: 112, roof: "#e09f3e", doorX: 826, doorY: 158,
+        title: "Work Experience — OJT",
+        html: `<p><strong>IT Intern (On-the-Job Trainee)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p>
+               <ul>
+                 <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
+                 <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
+               </ul>`
+      },
+      {
+        id: "projects", name: "LAB WORKSHOP", x: 110, y: 360, w: 245, h: 116, roof: "#7b2cbf", doorX: 232, doorY: 448,
+        title: "Academic Projects (Hardware & Software)",
+        html: `<ul>
+          <li><strong>Fire Detector & Alarm System</strong> (Arduino) — hardware assembly, circuit integration, testing.</li>
+          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics) — construction & output verification.</li>
+          <li><strong>Numerical Methods Final Project</strong> (Software) — coding, testing & validation.</li>
+          <li><strong>Operating System Final Project</strong> (Software) — algorithm simulation & documentation.</li>
+        </ul>`
+      },
+      {
+        id: "skills", name: "SKILL SHRINE", x: 665, y: 360, w: 245, h: 116, roof: "#2a9d8f", doorX: 787, doorY: 448,
+        title: "Key Competencies",
+        html: `<div class="tags">
+          <span class="tag">Communication Skills</span><span class="tag">Teamwork & Collaboration</span>
+          <span class="tag">Problem-Solving</span><span class="tag">Critical Thinking</span>
+          <span class="tag">Adaptability</span><span class="tag">Time Management</span>
+          <span class="tag">Organizational Skills</span><span class="tag">Attention to Detail</span>
+          <span class="tag">Willingness to Learn</span>
+        </div>`
+      }
+    ];
+
+    const npc = {
+      id: "mentor", name: "PROF. ABAJA", x: 514, y: 422, r: 17,
+      title: "Character Reference — Kenneth E. Abaja",
+      html: `<p><strong>College Instructor</strong></p>
+             <p>Phone: <strong>09218889227</strong><br/>Email: <strong>kenneth.abaja08@gmail.com</strong></p>
+             <p>Direct Contact for Maribel: <strong>09916701167</strong> • <strong>maribelramosa10@gmail.com</strong></p>`
+    };
+
+    const gate = { x: 472, y: 246, w: 84, h: 46 };
+
+    const enemies = [
+      { x: 325, y: 240, vx: 1.4, vy: 0, minX: 250, maxX: 430, minY: 220, maxY: 320, dir: 1, phase: 0 },
+      { x: 645, y: 255, vx: -1.5, vy: 0.65, minX: 595, maxX: 840, minY: 220, maxY: 330, dir: -1, phase: 1.7 },
+      { x: 380, y: 470, vx: 1.55, vy: 0, minX: 350, maxX: 640, minY: 445, maxY: 515, dir: 1, phase: 3.1 }
+    ];
+
+    const lanterns = [
+      [194, 210], [360, 210], [660, 210], [826, 210],
+      [514, 345], [232, 462], [787, 462]
+    ];
+
+    const visited = new Set();
+    const stars = Array.from({ length: 48 }, (_, i) => ({
+      x: (i * 137) % canvas.width,
+      y: (i * 53) % 185,
+      s: (i % 3) + 1,
+      p: i * 0.9
+    }));
+    const fireflies = Array.from({ length: 34 }, (_, i) => ({
+      x: (i * 109) % canvas.width,
+      y: 185 + ((i * 71) % 345),
+      p: i * 0.65
+    }));
+
+    const dlg = document.getElementById("dialogue");
+    const dlgTitle = document.getElementById("dlgTitle");
+    const dlgBody = document.getElementById("dlgBody");
+    const endOverlay = document.getElementById("endOverlay");
+    const damageFlash = document.getElementById("damageFlash");
+
+    function flashDamage() {
+      damageFlash.classList.add("active");
+      setTimeout(() => damageFlash.classList.remove("active"), 160);
+    }
+
+    function updateHud() {
+      document.getElementById("hpPill").textContent = "HP: " + "♥".repeat(player.hp) + "♡".repeat(MAX_HP - player.hp);
+      document.getElementById("visitedPill").textContent = `STATIONS: ${visited.size} / 6`;
+    }
+
+    function openStation(station) {
+      visited.add(station.id);
+      playTone(660, 0.1, "triangle");
+      updateHud();
+      dlgTitle.textContent = station.title;
+      dlgBody.innerHTML = station.html;
+      dlg.classList.add("open");
+    }
+
+    function triggerEnd(win) {
+      if (gameEnded) return;
+      gameEnded = true;
+      dlg.classList.remove("open");
+      playTone(win ? 880 : 140, win ? 0.45 : 0.5, win ? "triangle" : "sawtooth");
+      endOverlay.className = "end-overlay open " + (win ? "win" : "lose");
+      document.getElementById("endTitle").textContent = win ? "YOU WIN! QUEST COMPLETE" : "GAME OVER";
+      document.getElementById("endDesc").innerHTML = win
+        ? "Napasok mo ang Victory Gate dala ang kumpletong resume ni <strong>Maribel R. Ramosa</strong> (BS Computer Engineering, PUP Parañaque). Ready na para sa interview!"
+        : "Naubos ang HP mo sa mga Shadow Stalkers. Subukan ulit at i-unlock ang lahat ng 6 stations bago pumasok sa Victory Gate.";
+      document.getElementById("endStats").textContent =
+        `HP Left: ${player.hp}/${MAX_HP} • Stations Unlocked: ${visited.size}/6 • Contact: maribelramosa10@gmail.com`;
+    }
+
+    function nearestStation() {
+      const px = player.x + player.w / 2;
+      const py = player.y + player.h / 2;
+      if (Math.hypot(px - npc.x, py - npc.y) < 64) return npc;
+      for (const b of buildings) {
+        if (Math.hypot(px - b.doorX, py - (b.doorY + 14)) < 74) return b;
+      }
+      return null;
+    }
+
+    document.getElementById("sfxBtn").onclick = (e) => {
+      sfxEnabled = !sfxEnabled;
+      e.target.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+    };
+    document.getElementById("interactBtn").onclick = () => {
+      if (gameEnded) return;
+      const st = nearestStation();
+      if (st) openStation(st);
+    };
+    document.getElementById("dlgClose").onclick = () => dlg.classList.remove("open");
+
+    const resetGame = () => {
+      visited.clear();
+      player.x = 496; player.y = 292; player.hp = MAX_HP; player.invuln = 0;
+      gameEnded = false;
+      dlg.classList.remove("open");
+      endOverlay.className = "end-overlay";
+      updateHud();
+    };
+    document.getElementById("resetBtn").onclick = resetGame;
+    document.getElementById("endRetryBtn").onclick = resetGame;
+
+    const bindBtn = (id, k) => {
+      const el = document.getElementById(id);
+      el.onpointerdown = () => keys[k] = true;
+      el.onpointerup = el.onpointerleave = () => keys[k] = false;
+    };
+    bindBtn("mUp", "arrowup"); bindBtn("mDown", "arrowdown");
+    bindBtn("mLeft", "arrowleft"); bindBtn("mRight", "arrowright");
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (k === "escape") dlg.classList.remove("open");
+      if (!gameEnded && (k === "e" || k === " ") && !dlg.classList.contains("open")) {
+        const st = nearestStation();
+        if (st) openStation(st);
+      }
+    });
+    window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
+
+    canvas.addEventListener("click", (e) => {
+      if (gameEnded) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+      if (Math.hypot(mx - npc.x, my - npc.y) < 38) {
+        player.x = npc.x - 15; player.y = npc.y - 48;
+        openStation(npc); return;
+      }
+      for (const b of buildings) {
+        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+          player.x = b.doorX - 15; player.y = b.doorY + 8;
+          openStation(b); return;
+        }
+      }
+    });
+
+    function update() {
+      if (gameEnded || dlg.classList.contains("open")) return;
+
+      let moving = false;
+      if (keys["arrowleft"] || keys["a"]) { player.x -= player.speed; player.dir = "left"; moving = true; }
+      if (keys["arrowright"] || keys["d"]) { player.x += player.speed; player.dir = "right"; moving = true; }
+      if (keys["arrowup"] || keys["w"]) { player.y -= player.speed; player.dir = "up"; moving = true; }
+      if (keys["arrowdown"] || keys["s"]) { player.y += player.speed; player.dir = "down"; moving = true; }
+      if (moving) player.step += 0.24;
+
+      player.x = Math.max(16, Math.min(canvas.width - player.w - 16, player.x));
+      player.y = Math.max(188, Math.min(canvas.height - player.h - 16, player.y));
+
+      if (player.invuln > 0) player.invuln--;
+
+      const px = player.x + player.w / 2;
+      const py = player.y + player.h / 2;
+
+      for (const e of enemies) {
+        e.x += e.vx;
+        e.y += e.vy;
+        if (e.x < e.minX || e.x > e.maxX) { e.vx *= -1; e.dir = e.vx >= 0 ? 1 : -1; }
+        if (e.y < e.minY || e.y > e.maxY) e.vy *= -1;
+
+        if (player.invuln === 0 && Math.hypot(px - e.x, py - e.y) < 32) {
+          player.hp -= 1;
+          player.invuln = 75;
+          flashDamage();
+          playTone(210, 0.22, "sawtooth");
+
+          const angle = Math.atan2(py - e.y, px - e.x);
+          player.x = Math.max(16, Math.min(canvas.width - player.w - 16, player.x + Math.cos(angle) * 26));
+          player.y = Math.max(188, Math.min(canvas.height - player.h - 16, player.y + Math.sin(angle) * 26));
+
+          if (player.hp <= 0) {
+            player.hp = 0;
+            updateHud();
+            triggerEnd(false);
+            return;
+          }
+          updateHud();
+        }
+      }
+
+      if (
+        visited.size === 6 &&
+        px > gate.x && px < gate.x + gate.w &&
+        py > gate.y && py < gate.y + gate.h + 14
+      ) {
+        triggerEnd(true);
+      }
+    }
+
+    function drawBackground(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 210);
+      sky.addColorStop(0, "#0e0c24");
+      sky.addColorStop(0.55, "#2b2056");
+      sky.addColorStop(1, "#6b4378");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, 210);
+
+      // Moon glow
+      ctx.fillStyle = "rgba(255, 244, 194, 0.16)";
+      ctx.beginPath(); ctx.arc(890, 62, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff4c2";
+      ctx.beginPath(); ctx.arc(890, 62, 22, 0, Math.PI * 2); ctx.fill();
+
+      for (const s of stars) {
+        const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.002 + s.p));
+        ctx.fillStyle = `rgba(255,248,214,${a.toFixed(2)})`;
+        ctx.fillRect(s.x, s.y, s.s, s.s);
+      }
+
+      ctx.fillStyle = "#1c2642";
+      ctx.beginPath();
+      ctx.moveTo(0, 200);
+      ctx.lineTo(170, 125); ctx.lineTo(350, 185); ctx.lineTo(540, 110);
+      ctx.lineTo(760, 182); ctx.lineTo(930, 130); ctx.lineTo(1020, 185);
+      ctx.lineTo(1020, 210); ctx.lineTo(0, 210);
+      ctx.fill();
+
+      ctx.fillStyle = "#1d3b2a";
+      ctx.fillRect(0, 195, canvas.width, canvas.height - 195);
+      for (let gx = 0; gx < canvas.width; gx += 40) {
+        for (let gy = 200; gy < canvas.height; gy += 40) {
+          ctx.fillStyle = (gx + gy) % 80 === 0 ? "#254a34" : "#1a3325";
+          ctx.fillRect(gx, gy, 40, 40);
+        }
+      }
+
+      // Cozy reflective pond on lower-right corner
+      const pond = ctx.createLinearGradient(830, 490, 995, 545);
+      pond.addColorStop(0, "#1d4e6b");
+      pond.addColorStop(1, "#2c7da0");
+      ctx.fillStyle = pond;
+      ctx.beginPath(); ctx.ellipse(910, 518, 72, 24, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.fillRect(875 + Math.sin(t * 0.003) * 8, 514, 24, 3);
+
+      // Cobblestone / dirt paths
+      ctx.fillStyle = "#7f6356";
+      ctx.fillRect(190, 192, 640, 34);
+      ctx.fillRect(496, 192, 36, 275);
+      ctx.fillRect(228, 444, 565, 34);
+      ctx.fillStyle = "#9c7c6b";
+      for (let i = 200; i < 820; i += 28) ctx.fillRect(i, 204, 14, 8);
+
+      // Lanterns
+      for (const [lx, ly] of lanterns) {
+        const pulse = 0.25 + 0.12 * Math.sin(t * 0.006 + lx);
+        ctx.fillStyle = `rgba(255, 209, 102, ${pulse.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(lx, ly, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#334155"; ctx.fillRect(lx - 2, ly - 10, 4, 14);
+        ctx.fillStyle = "#ffd166"; ctx.fillRect(lx - 4, ly - 13, 8, 6);
+      }
+    }
+
+    function drawTree(x, y) {
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.beginPath(); ctx.ellipse(x, y + 36, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#4a2e1b"; ctx.fillRect(x - 6, y + 16, 12, 22);
+      ctx.fillStyle = "#153b29"; ctx.beginPath(); ctx.arc(x, y + 10, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2d6a4f"; ctx.beginPath(); ctx.arc(x - 5, y + 4, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#52b788"; ctx.beginPath(); ctx.arc(x - 9, y - 2, 8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawStalker(e, t) {
+      const bob = Math.sin(t * 0.008 + e.phase) * 3;
+      ctx.fillStyle = "rgba(251, 113, 133, 0.16)";
+      ctx.beginPath(); ctx.arc(e.x, e.y + bob, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath(); ctx.ellipse(e.x, e.y + 18, 18, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1c1326";
+      ctx.beginPath(); ctx.arc(e.x, e.y + bob, 16, Math.PI, 0);
+      ctx.lineTo(e.x + 19, e.y + 15 + bob);
+      ctx.lineTo(e.x + 9, e.y + 11 + bob);
+      ctx.lineTo(e.x, e.y + 17 + bob);
+      ctx.lineTo(e.x - 9, e.y + 11 + bob);
+      ctx.lineTo(e.x - 19, e.y + 15 + bob);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#9b2226";
+      ctx.fillRect(e.x - 11, e.y - 16 + bob, 5, 8);
+      ctx.fillRect(e.x + 6, e.y - 16 + bob, 5, 8);
+      ctx.fillStyle = "#ff4d6d";
+      ctx.fillRect(e.x - 8 + e.dir * 2, e.y - 4 + bob, 5, 4);
+      ctx.fillRect(e.x + 3 + e.dir * 2, e.y - 4 + bob, 5, 4);
+    }
+
+    function drawMaribel() {
+      if (player.invuln > 0 && Math.floor(player.invuln / 5) % 2 === 0) return;
+      const x = player.x;
+      const y = player.y + Math.sin(player.step) * 2.5;
+      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.beginPath(); ctx.ellipse(x + 15, player.y + 37, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#140f1d";
+      ctx.fillRect(x + 3, y + 1, 24, 21);
+      ctx.fillStyle = "#33294d";
+      ctx.fillRect(x + 5, y + 2, 5, 14);
+      ctx.fillStyle = "#f4c095";
+      ctx.fillRect(x + 7, y + 4, 16, 13);
+      ctx.fillStyle = "#140f1d";
+      ctx.fillRect(x + 7, y + 3, 16, 4);
+      const ox = player.dir === "left" ? -1 : player.dir === "right" ? 1 : 0;
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(x + 9 + ox, y + 8, 5, 4);
+      ctx.strokeRect(x + 16 + ox, y + 8, 5, 4);
+      ctx.fillStyle = "#0f172a";
+      if (player.dir !== "up") {
+        ctx.fillRect(x + 11 + ox, y + 9, 2, 2);
+        ctx.fillRect(x + 18 + ox, y + 9, 2, 2);
+        ctx.fillStyle = "#9d4edd";
+        ctx.fillRect(x + 13 + ox, y + 14, 4, 1.5);
+      }
+      ctx.fillStyle = "#111827"; ctx.fillRect(x + 5, y + 18, 20, 12);
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(x + 13, y + 18, 4, 9);
+      ctx.fillStyle = "#ffd166"; ctx.fillRect(x + 14, y + 26, 2, 4);
+      const leg = Math.sin(player.step) * 3;
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 8, y + 30 + leg * 0.4, 5, 7);
+      ctx.fillRect(x + 17, y + 30 - leg * 0.4, 5, 7);
+    }
+
+    function draw(t = 0) {
+      drawBackground(t);
+      [[48, 122], [352, 118], [672, 122], [968, 128], [56, 405], [962, 410]].forEach(([x, y]) => drawTree(x, y));
+
+      const unlocked = visited.size === 6;
+      ctx.fillStyle = unlocked ? "rgba(74, 222, 128, 0.25)" : "rgba(148, 163, 184, 0.14)";
+      ctx.fillRect(gate.x, gate.y, gate.w, gate.h);
+      ctx.strokeStyle = unlocked ? "#4ade80" : "#94a3b8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(gate.x, gate.y, gate.w, gate.h);
+      ctx.fillStyle = unlocked ? "#4ade80" : "#cbd5e1";
+      ctx.font = "bold 11px Courier New";
+      ctx.fillText(unlocked ? "VICTORY GATE" : "LOCKED (6/6)", gate.x + 6, gate.y + 27);
+
+      for (const b of buildings) {
+        const done = visited.has(b.id);
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillRect(b.x + 7, b.y + 9, b.w, b.h);
+        ctx.fillStyle = "#ede0c8";
+        ctx.fillRect(b.x, b.y + 34, b.w, b.h - 34);
+        ctx.fillStyle = b.roof;
+        ctx.fillRect(b.x - 7, b.y, b.w + 14, 38);
+        ctx.fillStyle = "#4a2c18";
+        ctx.fillRect(b.doorX - 15, b.doorY, 30, 28);
+        ctx.fillStyle = done ? "#4ade80" : "#ffd166";
+        ctx.fillRect(b.x + 18, b.y + 52, 26, 20);
+        ctx.fillRect(b.x + b.w - 44, b.y + 52, 26, 20);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 12px Courier New";
+        ctx.fillText((done ? "✓ " : "") + b.name, b.x + 10, b.y - 10);
+      }
+
+      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.beginPath(); ctx.ellipse(npc.x, npc.y + 18, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(npc.x, npc.y, npc.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#111827"; ctx.font = "bold 11px Courier New"; ctx.fillText("REF", npc.x - 12, npc.y + 4);
+      ctx.fillStyle = "#f8fafc"; ctx.fillText((visited.has("mentor") ? "✓ " : "") + "PROF. ABAJA", npc.x - 42, npc.y - 25);
+
+      for (const e of enemies) drawStalker(e, t);
+
+      for (const f of fireflies) {
+        const a = 0.25 + 0.6 * Math.sin(t * 0.003 + f.p);
+        ctx.fillStyle = `rgba(255, 224, 102, ${a.toFixed(2)})`;
+        ctx.fillRect(f.x, f.y + Math.sin(t * 0.002 + f.p) * 5, 4, 4);
+      }
+
+      drawMaribel();
+
+      const near = nearestStation();
+      if (near && !dlg.classList.contains("open") && !gameEnded) {
+        ctx.fillStyle = "#0f0d1d";
+        ctx.fillRect(player.x - 24, player.y - 24, 78, 18);
+        ctx.strokeStyle = "#ffd166";
+        ctx.strokeRect(player.x - 24, player.y - 24, 78, 18);
+        ctx.fillStyle = "#ffd166";
+        ctx.font = "bold 11px Courier New";
+        ctx.fillText("[E] OPEN", player.x - 15, player.y - 11);
+      }
+    }
+
+    function loop(t = 0) {
+      update();
+      draw(t);
+      requestAnimationFrame(loop);
+    }
+
+    updateHud();
+    loop();
+  </script>
+</body>
+</html>
