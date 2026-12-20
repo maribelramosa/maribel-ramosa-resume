@@ -3,541 +3,349 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARIBEL R. RAMOSA // SIGNAL ROUTER</title>
+  <title>Maribel's Pixel Quest Resume</title>
   <style>
     :root {
-      --bg: #070b14;
-      --panel: #0f172a;
-      --panel-2: #162033;
-      --line: rgba(56, 189, 248, 0.24);
-      --pink: #ec4899;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
-      --danger: #f43f5e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #14111f;
+      --panel: #231d36;
+      --border: #f4e8c1;
+      --accent: #ffd166;
+      --accent2: #06d6a0;
+      --text: #f8f7ff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; image-rendering: pixelated; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 70%);
+      margin: 0;
+      background: radial-gradient(circle at top, #272042, var(--bg));
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 48px;
-    }
-    .app {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .topbar {
+      font-family: "Courier New", Courier, monospace;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 20px;
-      margin-bottom: 18px;
+      min-height: 100vh;
+      padding: 16px;
+      gap: 12px;
     }
-    .title h1 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .title p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.88rem;
-    }
-    .metrics strong {
-      color: var(--cyan);
-    }
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--pink), var(--cyan));
-      color: #06101d;
-    }
-    .btn.ghost {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    .deck, .dossier {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-    }
-    canvas {
-      display: block;
+    .hud {
       width: 100%;
-      height: 360px;
-      border-radius: 14px;
-      background: #060911;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      cursor: pointer;
-    }
-    .deck-footer {
+      max-width: 900px;
+      background: var(--panel);
+      border: 4px solid var(--border);
+      box-shadow: 0 6px 0 #0b0912;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-top: 14px;
     }
-    .route-btn {
-      background: linear-gradient(135deg, var(--pink), #db2777);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 11px 22px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
+    .title { font-size: 18px; font-weight: bold; color: var(--accent); }
+    .sub { font-size: 12px; opacity: 0.9; }
+    .pill {
+      background: #14111f;
+      border: 2px solid var(--accent2);
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 2px;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      border: 4px solid var(--border);
+      box-shadow: 0 10px 0 #0b0912;
+      background: #1d2b53;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
       cursor: pointer;
     }
-    .route-btn:active {
-      transform: scale(0.98);
-    }
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .dossier h2 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--pink);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-    .dossier .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .records {
+    .controls {
+      width: 100%;
+      max-width: 900px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
     }
-    .record {
-      background: var(--panel-2);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.83rem;
-      color: var(--muted);
+    button.btn {
+      background: var(--accent);
+      color: #14111f;
+      border: 3px solid var(--border);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0b0912;
     }
-    .record.open {
-      border-style: solid;
-      border-color: rgba(236, 72, 153, 0.55);
-      background: rgba(236, 72, 153, 0.08);
-      color: var(--text);
+    button.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0b0912; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 18, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
     }
-    .record .tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-bottom: 3px;
-      display: block;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel);
+      border: 4px solid var(--border);
+      box-shadow: 0 10px 0 #000;
+      padding: 20px;
+      line-height: 1.55;
     }
-    .record .heading {
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-    @media (max-width: 920px) {
-      .layout { grid-template-columns: 1fr; }
+    .modal h2 { margin: 0 0 8px; color: var(--accent); font-size: 20px; }
+    .modal ul { margin: 8px 0 16px; padding-left: 18px; }
+    .modal li { margin-bottom: 6px; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+    .tag {
+      background: #14111f;
+      border: 2px solid var(--accent);
+      padding: 4px 8px;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <div class="title">
-        <h1>Signal Router // CpE Portfolio Game</h1>
-        <p>Maribel R. Ramosa — BS Computer Engineering • PUP Parañaque</p>
-      </div>
-      <div class="metrics">
-        <div><strong>INTEGRITY:</strong> <span id="hpView">♥♥♥</span></div>
-        <div><strong>SECTORS:</strong> <span id="unlockedView">0</span> / 5</div>
-        <div><strong>SCORE:</strong> <span id="scoreView">0</span></div>
-      </div>
-      <div class="actions">
-        <button class="btn ghost" onclick="unlockAll()">Reveal All</button>
-        <button class="btn primary" onclick="resetRun()">New Run</button>
-      </div>
+  <div class="hud">
+    <div>
+      <div class="title">MARIBEL'S PIXEL QUEST RESUME</div>
+      <div class="sub">CpE Student • PUP Parañaque • Click a zone or use WASD / Arrows</div>
     </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <div class="pill" id="questCounter">Quests: 0 / 5</div>
+      <button class="btn" id="winBtn" style="display:none;">YOU WIN! Summary</button>
+    </div>
+  </div>
 
-    <div class="layout">
-      <div class="deck">
-        <canvas id="routerCanvas" width="720" height="360"></canvas>
-        <div class="deck-footer">
-          <button class="route-btn" onclick="routePacket()">ROUTE SIGNAL (SPACE)</button>
-          <div class="hint">
-            I-lock ang signal sa <strong>SECTOR</strong> kapag tumapat. Iwasan ang <strong>NOISE</strong>. Reboot if KO: <strong>R</strong>
-          </div>
-        </div>
-      </div>
+  <div class="stage-wrap">
+    <canvas id="game" width="900" height="500"></canvas>
+  </div>
 
-      <div class="dossier">
-        <h2>Extracted Resume Records</h2>
-        <p class="sub">Mag-a-appear dito ang bawat bahagi ng credentials mo kapag na-route ang sector.</p>
-        <div class="records" id="recordsList"></div>
+  <div class="controls">
+    <div>09916701167 • maribelramosa10@gmail.com • Las Piñas City</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="openContactBtn">Contact & Ref</button>
+      <button class="btn" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">Quest</h2>
+      <div id="modalBody"></div>
+      <div style="text-align:right;">
+        <button class="btn" id="closeModalBtn">Continue Quest</button>
       </div>
     </div>
   </div>
 
   <script>
-    const canvas = document.getElementById("routerCanvas");
+    const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const maxHp = 3;
-    const busY = 185;
-    const busStartX = 75;
-    const busEndX = 645;
-
-    const initialSectors = [
+    const quests = [
       {
-        id: "profile",
-        code: "SEC-01",
-        x: 115,
-        label: "PROFILE",
-        title: "Maribel R. Ramosa — BS Computer Engineering",
-        detail: "PUP Parañaque Campus (2024–Present) • Senior High School: Holy Rosary Academy of Las Piñas City (2022–2024) • Location: Elias Aldana, Tabon 2, Las Piñas City."
+        id: "objective",
+        name: "Objective Hut",
+        x: 60, y: 70, w: 190, h: 120, color: "#e76f51",
+        title: "Quest 1: Career Objective",
+        html: `<p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment where I can contribute meaningfully while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>`
       },
       {
-        id: "ojt",
-        code: "SEC-02",
-        x: 225,
-        label: "OJT",
-        title: "IT Intern — Oneworld Alliance Logistics Corp.",
-        detail: "Parañaque City — Data encoding and data entry for accurate operational records, plus basic technical assistance for computer hardware and software."
+        id: "education",
+        name: "Academy Tower",
+        x: 355, y: 60, w: 190, h: 120, color: "#4ea8de",
+        title: "Quest 2: Education",
+        html: `<ul>
+          <li><strong>BS in Computer Engineering</strong> (2024 - Present)<br/>Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
+          <li><strong>Senior High School</strong> (2022 - 2024)<br/>Holy Rosary Academy of Las Piñas City</li>
+        </ul>`
       },
       {
-        id: "hardware",
-        code: "SEC-03",
-        x: 355,
-        label: "HW LAB",
-        title: "Fire Detector & Alarm (Arduino) + AC-to-DC Rectifier",
-        detail: "Hardware & circuit assembly, component integration, system testing, and output verification."
+        id: "experience",
+        name: "Guild Hall",
+        x: 650, y: 70, w: 190, h: 120, color: "#f4a261",
+        title: "Quest 3: Work Experience",
+        html: `<p><strong>IT Intern (OJT)</strong> — Oneworld Alliance Logistics Corp., Parañaque City</p>
+        <ul>
+          <li>Performed data encoding and data entry tasks for accurate records.</li>
+          <li>Provided basic technical assistance with computer hardware and software.</li>
+        </ul>`
       },
       {
-        id: "software",
-        code: "SEC-04",
-        x: 485,
-        label: "SW LAB",
-        title: "Numerical Methods & Operating System Projects",
-        detail: "Software development, algorithm simulation, planning, and technical documentation."
+        id: "projects",
+        name: "Project Dungeon",
+        x: 130, y: 310, w: 260, h: 130, color: "#9b5de5",
+        title: "Quest 4: Academic Projects",
+        html: `<ul>
+          <li><strong>Fire Detector & Alarm System</strong> (Arduino/Hardware) – assembly, circuit integration, testing.</li>
+          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics) – construction & output verification.</li>
+          <li><strong>Numerical Methods Final Project</strong> (Software) – coding, testing & validation.</li>
+          <li><strong>Operating System Final Project</strong> (Software) – algorithm simulation & docs.</li>
+        </ul>`
       },
       {
         id: "skills",
-        code: "SEC-05",
-        x: 605,
-        label: "SKILLS & REF",
-        title: "Core Competencies & Academic Reference",
-        detail: "Communication, Teamwork, Problem-Solving, Critical Thinking, Adaptability, Time Management, Organizational Skills, Attention to Detail, Willingness to Learn • Reference: Kenneth E. Abaja (College Instructor)."
+        name: "Skill Shrine",
+        x: 510, y: 310, w: 260, h: 130, color: "#06d6a0",
+        title: "Quest 5: Key Competencies",
+        html: `<div class="tags">
+          <span class="tag">Communication</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Problem-Solving</span>
+          <span class="tag">Critical Thinking</span>
+          <span class="tag">Adaptability</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Organization</span>
+          <span class="tag">Attention to Detail</span>
+          <span class="tag">Willingness to Learn</span>
+        </div>`
       }
     ];
 
-    let sectors = initialSectors.map((s) => ({ ...s, locked: false }));
-    let packet = { x: busStartX, dir: 1, speed: 3.6 };
-    let noiseBlock = { x: 290, w: 48, h: 24, vx: 2.3, minX: 140, maxX: 570 };
-    let hp = maxHp;
-    let dead = false;
-    let invuln = 0;
-    let score = 0;
-    let statusMsg = "ALIGN PACKET WITH ANY SECTOR AND PRESS ROUTE SIGNAL";
-    let pulses = [];
+    const completed = new Set();
+    const player = { x: 440, y: 245, size: 22, speed: 3.4 };
+    const keys = {};
 
-    function syncHud() {
-      const alive = "♥".repeat(Math.max(0, hp));
-      const lost = "♡".repeat(Math.max(0, maxHp - hp));
-      document.getElementById("hpView").textContent = (alive + lost) || "KO";
-      document.getElementById("unlockedView").textContent = sectors.filter((s) => s.locked).length;
-      document.getElementById("scoreView").textContent = score;
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const questCounter = document.getElementById("questCounter");
+    const winBtn = document.getElementById("winBtn");
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.add("open");
     }
 
-    function renderRecords() {
-      const wrap = document.getElementById("recordsList");
-      wrap.innerHTML = "";
-      sectors.forEach((s) => {
-        const div = document.createElement("div");
-        div.className = "record" + (s.locked ? " open" : "");
-        div.innerHTML = s.locked
-          ? `<span class="tag">${s.code} • ${s.label} [VERIFIED]</span><div class="heading">${s.title}</div><div>${s.detail}</div>`
-          : `<span class="tag">${s.code} • ${s.label} [LOCKED]</span><div>Route signal to ${s.label} to unlock record.</div>`;
-        wrap.appendChild(div);
-      });
-    }
-
-    function routePacket() {
-      if (dead) return;
-      const target = sectors.find((s) => !s.locked && Math.abs(packet.x - s.x) <= 28);
-      if (target) {
-        target.locked = true;
-        score += 200;
-        statusMsg = `ROUTED ${target.label} — RECORD UNLOCKED (+200)`;
-        pulses.push({ x: target.x, y: busY, r: 8, alpha: 1 });
-        syncHud();
-        renderRecords();
-      } else {
-        score = Math.max(0, score - 25);
-        statusMsg = "MISSED SECTOR — ALIGN CLOSER TO A NODE";
-        syncHud();
+    function updateHUD() {
+      questCounter.textContent = `Quests: ${completed.size} / ${quests.length}`;
+      if (completed.size === quests.length) {
+        winBtn.style.display = "inline-block";
       }
     }
 
-    function rebootSystem() {
-      hp = maxHp;
-      dead = false;
-      invuln = 45;
-      packet.x = busStartX;
-      packet.dir = 1;
-      statusMsg = "SYSTEM REBOOTED — RESUME ROUTING";
-      syncHud();
+    function triggerQuest(q) {
+      completed.add(q.id);
+      updateHUD();
+      openModal(q.title, q.html);
     }
 
-    function unlockAll() {
-      sectors.forEach((s) => {
-        if (!s.locked) {
-          s.locked = true;
-          score += 200;
-        }
-      });
-      statusMsg = "ALL 5 RESUME RECORDS LOADED";
-      syncHud();
-      renderRecords();
-    }
-
-    function resetRun() {
-      sectors = initialSectors.map((s) => ({ ...s, locked: false }));
-      score = 0;
-      pulses = [];
-      renderRecords();
-      rebootSystem();
-    }
+    document.getElementById("closeModalBtn").onclick = () => modalBackdrop.classList.remove("open");
+    document.getElementById("openContactBtn").onclick = () => {
+      openModal("Contact & Reference", `
+        <p><strong>Maribel R. Ramosa</strong><br/>
+        Phone: 09916701167<br/>
+        Email: maribelramosa10@gmail.com<br/>
+        Location: Elias Aldana Tabon 2, Las Piñas City</p>
+        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>
+        09218889227 • kenneth.abaja08@gmail.com</p>
+      `);
+    };
+    winBtn.onclick = () => {
+      openModal("YOU WIN! Candidate Unlocked", `
+        <p>All 5 resume quests completed! Maribel R. Ramosa is ready for IT / Computer Engineering internships or entry-level roles.</p>
+        <p><strong>Email:</strong> maribelramosa10@gmail.com<br/><strong>Mobile:</strong> 09916701167</p>
+      `);
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      completed.clear();
+      player.x = 440;
+      player.y = 245;
+      winBtn.style.display = "none";
+      updateHUD();
+    };
 
     window.addEventListener("keydown", (e) => {
-      const k = e.key.toLowerCase();
-      if (dead && k === "r") {
-        e.preventDefault();
-        rebootSystem();
-        return;
-      }
+      keys[e.key.toLowerCase()] = true;
       if (e.key === " " || e.key === "Enter") {
-        e.preventDefault();
-        routePacket();
+        if (modalBackdrop.classList.contains("open")) {
+          modalBackdrop.classList.remove("open");
+          return;
+        }
+        const hit = quests.find(q =>
+          player.x + player.size > q.x - 12 &&
+          player.x < q.x + q.w + 12 &&
+          player.y + player.size > q.y - 12 &&
+          player.y < q.y + q.h + 12
+        );
+        if (hit) triggerQuest(hit);
       }
     });
+    window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
 
     canvas.addEventListener("click", (e) => {
-      if (!dead) {
-        routePacket();
-        return;
-      }
       const rect = canvas.getBoundingClientRect();
-      const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-      const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      if (cx >= canvas.width / 2 - 75 && cx <= canvas.width / 2 + 75 && cy >= 210 && cy <= 250) {
-        rebootSystem();
+      const sx = canvas.width / rect.width;
+      const sy = canvas.height / rect.height;
+      const mx = (e.clientX - rect.left) * sx;
+      const my = (e.clientY - rect.top) * sy;
+      const hit = quests.find(q => mx >= q.x && mx <= q.x + q.w && my >= q.y && my <= q.y + q.h);
+      if (hit) {
+        player.x = hit.x + hit.w / 2 - player.size / 2;
+        player.y = hit.y + hit.h / 2 - player.size / 2;
+        triggerQuest(hit);
       }
     });
 
-    function update() {
-      noiseBlock.x += noiseBlock.vx;
-      if (noiseBlock.x < noiseBlock.minX || noiseBlock.x + noiseBlock.w > noiseBlock.maxX) {
-        noiseBlock.vx *= -1;
-      }
-
-      if (!dead) {
-        if (invuln > 0) invuln--;
-        packet.x += packet.dir * packet.speed;
-        if (packet.x <= busStartX) {
-          packet.x = busStartX;
-          packet.dir = 1;
-        } else if (packet.x >= busEndX) {
-          packet.x = busEndX;
-          packet.dir = -1;
-        }
-
-        const hitNoise =
-          invuln === 0 &&
-          packet.x + 10 > noiseBlock.x &&
-          packet.x - 10 < noiseBlock.x + noiseBlock.w &&
-          Math.abs((busY - 38) - (noiseBlock.y + noiseBlock.h / 2)) < 20;
-
-        if (hitNoise) {
-          hp -= 1;
-          invuln = 55;
-          syncHud();
-          if (hp <= 0) {
-            dead = true;
-            statusMsg = "INTEGRITY DEPLETED // SYSTEM KO";
-          } else {
-            statusMsg = "NOISE COLLISION — -1 INTEGRITY";
-          }
-        }
-      }
-
-      pulses = pulses
-        .map((p) => ({ ...p, r: p.r + 3, alpha: p.alpha - 0.04 }))
-        .filter((p) => p.alpha > 0);
-    }
-
     function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Header inside canvas
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "700 12px system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("SYSTEM BUS // SIGNAL ROUTER", 24, 34);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "600 11px system-ui, sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(statusMsg, canvas.width - 24, 34);
-
-      // Main horizontal bus line
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(busStartX, busY);
-      ctx.lineTo(busEndX, busY);
-      ctx.stroke();
-
-      // Moving NOISE hazard block on upper lane
-      noiseBlock.y = busY - 52;
-      ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
-      ctx.strokeStyle = "#f43f5e";
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.roundRect(noiseBlock.x, noiseBlock.y, noiseBlock.w, noiseBlock.h, 6);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#fda4af";
-      ctx.font = "800 9px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("NOISE", noiseBlock.x + noiseBlock.w / 2, noiseBlock.y + noiseBlock.h / 2 + 0.5);
-
-      // Sector nodes along bus
-      ctx.textBaseline = "alphabetic";
-      for (const s of sectors) {
-        ctx.strokeStyle = s.locked ? "#10b981" : "#ec4899";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(s.x, busY);
-        ctx.lineTo(s.x, busY + 42);
-        ctx.stroke();
-
-        ctx.fillStyle = s.locked ? "rgba(16, 185, 129, 0.2)" : "#162033";
-        ctx.strokeStyle = s.locked ? "#10b981" : "#ec4899";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(s.x - 42, busY + 42, 84, 46, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "800 10px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(s.label, s.x, busY + 62);
-
-        ctx.fillStyle = s.locked ? "#34d399" : "#f472b6";
-        ctx.font = "700 9px system-ui, sans-serif";
-        ctx.fillText(s.locked ? "UNLOCKED" : "TARGET", s.x, busY + 77);
+      if (!modalBackdrop.classList.contains("open")) {
+        if (keys["arrowleft"] || keys["a"]) player.x -= player.speed;
+        if (keys["arrowright"] || keys["d"]) player.x += player.speed;
+        if (keys["arrowup"] || keys["w"]) player.y -= player.speed;
+        if (keys["arrowdown"] || keys["s"]) player.y += player.speed;
+        player.x = Math.max(10, Math.min(canvas.width - player.size - 10, player.x));
+        player.y = Math.max(10, Math.min(canvas.height - player.size - 10, player.y));
       }
 
-      // Shock pulses
-      for (const p of pulses) {
-        ctx.strokeStyle = `rgba(236, 72, 153, ${p.alpha})`;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+      // Ground
+      ctx.fillStyle = "#386641";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Active Signal Packet
-      if (!dead && !(invuln > 0 && Math.floor(invuln / 4) % 2 === 0)) {
-        ctx.fillStyle = "#ec4899";
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(packet.x, busY, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
+      // Pixel path
+      ctx.fillStyle = "#d4a373";
+      ctx.fillRect(425, 140, 50, 240);
+      ctx.fillRect(150, 225, 600, 46);
 
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "800 10px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("MARIBEL // SIGNAL", packet.x, busY - 20);
-      }
+      // Zones
+      quests.forEach(q => {
+        const done = completed.has(q.id);
+        ctx.fillStyle = "#14111f";
+        ctx.fillRect(q.x - 4, q.y - 4, q.w + 8, q.h + 8);
+        ctx.fillStyle = done ? "#2b2d42" : q.color;
+        ctx.fillRect(q.x, q.y, q.w, q.h);
 
-      // KO overlay
-      if (dead) {
-        ctx.fillStyle = "rgba(6, 9, 17, 0.78)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 15px Courier New";
+        ctx.fillText(q.name, q.x + 14, q.y + 32);
+        ctx.font = "12px Courier New";
+        ctx.fillStyle = done ? "#06d6a0" : "#ffd166";
+        ctx.fillText(done ? "[CLEARED]" : "[CLICK / ENTER]", q.x + 14, q.y + 56);
+      });
 
-        ctx.fillStyle = "#f43f5e";
-        ctx.font = "900 26px system-ui, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("SYSTEM INTEGRITY LOST", canvas.width / 2, 152);
+      // Player (Maribel pixel sprite)
+      ctx.fillStyle = "#000";
+      ctx.fillRect(player.x - 2, player.y - 2, player.size + 4, player.size + 4);
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(player.x + 4, player.y, 14, 9);
+      ctx.fillStyle = "#111";
+      ctx.fillRect(player.x + 2, player.y + 9, 18, 13);
 
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "600 13px system-ui, sans-serif";
-        ctx.fillText("Press R or click below to reboot.", canvas.width / 2, 180);
-
-        ctx.fillStyle = "#38bdf8";
-        ctx.beginPath();
-        ctx.roundRect(canvas.width / 2 - 75, 210, 150, 40, 10);
-        ctx.fill();
-
-        ctx.fillStyle = "#06101d";
-        ctx.font = "800 12px system-ui, sans-serif";
-        ctx.fillText("REBOOT (R)", canvas.width / 2, 234);
-      }
+      requestAnimationFrame(draw);
     }
 
-    function loop() {
-      update();
-      draw();
-      requestAnimationFrame(loop);
-    }
-
-    syncHud();
-    renderRecords();
-    loop();
+    draw();
   </script>
 </body>
 </html>
