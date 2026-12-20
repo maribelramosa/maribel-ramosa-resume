@@ -7,8 +7,8 @@
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     :root {
-      --panel: #4a0e35;
-      --frame: #fff0f7;
+      --panel: #3b092b;
+      --frame: #fff2f8;
       --gold: #ffe066;
       --hot: #ff2e88;
       --soft: #ff9ec7;
@@ -16,7 +16,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(180deg, #ff5ca1 0%, #ff9ec7 60%, #ffd6e8 100%);
+      background: linear-gradient(180deg, #ff569e 0%, #ff9bc5 55%, #ffd9ea 100%);
       color: #fff8fc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
@@ -27,10 +27,10 @@
     }
     .hud {
       width: 100%;
-      max-width: 1080px;
-      background: rgba(74, 14, 53, 0.96);
+      max-width: 1120px;
+      background: rgba(59, 9, 43, 0.96);
       border: 4px solid var(--frame);
-      box-shadow: 0 7px 0 #26041b;
+      box-shadow: 0 7px 0 #220318;
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
@@ -48,57 +48,46 @@
     }
     .title { font-size: 15px; font-weight: bold; color: var(--gold); }
     .sub { font-size: 11px; color: #ffd6e8; }
-    .controls-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
     .pill {
-      background: #26041b;
+      background: #220318;
       border: 2px solid var(--soft);
       padding: 5px 10px;
       font-weight: bold;
     }
     .btn {
       background: var(--gold);
-      color: #26041b;
+      color: #220318;
       border: 3px solid var(--frame);
       padding: 6px 12px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #26041b;
+      box-shadow: 0 3px 0 #220318;
     }
     .btn:active { transform: translateY(2px); }
     .stage {
       position: relative;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       border: 4px solid var(--frame);
-      box-shadow: 0 12px 0 #26041b;
+      box-shadow: 0 12px 0 #220318;
       overflow: hidden;
-      background: #ff85b8;
+      background: #ff7ab5;
     }
-    canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-    .card {
-      position: absolute;
-      left: 18px; right: 18px; bottom: 18px;
-      background: rgba(54, 8, 39, 0.96);
-      border: 4px solid var(--gold);
-      box-shadow: 0 7px 0 #1c0213;
-      padding: 14px 18px;
-      display: none;
-      z-index: 20;
-    }
-    .card.open { display: block; }
-    .card-top {
-      display: flex; justify-content: space-between; align-items: center;
-      color: var(--gold); font-weight: bold; font-size: 15px; margin-bottom: 6px;
-    }
-    .card-body { font-size: 13px; line-height: 1.55; }
-    .card-body ul { margin: 6px 0 0; padding-left: 18px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag { background: #751653; border: 2px solid #ffb3d4; padding: 2px 8px; font-size: 11px; }
+    canvas { display: block; width: 100%; height: auto; cursor: grab; }
+    canvas:active { cursor: grabbing; }
     .foot {
-      width: 100%; max-width: 1080px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 8px; font-size: 12px; color: #3b0a2a; font-weight: bold;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #3b092b;
+      font-weight: bold;
     }
     .touch { display: none; gap: 8px; }
     @media (max-width: 780px) { .touch { display: flex; } }
@@ -112,42 +101,34 @@
           <rect x="7" y="4" width="28" height="26" rx="9" fill="#2b1329"/>
           <rect x="11" y="10" width="20" height="16" rx="6" fill="#f4c095"/>
           <rect x="10" y="7" width="22" height="5" rx="2" fill="#2b1329"/>
-          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
-          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff0f7" stroke-width="1.6"/>
+          <rect x="12" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
+          <rect x="22" y="15" width="8" height="5" fill="none" stroke="#fff2f8" stroke-width="1.6"/>
           <circle cx="16" cy="17.5" r="1.4" fill="#2b1329"/>
           <circle cx="26" cy="17.5" r="1.4" fill="#2b1329"/>
           <path d="M18 23 Q21 26 24 23" stroke="#ff2e88" stroke-width="1.8" fill="none"/>
           <rect x="9" y="29" width="24" height="12" rx="4" fill="#4a0e35"/>
-          <polygon points="19,29 23,29 21,38" fill="#fff0f7"/>
+          <polygon points="19,29 23,29 21,38" fill="#fff2f8"/>
         </svg>
       </div>
       <div>
         <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Pink Journey Edition</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Polished Pink Walk</div>
       </div>
     </div>
-    <div class="controls-hud">
-      <div class="pill" id="zonePill">LEVEL 1: ABOUT</div>
-      <div class="pill" id="seenPill">SEEN: 0 / 4</div>
+    <div class="controls">
+      <div class="pill" id="secPill">LEVEL 1: ABOUT</div>
+      <div class="pill" id="progPill">PROGRESS: 0%</div>
       <button class="btn" id="sfxBtn">SOUND: ON</button>
-      <button class="btn" id="skipBtn">NEXT LEVEL ▶</button>
       <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
   <div class="stage">
-    <canvas id="game" width="1080" height="490"></canvas>
-    <div class="card" id="card">
-      <div class="card-top">
-        <span id="cardTitle">Resume Section</span>
-        <button class="btn" id="cardClose" style="padding:3px 10px;font-size:11px;">CLOSE [ESC]</button>
-      </div>
-      <div class="card-body" id="cardBody"></div>
-    </div>
+    <canvas id="game" width="1120" height="510"></canvas>
   </div>
 
   <div class="foot">
-    <div>Walk: A/D or ←/→ • Jump/Swim: W/↑/Space • Click any Level Board to read</div>
+    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Scroll wheel to glide</div>
     <div class="touch">
       <button class="btn" id="tL">◀</button>
       <button class="btn" id="tR">▶</button>
@@ -160,12 +141,24 @@
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
+    const GROUND_Y = 415;
+    const WORLD_W = 5520;
+    const PIT_START = 1660;
+    const PIT_END = 1775;
+    const UW_START = 1660;
+    const UW_END = 3040;
+    const OJT_START = 3040;
+    const OJT_END = 4220;
+    const BALLOON_X = 5160;
+
     let soundOn = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let stepTick = 0;
+    let lastZone = "";
+    let toast = { text: "", alpha: 0 };
 
-    function tone(freq, dur = 0.09, type = "triangle", vol = 0.07) {
+    function tone(freq, dur = 0.08, type = "triangle", vol = 0.06) {
       if (!soundOn) return;
       if (!actx) actx = new AudioCtx();
       const o = actx.createOscillator();
@@ -181,163 +174,98 @@
     }
 
     function chime() {
-      tone(523.25, 0.1, "triangle", 0.08);
-      setTimeout(() => tone(659.25, 0.1, "triangle", 0.08), 85);
-      setTimeout(() => tone(783.99, 0.18, "triangle", 0.09), 170);
+      tone(523.25, 0.09, "triangle", 0.075);
+      setTimeout(() => tone(659.25, 0.09, "triangle", 0.075), 85);
+      setTimeout(() => tone(783.99, 0.18, "triangle", 0.085), 170);
     }
 
-    const GROUND_Y = 398;
-    const WORLD_W = 5050;
-
-    const zones = [
-      {
-        id: "lvl1", name: "LEVEL 1: ABOUT", x: 520, seen: false,
-        title: "LEVEL 1 — ABOUT & EDUCATION",
-        html: `<p><strong>Maribel R. Ramosa</strong> • Elias Aldana Tabon 2, Las Piñas City</p>
-               <p><strong>Objective:</strong> Apply academic knowledge, extracurricular experiences, and practical skills while developing technical, communication, and problem-solving skills.</p>
-               <ul>
-                 <li><strong>BS in Computer Engineering</strong> (2024 - Present) — PUP Parañaque Campus</li>
-                 <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
-               </ul>`
-      },
-      {
-        id: "lvl2", name: "LEVEL 2: SKILLS", x: 1760, seen: false,
-        title: "LEVEL 2 — COMPETENCIES & TECHNICAL MATRIX",
-        html: `<div class="tags">
-          <span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Problem-Solving</span>
-          <span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Time Management</span>
-          <span class="tag">Organization</span><span class="tag">Attention to Detail</span><span class="tag">Willingness to Learn</span>
-        </div>`
-      },
-      {
-        id: "lvl3", name: "LEVEL 3: EXPERIENCE", x: 2980, seen: false,
-        title: "LEVEL 3 — WORK EXPERIENCE (OJT)",
-        html: `<p><strong>IT Intern (OJT)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p>
-               <ul>
-                 <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
-                 <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
-               </ul>`
-      },
-      {
-        id: "lvl4", name: "LEVEL 4: PROJECTS & REF", x: 4220, seen: false,
-        title: "LEVEL 4 — ACADEMIC PROJECTS & REFERENCE",
-        html: `<ul>
-          <li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware)</li>
-          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
-          <li><strong>Numerical Methods Final Project</strong> (Software/Coding)</li>
-          <li><strong>Operating System Final Project</strong> (Software/Coding)</li>
-        </ul>
-        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor) • 09218889227 • kenneth.abaja08@gmail.com</p>
-        <p><strong>Contact:</strong> 09916701167 • maribelramosa10@gmail.com</p>`
-      }
-    ];
-
-    const skillRows = ["SKILLS", "HARDWARE", "SOFTWARE", "SOFT SKILLS"];
-    const skillCols = ["CORE", "APPLIED", "PROJECT", "READY"];
-
     const player = {
-      x: 90, y: GROUND_Y - 48, w: 32, h: 48,
-      vx: 0, vy: 0, speed: 4.0, facing: 1, walk: 0,
+      x: 110, y: GROUND_Y - 48, w: 32, h: 48,
+      vx: 0, vy: 0, speed: 4.5, facing: 1, walk: 0,
       inBalloon: false, balloonY: 0, dropping: false
     };
     let cameraX = 0;
     const keys = {};
 
-    const card = document.getElementById("card");
-    const cardTitle = document.getElementById("cardTitle");
-    const cardBody = document.getElementById("cardBody");
-
-    function openZone(z) {
-      if (!z.seen) { z.seen = true; chime(); }
-      else tone(640, 0.08, "triangle", 0.06);
-      cardTitle.textContent = z.title;
-      cardBody.innerHTML = z.html;
-      card.classList.add("open");
-      syncHud();
-    }
-
-    function currentZone() {
-      if (player.x < 1180) return zones[0];
-      if (player.x < 2380) return zones[1];
-      if (player.x < 3620) return zones[2];
-      return zones[3];
-    }
-
-    function syncHud() {
-      const z = currentZone();
-      const seen = zones.filter(item => item.seen).length;
-      document.getElementById("zonePill").textContent = z.name;
-      document.getElementById("seenPill").textContent = `SEEN: ${seen} / 4`;
-    }
-
-    function jumpOrSwim() {
-      const underwater = player.x >= 1180 && player.x <= 2380;
-      if (underwater) {
-        player.vy = -5.5;
-        tone(420, 0.07, "sine", 0.06);
-      } else if (player.y >= GROUND_Y - player.h - 1) {
-        player.vy = -9.4;
-        tone(480, 0.08, "sine", 0.07);
-      }
-    }
+    const confetti = Array.from({ length: 36 }, (_, i) => ({
+      x: BALLOON_X - 180 + (i * 19) % 360,
+      y: 60 + (i * 37) % 340,
+      s: 4 + (i % 4),
+      col: ["#ffe066", "#fff2f8", "#ff2e88", "#ff9ec7"][i % 4],
+      spd: 0.5 + (i % 3) * 0.25
+    }));
 
     document.getElementById("sfxBtn").onclick = (e) => {
       soundOn = !soundOn;
       e.target.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
     };
-    document.getElementById("cardClose").onclick = () => card.classList.remove("open");
-    document.getElementById("skipBtn").onclick = () => {
-      const next = zones.find(z => !z.seen) || zones[0];
-      player.x = next.x + 16;
-      player.y = GROUND_Y - player.h;
-      player.inBalloon = false;
-      openZone(next);
-    };
     document.getElementById("resetBtn").onclick = () => {
-      player.x = 90; player.y = GROUND_Y - player.h; player.vx = 0; player.vy = 0;
+      player.x = 110; player.y = GROUND_Y - 48; player.vx = 0; player.vy = 0;
       player.inBalloon = false; player.dropping = false;
-      zones.forEach(z => z.seen = false);
-      card.classList.remove("open");
-      syncHud();
+      lastZone = "";
+      toast.alpha = 0;
     };
+
+    function hop() {
+      const underwater = player.x >= UW_START && player.x <= UW_END;
+      if (underwater) {
+        player.vy = -5.6;
+        tone(430, 0.07, "sine", 0.06);
+      } else if (player.y >= GROUND_Y - player.h - 1) {
+        player.vy = -9.6;
+        tone(500, 0.08, "sine", 0.07);
+      }
+    }
 
     const bind = (id, k) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.onpointerdown = () => keys[k] = true;
       el.onpointerup = el.onpointerleave = () => keys[k] = false;
     };
     bind("tL", "arrowleft");
     bind("tR", "arrowright");
-    document.getElementById("tJ").onpointerdown = jumpOrSwim;
+    const tJ = document.getElementById("tJ");
+    if (tJ) tJ.onpointerdown = hop;
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === "escape") card.classList.remove("open");
-      if (k === " " || k === "w" || k === "arrowup") jumpOrSwim();
+      if (k === " " || k === "w" || k === "arrowup") hop();
     });
     window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (player.inBalloon) return;
+      player.facing = e.deltaY >= 0 ? 1 : -1;
+      player.x = Math.max(40, Math.min(WORLD_W - 140, player.x + e.deltaY * 0.45));
+      player.walk += 0.35;
+    }, { passive: false });
 
-    canvas.addEventListener("click", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width) + cameraX;
-      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      for (const z of zones) {
-        if (mx >= z.x - 25 && mx <= z.x + 135 && my >= GROUND_Y - 165 && my <= GROUND_Y) {
-          openZone(z);
-          return;
-        }
-      }
-    });
+    function getZoneName() {
+      if (player.x < 1180) return "LEVEL 1: ABOUT";
+      if (player.x < UW_START) return "EDUCATION & CONTACT";
+      if (player.x < UW_END) return "LEVEL 2: SKILLS MATRIX";
+      if (player.x < OJT_END) return "LEVEL 3: OJT EXPERIENCE";
+      return "LEVEL 4: PROJECTS & BALLOON";
+    }
 
     function update() {
-      const underwater = player.x >= 1180 && player.x <= 2380;
-      const pitEdge = player.x > 1120 && player.x < 1210 && player.y >= GROUND_Y - player.h - 2;
+      const zone = getZoneName();
+      if (zone !== lastZone) {
+        lastZone = zone;
+        toast = { text: zone, alpha: 1.4 };
+        if (player.x > 160) chime();
+      }
+      if (toast.alpha > 0) toast.alpha = Math.max(0, toast.alpha - 0.012);
 
-      if (pitEdge && !player.dropping) {
+      const underwater = player.x >= UW_START && player.x <= UW_END;
+      const overPit = player.x > PIT_START - 12 && player.x < PIT_END;
+
+      if (overPit && !player.dropping && player.y >= GROUND_Y - player.h - 2) {
         player.dropping = true;
-        player.vy = 7.6;
-        tone(320, 0.22, "sawtooth", 0.05);
+        player.vy = 7.8;
+        tone(290, 0.22, "sawtooth", 0.045);
       }
 
       if (!player.inBalloon) {
@@ -345,34 +273,41 @@
         if (keys["arrowleft"] || keys["a"]) { player.vx = -player.speed; player.facing = -1; }
         if (keys["arrowright"] || keys["d"]) { player.vx = player.speed; player.facing = 1; }
         if (player.vx !== 0) {
-          player.walk += 0.22;
+          player.walk += 0.24;
           stepTick++;
           if (!underwater && player.y >= GROUND_Y - player.h - 1 && stepTick % 16 === 0) {
-            tone(260 + (stepTick % 24) * 2, 0.04, "triangle", 0.03);
+            tone(260 + (stepTick % 20) * 2, 0.04, "triangle", 0.03);
           }
         }
-        player.x = Math.max(20, Math.min(WORLD_W - 80, player.x + player.vx));
+        player.x = Math.max(40, Math.min(WORLD_W - 140, player.x + player.vx));
 
         if (underwater) {
-          player.vy += 0.14;
-          player.vy = Math.max(-4.5, Math.min(2.6, player.vy));
+          player.vy += 0.13;
+          player.vy = Math.max(-4.5, Math.min(2.3, player.vy));
           player.y += player.vy;
-          if (player.y < 140) player.y = 140;
+          if (player.y < 155) player.y = 155;
           if (player.y > GROUND_Y - player.h) player.y = GROUND_Y - player.h;
         } else {
-          player.vy += 0.5;
+          player.vy += 0.52;
           player.y += player.vy;
-          if (player.y >= GROUND_Y - player.h) {
-            player.y = GROUND_Y - player.h;
+          const floorY = overPit ? canvas.height + 120 : GROUND_Y - player.h;
+          if (player.y >= floorY) {
+            player.y = floorY;
+            player.vy = 0;
+            player.dropping = false;
+          }
+          if (player.y > canvas.height + 40) {
+            player.x = PIT_END + 10;
+            player.y = GROUND_Y - 120;
             player.vy = 0;
             player.dropping = false;
           }
         }
 
-        if (player.x >= 4780) {
+        if (player.x >= BALLOON_X - 15) {
           player.inBalloon = true;
           player.balloonY = player.y;
-          openZone(zones[3]);
+          chime();
         }
       } else {
         player.balloonY -= 1.25;
@@ -380,14 +315,61 @@
         if (player.balloonY < 95) player.balloonY = 95;
       }
 
-      for (const z of zones) {
-        if (!z.seen && Math.abs((player.x + player.w / 2) - (z.x + 54)) < 26) {
-          openZone(z);
+      const pct = Math.min(100, Math.round(((player.x - 40) / (BALLOON_X - 40)) * 100));
+      document.getElementById("secPill").textContent = zone;
+      document.getElementById("progPill").textContent = `PROGRESS: ${pct}%`;
+
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.27));
+    }
+
+    function wrapLines(text, maxChars) {
+      const words = text.split(" ");
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if ((cur + " " + w).trim().length > maxChars) {
+          lines.push(cur.trim());
+          cur = w;
+        } else {
+          cur = (cur + " " + w).trim();
         }
       }
+      if (cur) lines.push(cur);
+      return lines;
+    }
 
-      syncHud();
-      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.29));
+    function cardBox(x, y, w, h, head, paragraphs, bg = "#5a103b", accent = "#ffe066") {
+      // Soft shadow
+      ctx.fillStyle = "rgba(34, 3, 24, 0.45)";
+      ctx.fillRect(x + 6, y + 6, w, h);
+      // Body
+      ctx.fillStyle = bg;
+      ctx.fillRect(x, y, w, h);
+      // Header bar
+      ctx.fillStyle = "#3b092b";
+      ctx.fillRect(x, y, w, 30);
+      // Border
+      ctx.strokeStyle = "#fff2f8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x, y, w, h);
+
+      ctx.fillStyle = accent;
+      ctx.font = "bold 13px Courier New";
+      ctx.fillText(head, x + 12, y + 20);
+
+      ctx.fillStyle = "#fff8fc";
+      ctx.font = "bold 11.5px Courier New";
+      let ly = y + 48;
+      const maxChars = Math.max(18, Math.floor((w - 24) / 7.2));
+      for (const p of paragraphs) {
+        for (const line of wrapLines(p, maxChars)) {
+          if (ly < y + h - 10) {
+            ctx.fillText(line, x + 12, ly);
+            ly += 17;
+          }
+        }
+        ly += 4;
+      }
     }
 
     function drawMaribel(t) {
@@ -399,127 +381,129 @@
       ctx.fillStyle = "#f4c095"; ctx.fillRect(x + 7, y + 5, 18, 14);
       ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 7, y + 4, 18, 4);
       const ox = player.facing * 2;
-      ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 1.5;
       ctx.strokeRect(x + 8 + ox, y + 9, 6, 5);
       ctx.strokeRect(x + 17 + ox, y + 9, 6, 5);
-      ctx.fillStyle = "#2b1329";
-      ctx.fillRect(x + 10 + ox, y + 11, 2, 2);
-      ctx.fillRect(x + 19 + ox, y + 11, 2, 2);
+      ctx.fillStyle = "#2b1329"; ctx.fillRect(x + 10 + ox, y + 11, 2, 2); ctx.fillRect(x + 19 + ox, y + 11, 2, 2);
       ctx.fillStyle = "#ff2e88"; ctx.fillRect(x + 13 + ox, y + 16, 6, 2);
       ctx.fillStyle = "#691442"; ctx.fillRect(x + 5, y + 20, 22, 15);
-      ctx.fillStyle = "#fff0f7"; ctx.fillRect(x + 14, y + 20, 4, 11);
+      ctx.fillStyle = "#fff2f8"; ctx.fillRect(x + 14, y + 20, 4, 11);
       ctx.fillStyle = "#691442";
       ctx.fillRect(x + 1, y + 22 + swing * 0.4, 5, 10);
       ctx.fillRect(x + 26, y + 22 - swing * 0.4, 5, 10);
-      ctx.fillStyle = "#3b0a2a";
+      ctx.fillStyle = "#3b092b";
       ctx.fillRect(x + 8, y + 35 + swing * 0.5, 6, 13);
       ctx.fillRect(x + 18, y + 35 - swing * 0.5, 6, 13);
     }
 
     function draw(t = 0) {
+      // Sky gradient
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-      sky.addColorStop(0, "#ff5ca1");
-      sky.addColorStop(1, "#ffd6e8");
+      sky.addColorStop(0, "#ff569e");
+      sky.addColorStop(1, "#ffd9ea");
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Intro Title Wall (like Robby Leonard wall in video)
-      const wX = 95 - cameraX;
+      // Parallax clouds & hills
+      ctx.fillStyle = "rgba(255, 242, 248, 0.72)";
+      for (let i = 0; i < 18; i++) {
+        const cx = i * 340 - (cameraX * 0.22) % 340;
+        ctx.fillRect(cx + 20, 48 + (i % 2) * 24, 96, 20);
+        ctx.fillRect(cx + 42, 34 + (i % 2) * 24, 54, 16);
+      }
+      ctx.fillStyle = "rgba(255, 128, 184, 0.55)";
+      for (let i = 0; i < 18; i++) {
+        const hx = i * 380 - (cameraX * 0.42) % 380;
+        ctx.beginPath(); ctx.arc(hx + 150, GROUND_Y, 135, Math.PI, 0); ctx.fill();
+      }
+
+      // 1. Intro + Level 1 About
+      cardBox(80 - cameraX, 125, 310, 148, "INTERACTIVE RESUME OF", [
+        "MARIBEL R. RAMOSA",
+        "BS Computer Engineering",
+        "PUP Parañaque Campus",
+        "Elias Aldana Tabon 2, Las Piñas"
+      ], "#ff2e88");
+
       ctx.fillStyle = "#ff2e88";
-      ctx.fillRect(wX, 135, 250, 120);
-      ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 4;
-      ctx.strokeRect(wX, 135, 250, 120);
-      ctx.fillStyle = "#ffe066"; ctx.font = "bold 14px Courier New";
-      ctx.fillText("INTERACTIVE RESUME OF", wX + 16, 166);
-      ctx.font = "bold 20px Courier New";
-      ctx.fillText("MARIBEL RAMOSA", wX + 16, 200);
-      ctx.font = "bold 12px Courier New";
-      ctx.fillText("PUP PARAÑAQUE • CpE", wX + 16, 228);
-
-      // Underwater Matrix Zone (1180..2380)
-      const uwX = 1180 - cameraX;
-      ctx.fillStyle = "#9d174d";
-      ctx.fillRect(uwX, 0, 1200, canvas.height);
-      ctx.strokeStyle = "rgba(255, 224, 102, 0.35)";
-      ctx.lineWidth = 2;
-      for (let r = 0; r < 4; r++) {
-        const ry = 135 + r * 52;
-        ctx.beginPath(); ctx.moveTo(uwX + 140, ry); ctx.lineTo(uwX + 1080, ry); ctx.stroke();
-        ctx.fillStyle = "#ffe066"; ctx.font = "bold 12px Courier New";
-        ctx.fillText(skillRows[r], uwX + 24, ry - 8);
-      }
-      for (let c = 0; c < 4; c++) {
-        const cx = uwX + 210 + c * 210;
-        ctx.fillStyle = "#ff2e88";
-        ctx.fillRect(cx - 48, 62, 104, 28);
-        ctx.fillStyle = "#fff0f7"; ctx.font = "bold 12px Courier New";
-        ctx.fillText(skillCols[c], cx - 32, 81);
-        for (let r = 0; r < 3; r++) {
-          ctx.fillStyle = "#fbcfe8";
-          ctx.fillRect(cx - 34, 105 + r * 52, 76, 30);
-          ctx.fillStyle = "#4a0e35"; ctx.font = "bold 11px Courier New";
-          ctx.fillText("★★★", cx - 18, 124 + r * 52);
-        }
-      }
-
-      // Crane & Factory in OJT Zone (2380..3620)
-      const crX = 2890 - cameraX;
-      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 22, 105); ctx.lineTo(crX + 245, 125);
-      ctx.stroke();
-      ctx.fillStyle = "#691442";
-      ctx.fillRect(crX + 140, GROUND_Y - 120, 230, 120);
+      ctx.fillRect(475 - cameraX, GROUND_Y - 135, 18, 135);
+      ctx.fillRect(590 - cameraX, GROUND_Y - 135, 18, 135);
+      ctx.fillRect(462 - cameraX, GROUND_Y - 166, 158, 34);
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 3;
+      ctx.strokeRect(462 - cameraX, GROUND_Y - 166, 158, 34);
       ctx.fillStyle = "#ffe066"; ctx.font = "bold 13px Courier New";
-      ctx.fillText("ONEWORLD ALLIANCE", crX + 158, GROUND_Y - 82);
-      ctx.fillText("LOGISTICS CORP (OJT)", crX + 158, GROUND_Y - 60);
+      ctx.fillText("LEVEL 1 • ABOUT", 476 - cameraX, GROUND_Y - 144);
 
-      // Ground & Hazard Stripes
-      ctx.fillStyle = "#7a1c4b";
-      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
-      ctx.fillStyle = "#ff2e88";
-      ctx.fillRect(0, GROUND_Y, canvas.width, 18);
+      cardBox(690 - cameraX, 125, 410, 155, "OBJECTIVE & EDUCATION", [
+        "Goal: Apply academic & practical skills while growing in tech, comms, and problem-solving.",
+        "2024–Present: BS CpE, PUP Parañaque",
+        "2022–2024: SHS, Holy Rosary Academy"
+      ]);
 
-      const hzX = 2380 - cameraX;
+      // 2. Contact card before drop
+      cardBox(1180 - cameraX, 145, 390, 130, "CONTACT DETAILS", [
+        "Mobile: 09916701167",
+        "Email: maribelramosa10@gmail.com",
+        "Las Piñas City, Metro Manila"
+      ], "#831843");
+
+      // 3. Underwater Skills Matrix (smooth transition + animated waves)
+      const uwX = UW_START - cameraX;
+      const uwW = UW_END - UW_START;
+      const uwGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      uwGrad.addColorStop(0, "#be185d");
+      uwGrad.addColorStop(1, "#500724");
+      ctx.fillStyle = uwGrad;
+      ctx.fillRect(uwX, 0, uwW, canvas.height);
+
+      // Animated waterline
       ctx.fillStyle = "#ffe066";
-      ctx.fillRect(hzX, GROUND_Y - 12, 1240, 12);
-      ctx.fillStyle = "#3b0a2a";
-      for (let sx = 0; sx < 1240; sx += 36) ctx.fillRect(hzX + sx, GROUND_Y - 12, 16, 12);
-
-      // Level Arches
-      for (const z of zones) {
-        const zx = z.x - cameraX;
-        ctx.fillStyle = z.seen ? "#ff85b8" : "#ff2e88";
-        ctx.fillRect(zx, GROUND_Y - 128, 18, 128);
-        ctx.fillRect(zx + 92, GROUND_Y - 128, 18, 128);
-        ctx.fillRect(zx - 16, GROUND_Y - 158, 142, 34);
-        ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 3;
-        ctx.strokeRect(zx - 16, GROUND_Y - 158, 142, 34);
-        ctx.fillStyle = "#ffe066"; ctx.font = "bold 12px Courier New";
-        ctx.fillText((z.seen ? "✓ " : "") + z.name, zx - 6, GROUND_Y - 136);
+      for (let wx = 0; wx < uwW; wx += 28) {
+        const wy = 18 + Math.sin(t * 0.006 + wx * 0.04) * 5;
+        ctx.fillRect(uwX + wx, wy, 18, 6);
       }
 
-      // Hot-Air Balloon at Finish
-      const blX = 4796 - cameraX;
-      const blY = player.inBalloon ? player.balloonY - 135 : GROUND_Y - 180;
-      ctx.fillStyle = "#ff2e88";
-      ctx.beginPath(); ctx.arc(blX, blY, 44, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = "#ffe066";
-      ctx.beginPath(); ctx.arc(blX, blY, 22, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = "#691442";
-      ctx.fillRect(blX - 20, blY + 42, 40, 24);
+      // Rising bubbles
+      ctx.fillStyle = "rgba(255, 224, 240, 0.35)";
+      for (let b = 0; b < 22; b++) {
+        const bx = uwX + ((b * 63) % (uwW - 40)) + 20;
+        const by = canvas.height - ((t * 0.055 + b * 44) % canvas.height);
+        ctx.beginPath(); ctx.arc(bx, by, 4 + (b % 4), 0, Math.PI * 2); ctx.fill();
+      }
 
-      drawMaribel(t);
-    }
+      const matrix = [
+        ["ARDUINO", ["Fire Detector & Alarm System", "Circuit assembly & testing", "Rating: ★★★"]],
+        ["RECTIFIER", ["AC to DC Converter", "Hardware build & check", "Rating: ★★★"]],
+        ["NUMERICAL", ["Numerical Methods Project", "Coding & validation", "Rating: ★★★"]],
+        ["OS / SOFT", ["Operating System Project", "Simulation & docs", "Rating: ★★★"]]
+      ];
+      matrix.forEach((m, i) => {
+        cardBox(uwX + 55 + i * 320, 82, 290, 122, m[0], m[1], "#6b1144");
+      });
 
-    function loop(t = 0) {
-      update();
-      draw(t);
-      requestAnimationFrame(loop);
-    }
+      cardBox(uwX + 110, 232, 1080, 108, "KEY COMPETENCIES MATRIX", [
+        "Communication • Teamwork & Collaboration • Problem-Solving • Critical Thinking • Adaptability",
+        "Time Management • Organizational Skills • Attention to Detail • Willingness to Learn"
+      ], "#9d174d");
 
-    syncHud();
-    loop();
-  </script>
-</body>
-</html>
+      // 4. OJT & Crane Zone
+      const crX = 3280 - cameraX;
+      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 20, 100); ctx.lineTo(crX + 260, 130); ctx.stroke();
+      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(crX + 230, 128); ctx.lineTo(crX + 230, 200); ctx.stroke();
+
+      cardBox(3090 - cameraX, 132, 460, 152, "WORK EXPERIENCE (OJT)", [
+        "Oneworld Alliance Logistics Corporation",
+        "IT Intern • Parañaque City",
+        "• Data encoding and accurate record entry",
+        "• Basic hardware & software tech support"
+      ], "#691442");
+
+      // 5. Projects, Reference & Balloon Lift
+      cardBox(4270 - cameraX, 105, 410, 178, "ACADEMIC PROJECTS", [
+        "1. Fire Detector & Alarm System (Arduino)",
+        "2. Rectifier – AC to DC Converter",
+        "3. Numerical Methods Final Project",
+        "4. Operating System Final Project"
+      ], "#831843
