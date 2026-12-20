@@ -3,42 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel's Violet Pixel Resume</title>
+  <title>Maribel's Pixel Quest Resume (Platformer)</title>
   <style>
-    :root {
-      --bg1: #190b2e;
-      --bg2: #3b1766;
-      --card: #241242;
-      --card2: #341b5e;
-      --line: #c084fc;
-      --pink: #f472b6;
-      --gold: #fde047;
-      --mint: #4ade80;
-      --rose: #fb7185;
-      --text: #faf5ff;
-    }
     * { box-sizing: border-box; image-rendering: pixelated; }
     body {
       margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 10%, #7e22ce 0%, transparent 40%),
-        radial-gradient(circle at 85% 15%, #db2777 0%, transparent 35%),
-        linear-gradient(160deg, var(--bg1), var(--bg2));
-      color: var(--text);
+      background: #0d1326;
+      color: #f8fafc;
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px;
+      min-height: 100vh;
+      padding: 12px;
       gap: 10px;
     }
-    .hud {
+    .topbar {
       width: 100%;
-      max-width: 980px;
-      background: rgba(36, 18, 66, 0.95);
-      border: 4px solid var(--line);
-      box-shadow: 0 7px 0 #100621;
+      max-width: 960px;
+      background: #1b263b;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 6px 0 #070a14;
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
@@ -46,51 +31,55 @@
       align-items: center;
       gap: 10px;
     }
-    .title { font-size: 16px; font-weight: bold; color: var(--gold); }
-    .sub { font-size: 11px; color: #e9d5ff; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
-    .pill {
-      background: #140826;
-      border: 2px solid var(--pink);
-      padding: 5px 10px;
-      font-weight: bold;
+    .brand { font-size: 17px; font-weight: bold; color: #ffd166; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; align-items: center; }
+    .badge {
+      background: #0d1326;
+      border: 2px solid #06d6a0;
+      padding: 4px 10px;
     }
-    .pill.hp { border-color: var(--rose); color: #fda4af; }
+    .frame {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 10px 0 #070a14;
+      overflow: hidden;
+      background: #5c94fc;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .hud-help {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
     .btn {
-      background: linear-gradient(180deg, #f472b6, #c026d3);
-      color: #fff;
-      border: 2px solid #f5d0fe;
+      background: #ffd166;
+      color: #0d1326;
+      border: 3px solid #f4e8c1;
       padding: 6px 12px;
       font-family: inherit;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 3px 0 #100621;
+      box-shadow: 0 3px 0 #070a14;
     }
     .btn:active { transform: translateY(2px); }
-    .stage {
-      position: relative;
+    .touch-pad {
+      display: none;
       width: 100%;
-      max-width: 980px;
-      border: 4px solid var(--line);
-      box-shadow: 0 12px 0 #100621;
-      overflow: hidden;
-      background: #1c0c36;
+      max-width: 960px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-    .flash {
-      position: absolute;
-      inset: 0;
-      background: rgba(251, 113, 133, 0.36);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.14s ease;
-      z-index: 15;
-    }
-    .flash.on { opacity: 1; }
+    @media (max-width: 780px) { .touch-pad { display: flex; } }
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(12, 5, 24, 0.84);
+      background: rgba(5, 8, 18, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -100,65 +89,61 @@
     .modal-bg.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 590px;
-      background: var(--card);
-      border: 4px solid var(--pink);
-      box-shadow: 0 10px 0 #090314;
+      max-width: 580px;
+      background: #1b263b;
+      border: 4px solid #f4e8c1;
+      box-shadow: 0 10px 0 #000;
       padding: 20px;
       line-height: 1.55;
     }
-    .modal h2 { margin: 0 0 10px; color: var(--gold); font-size: 19px; }
-    .modal ul { margin: 8px 0 14px; padding-left: 18px; }
+    .modal h2 { margin: 0 0 10px; color: #ffd166; }
+    .modal ul { padding-left: 18px; margin: 8px 0 16px; }
     .modal li { margin-bottom: 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
-      background: var(--card2);
-      border: 2px solid var(--line);
+      display: inline-block;
+      background: #0d1326;
+      border: 2px solid #ffd166;
       padding: 3px 8px;
+      margin: 3px;
       font-size: 12px;
-    }
-    .foot {
-      width: 100%;
-      max-width: 980px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: #f3e8ff;
     }
   </style>
 </head>
 <body>
-  <div class="hud">
-    <div>
-      <div class="title">MARIBEL'S VIOLET PIXEL QUEST</div>
-      <div class="sub">BS Computer Engineering • PUP Parañaque • Click or WASD/Arrows to unlock 6 resume cards</div>
-    </div>
-    <div class="badges">
-      <div class="pill hp" id="hpPill">HP: ♥♥♥</div>
-      <div class="pill" id="progPill">CARDS: 0 / 6</div>
-      <button class="btn" id="sfxBtn">SFX: ON</button>
-      <button class="btn" id="resetBtn">RESTART</button>
+  <div class="topbar">
+    <div class="brand">MARIBEL'S PIXEL QUEST RESUME</div>
+    <div class="stats">
+      <div class="badge" id="hpText">HP: ♥♥♥</div>
+      <div class="badge" id="coinText">COINS: 0 / 5</div>
+      <div class="badge" id="flagText">FLAGS: 0 / 5</div>
+      <button class="btn" id="soundBtn">SFX: ON</button>
+      <button class="btn" id="restartBtn">RESTART</button>
     </div>
   </div>
 
-  <div class="stage">
-    <div class="flash" id="flash"></div>
-    <canvas id="game" width="980" height="520"></canvas>
+  <div class="frame">
+    <canvas id="game" width="960" height="460"></canvas>
   </div>
 
-  <div class="foot">
-    <div>Move: WASD / Arrows • Dodge Violet Glitches • Open all 6 cards to WIN!</div>
-    <div>09916701167 • maribelramosa10@gmail.com</div>
+  <div class="hud-help">
+    <div>A/D or ←/→: Run • W/↑/Space: Jump (Double Jump!) • Stomp enemies or touch Flags</div>
+    <div>Goal: Collect all 5 Coins &amp; reach the Castle!</div>
+  </div>
+
+  <div class="touch-pad">
+    <div style="display:flex; gap:8px;">
+      <button class="btn" id="leftBtn">◀</button>
+      <button class="btn" id="rightBtn">▶</button>
+    </div>
+    <button class="btn" id="jumpBtn">JUMP ▲</button>
   </div>
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h2 id="modalTitle">Resume Card</h2>
-      <div id="modalBody"></div>
+      <h2 id="modalTitle">Checkpoint</h2>
+      <div id="modalContent"></div>
       <div style="text-align:right; margin-top:14px;">
-        <button class="btn" id="modalClose">CONTINUE</button>
+        <button class="btn" id="closeModalBtn">KEEP PLAYING</button>
       </div>
     </div>
   </div>
@@ -167,264 +152,361 @@
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
-    const MAX_HP = 3;
-    let sfx = true;
+    let soundOn = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let actx = null;
-    function tone(freq, dur = 0.11, type = "square") {
-      if (!sfx) return;
-      if (!actx) actx = new AudioCtx();
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = type;
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(0.07, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
-      o.connect(g);
-      g.connect(actx.destination);
-      o.start();
-      o.stop(actx.currentTime + dur);
+    let audioCtx = null;
+    function beep(freq = 520, dur = 0.09, type = "square") {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
     }
 
-    const cards = [
+    const WORLD_W = 2900;
+    const GROUND_Y = 390;
+    let cameraX = 0;
+    let gameOver = false;
+    let onModalClose = null;
+
+    const player = {
+      x: 70, y: GROUND_Y - 42, w: 30, h: 42,
+      vx: 0, vy: 0, speed: 4.3, jumpPower: -12.2,
+      jumps: 0, hp: 3, invuln: 0, anim: 0
+    };
+
+    const platforms = [
+      { x: 0, y: GROUND_Y, w: WORLD_W, h: 70 },
+      { x: 280, y: 310, w: 150, h: 22 },
+      { x: 640, y: 270, w: 170, h: 22 },
+      { x: 1120, y: 300, w: 180, h: 22 },
+      { x: 1580, y: 260, w: 200, h: 22 },
+      { x: 2120, y: 295, w: 180, h: 22 },
+      { x: 2430, y: 245, w: 140, h: 22 }
+    ];
+
+    const checkpoints = [
       {
-        id: "obj", label: "OBJECTIVE", x: 75, y: 80, w: 250, h: 120,
-        title: "Career Objective — Maribel R. Ramosa",
-        html: `<p><strong>Location:</strong> Elias Aldana Tabon 2, Las Piñas City</p>
-               <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills as a responsible and adaptable individual.</p>`
+        id: "obj", x: 220, label: "OBJECTIVE", done: false,
+        title: "Stage 1: Career Objective",
+        html: `<p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
+               <p>To apply academic knowledge, extracurricular experiences, and practical skills in a professional environment while developing technical, communication, and problem-solving skills.</p>`
       },
       {
-        id: "edu", label: "EDUCATION", x: 365, y: 80, w: 250, h: 120,
-        title: "Education",
+        id: "edu", x: 710, label: "EDUCATION", done: false,
+        title: "Stage 2: Education",
         html: `<ul>
-          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — Polytechnic University of the Philippines (PUP) Parañaque Campus</li>
+          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — PUP Parañaque Campus</li>
           <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
         </ul>`
       },
       {
-        id: "ojt", label: "OJT / WORK", x: 655, y: 80, w: 250, h: 120,
-        title: "Work Experience — IT Intern",
-        html: `<p><strong>Oneworld Alliance Logistics Corporation</strong> (Parañaque City)</p>
+        id: "exp", x: 1210, label: "OJT GUILD", done: false,
+        title: "Stage 3: Work Experience",
+        html: `<p><strong>IT Intern (OJT)</strong> — Oneworld Alliance Logistics Corp., Parañaque City</p>
                <ul>
-                 <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
-                 <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
+                 <li>Data encoding and data entry for accurate records.</li>
+                 <li>Basic technical assistance for hardware and software.</li>
                </ul>`
       },
       {
-        id: "proj", label: "PROJECTS", x: 75, y: 325, w: 250, h: 120,
-        title: "Academic Projects",
+        id: "proj", x: 1690, label: "PROJECTS", done: false,
+        title: "Stage 4: Academic Projects",
         html: `<ul>
-          <li><strong>Fire Detector & Alarm System</strong> (Arduino/Hardware)</li>
+          <li><strong>Fire Detector &amp; Alarm System</strong> (Arduino / Hardware)</li>
           <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
-          <li><strong>Numerical Methods Final Project</strong> (Software/Coding)</li>
-          <li><strong>Operating System Final Project</strong> (Software/Coding)</li>
+          <li><strong>Numerical Methods Final Project</strong> (Software / Coding)</li>
+          <li><strong>Operating System Final Project</strong> (Software / Coding)</li>
         </ul>`
       },
       {
-        id: "skills", label: "SKILLS", x: 365, y: 325, w: 250, h: 120,
-        title: "Key Competencies",
-        html: `<div class="chips">
+        id: "skills", x: 2210, label: "SKILLS & REF", done: false,
+        title: "Stage 5: Competencies & Reference",
+        html: `<div>
           <span class="chip">Communication</span><span class="chip">Teamwork</span>
           <span class="chip">Problem-Solving</span><span class="chip">Critical Thinking</span>
           <span class="chip">Adaptability</span><span class="chip">Time Management</span>
           <span class="chip">Organization</span><span class="chip">Attention to Detail</span>
-          <span class="chip">Willingness to Learn</span>
-        </div>`
-      },
-      {
-        id: "ref", label: "CONTACT & REF", x: 655, y: 325, w: 250, h: 120,
-        title: "Contact & Reference",
-        html: `<p><strong>Maribel R. Ramosa</strong><br/>09916701167 • maribelramosa10@gmail.com</p>
-               <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>09218889227 • kenneth.abaja08@gmail.com</p>`
+        </div>
+        <p style="margin-top:12px;"><strong>Reference:</strong> Kenneth E. Abaja (College Instructor) • 09218889227 • kenneth.abaja08@gmail.com</p>
+        <p><strong>Contact:</strong> 09916701167 • maribelramosa10@gmail.com • Las Piñas City</p>`
       }
     ];
 
-    const glitches = [
-      { x: 345, y: 265, vx: 2.1, vy: 1.2, r: 18 },
-      { x: 635, y: 265, vx: -2.2, vy: -1.3, r: 18 }
+    const coins = [
+      { x: 345, y: 265, r: 11, taken: false },
+      { x: 720, y: 225, r: 11, taken: false },
+      { x: 1205, y: 255, r: 11, taken: false },
+      { x: 1675, y: 215, r: 11, taken: false },
+      { x: 2495, y: 200, r: 11, taken: false }
     ];
 
-    const player = { x: 476, y: 250, w: 28, h: 36, speed: 3.8, hp: MAX_HP, invuln: 0, step: 0, dir: "down" };
-    const opened = new Set();
+    const enemies = [
+      { x: 500, y: GROUND_Y - 28, w: 32, h: 28, minX: 460, maxX: 640, vx: 1.5, alive: true },
+      { x: 1420, y: GROUND_Y - 28, w: 32, h: 28, minX: 1360, maxX: 1560, vx: 1.8, alive: true },
+      { x: 1960, y: GROUND_Y - 28, w: 32, h: 28, minX: 1890, maxX: 2100, vx: 2.0, alive: true }
+    ];
+
+    const castle = { x: 2690, y: GROUND_Y - 120, w: 110, h: 120, won: false };
     const keys = {};
-    let locked = false;
-    let ended = false;
 
     const modalBg = document.getElementById("modalBg");
-    const flash = document.getElementById("flash");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalContent = document.getElementById("modalContent");
 
-    function updateHud() {
-      document.getElementById("hpPill").textContent = "HP: " + "♥".repeat(player.hp) + "♡".repeat(MAX_HP - player.hp);
-      document.getElementById("progPill").textContent = `CARDS: ${opened.size} / 6`;
-    }
-
-    function showModal(title, html, onClose) {
-      locked = true;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = html;
+    function showModal(title, html, cb = null) {
+      keys["arrowleft"] = keys["arrowright"] = keys["a"] = keys["d"] = false;
+      player.vx = 0;
+      onModalClose = cb;
+      modalTitle.textContent = title;
+      modalContent.innerHTML = html;
       modalBg.classList.add("open");
-      document.getElementById("modalClose").onclick = () => {
-        modalBg.classList.remove("open");
-        locked = false;
-        if (onClose) onClose();
-      };
     }
 
-    function openCard(card) {
-      opened.add(card.id);
-      tone(740, 0.12, "triangle");
-      updateHud();
-      if (opened.size === cards.length) {
-        showModal(card.title, card.html, () => {
-          ended = true;
-          tone(988, 0.4, "triangle");
-          showModal("YOU WIN! VIOLET QUEST COMPLETE", `
-            <p>Na-unlock mo lahat ng 6 resume cards ni <strong>Maribel R. Ramosa</strong>!</p>
-            <p><strong>Email:</strong> maribelramosa10@gmail.com • <strong>Mobile:</strong> 09916701167</p>
-          `, () => resetGame());
-        });
-      } else {
-        showModal(card.title, card.html);
+    function updateHUD() {
+      const c = coins.filter(x => x.taken).length;
+      const f = checkpoints.filter(x => x.done).length;
+      document.getElementById("hpText").textContent = "HP: " + "♥".repeat(Math.max(0, player.hp)) + "♡".repeat(Math.max(0, 3 - player.hp));
+      document.getElementById("coinText").textContent = `COINS: ${c} / ${coins.length}`;
+      document.getElementById("flagText").textContent = `FLAGS: ${f} / ${checkpoints.length}`;
+    }
+
+    function jump() {
+      if (gameOver || modalBg.classList.contains("open")) return;
+      if (player.jumps < 2) {
+        player.vy = player.jumpPower;
+        player.jumps++;
+        beep(player.jumps === 1 ? 480 : 680, 0.09);
       }
     }
 
-    function resetGame() {
-      opened.clear();
-      player.x = 476; player.y = 250; player.hp = MAX_HP; player.invuln = 0;
-      ended = false; locked = false;
+    document.getElementById("closeModalBtn").onclick = () => {
       modalBg.classList.remove("open");
-      updateHud();
-    }
-
-    document.getElementById("sfxBtn").onclick = (e) => {
-      sfx = !sfx;
-      e.target.textContent = sfx ? "SFX: ON" : "SFX: OFF";
+      if (onModalClose) {
+        const fn = onModalClose;
+        onModalClose = null;
+        fn();
+      }
     };
-    document.getElementById("resetBtn").onclick = resetGame;
+    document.getElementById("soundBtn").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "SFX: ON" : "SFX: OFF";
+    };
+    document.getElementById("restartBtn").onclick = () => location.reload();
+
+    const bindHold = (id, k) => {
+      const el = document.getElementById(id);
+      el.onpointerdown = () => keys[k] = true;
+      el.onpointerup = el.onpointerleave = () => keys[k] = false;
+    };
+    bindHold("leftBtn", "arrowleft");
+    bindHold("rightBtn", "arrowright");
+    document.getElementById("jumpBtn").onpointerdown = jump;
 
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === "escape" && locked) document.getElementById("modalClose").click();
+      if (k === " " || k === "w" || k === "arrowup") {
+        if (modalBg.classList.contains("open")) {
+          document.getElementById("closeModalBtn").click();
+        } else {
+          jump();
+        }
+      }
     });
     window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
 
-    canvas.addEventListener("click", (e) => {
-      if (locked || ended) return;
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      const hit = cards.find(c => mx >= c.x && mx <= c.x + c.w && my >= c.y && my <= c.y + c.h);
-      if (hit) {
-        player.x = hit.x + hit.w / 2 - player.w / 2;
-        player.y = hit.y + hit.h - 20;
-        openCard(hit);
-      }
-    });
+    function drawPixelCharacter() {
+      const px = player.x - cameraX;
+      const py = player.y;
+      if (player.invuln > 0 && Math.floor(player.invuln / 5) % 2 === 0) return;
+      ctx.fillStyle = "#1f162e";
+      ctx.fillRect(px + 3, py, 24, 14);
+      ctx.fillStyle = "#ffd6a5";
+      ctx.fillRect(px + 6, py + 5, 18, 10);
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(px + 4, py + 15, 22, 16);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(px + 13, py + 15, 4, 10);
+      const step = Math.sin(player.anim) * 4;
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(px + 6, py + 31 + step * 0.4, 7, 11);
+      ctx.fillRect(px + 17, py + 31 - step * 0.4, 7, 11);
+    }
 
     function update() {
-      if (locked || ended) return;
-      let moved = false;
-      if (keys["a"] || keys["arrowleft"]) { player.x -= player.speed; player.dir = "left"; moved = true; }
-      if (keys["d"] || keys["arrowright"]) { player.x += player.speed; player.dir = "right"; moved = true; }
-      if (keys["w"] || keys["arrowup"]) { player.y -= player.speed; player.dir = "up"; moved = true; }
-      if (keys["s"] || keys["arrowdown"]) { player.y += player.speed; player.dir = "down"; moved = true; }
-      if (moved) player.step += 0.25;
-      player.x = Math.max(20, Math.min(canvas.width - player.w - 20, player.x));
-      player.y = Math.max(20, Math.min(canvas.height - player.h - 20, player.y));
+      if (gameOver || modalBg.classList.contains("open")) return;
+
+      player.vx = 0;
+      if (keys["arrowleft"] || keys["a"]) player.vx = -player.speed;
+      if (keys["arrowright"] || keys["d"]) player.vx = player.speed;
+      if (player.vx !== 0) player.anim += 0.28;
+
+      player.x = Math.max(0, Math.min(WORLD_W - player.w, player.x + player.vx));
+      player.vy += 0.56;
+      const prevBottom = player.y + player.h;
+      player.y += player.vy;
+
+      for (const p of platforms) {
+        if (
+          player.vy >= 0 &&
+          prevBottom <= p.y + 10 &&
+          player.y + player.h >= p.y &&
+          player.x + player.w > p.x &&
+          player.x < p.x + p.w
+        ) {
+          player.y = p.y - player.h;
+          player.vy = 0;
+          player.jumps = 0;
+        }
+      }
 
       if (player.invuln > 0) player.invuln--;
 
-      const px = player.x + player.w / 2;
-      const py = player.y + player.h / 2;
+      for (const c of coins) {
+        if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 28) {
+          c.taken = true;
+          beep(880, 0.12);
+          updateHUD();
+        }
+      }
 
-      for (const g of glitches) {
-        g.x += g.vx; g.y += g.vy;
-        if (g.x < 40 || g.x > canvas.width - 40) g.vx *= -1;
-        if (g.y < 215 || g.y > 315) g.vy *= -1;
+      for (const cp of checkpoints) {
+        if (!cp.done && Math.abs((player.x + player.w / 2) - cp.x) < 28 && player.y > 220) {
+          cp.done = true;
+          beep(660, 0.18);
+          updateHUD();
+          showModal(cp.title, cp.html);
+        }
+      }
 
-        if (player.invuln === 0 && Math.hypot(px - g.x, py - g.y) < g.r + 14) {
-          player.hp -= 1;
-          player.invuln = 75;
-          flash.classList.add("on");
-          setTimeout(() => flash.classList.remove("on"), 150);
-          tone(180, 0.24, "sawtooth");
-          updateHud();
-          if (player.hp <= 0) {
-            ended = true;
-            showModal("GAME OVER", `<p>Naubos ang 3 HP mo sa Violet Glitches. Subukan ulit!</p>`, resetGame);
-            return;
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        e.x += e.vx;
+        if (e.x < e.minX || e.x + e.w > e.maxX) e.vx *= -1;
+
+        const overlap =
+          player.x < e.x + e.w && player.x + player.w > e.x &&
+          player.y < e.y + e.h && player.y + player.h > e.y;
+
+        if (overlap) {
+          if (player.vy > 0 && prevBottom <= e.y + 14) {
+            e.alive = false;
+            player.vy = -8.5;
+            beep(320, 0.14);
+          } else if (player.invuln === 0) {
+            player.hp -= 1;
+            player.invuln = 65;
+            player.vy = -6;
+            beep(180, 0.2, "sawtooth");
+            updateHUD();
+            if (player.hp <= 0) {
+              player.hp = 0;
+              gameOver = true;
+              updateHUD();
+              showModal("GAME OVER", "<p>Naubos ang 3 HP mo. I-click ang Keep Playing para mag-restart.</p>", () => location.reload());
+              return;
+            }
           }
         }
       }
+
+      if (!castle.won && player.x + player.w > castle.x + 25) {
+        castle.won = true;
+        beep(987, 0.35);
+        const c = coins.filter(x => x.taken).length;
+        const f = checkpoints.filter(x => x.done).length;
+        showModal("YOU WIN! QUEST COMPLETE", `
+          <p>Nalaro mo ang Pixel Quest Resume ni <strong>Maribel R. Ramosa</strong>!</p>
+          <p><strong>Score:</strong> ${c}/5 Coins • ${f}/5 Checkpoints Unlocked</p>
+          <p><strong>Hire / Interview:</strong> maribelramosa10@gmail.com • 09916701167</p>
+        `);
+      }
+
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.35));
     }
 
-    function draw(t = 0) {
-      // Violet cozy room backdrop
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, "#240d44");
-      grad.addColorStop(1, "#4c1d95");
-      ctx.fillStyle = grad;
+    function draw() {
+      ctx.fillStyle = "#5c94fc";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Stars / sparkles
-      for (let i = 0; i < 36; i++) {
-        const sx = (i * 113) % canvas.width;
-        const sy = (i * 67) % canvas.height;
-        const a = 0.25 + 0.65 * Math.abs(Math.sin(t * 0.003 + i));
-        ctx.fillStyle = `rgba(245, 208, 254, ${a.toFixed(2)})`;
-        ctx.fillRect(sx, sy, 3, 3);
+      ctx.fillStyle = "#8ecae6";
+      for (let i = 0; i < 12; i++) {
+        const hx = i * 320 - (cameraX * 0.35) % 320;
+        ctx.beginPath();
+        ctx.arc(hx + 120, GROUND_Y, 120, Math.PI, 0);
+        ctx.fill();
       }
 
-      // Cards
-      for (const c of cards) {
-        const done = opened.has(c.id);
-        ctx.fillStyle = "#120624";
-        ctx.fillRect(c.x - 4, c.y - 4, c.w + 8, c.h + 8);
-        ctx.fillStyle = done ? "#3b0764" : "#581c87";
-        ctx.fillRect(c.x, c.y, c.w, c.h);
-        ctx.strokeStyle = done ? "#4ade80" : "#f472b6";
+      for (const p of platforms) {
+        const px = p.x - cameraX;
+        if (p.y === GROUND_Y) {
+          ctx.fillStyle = "#6b4423";
+          ctx.fillRect(px, p.y, p.w, p.h);
+          ctx.fillStyle = "#38b000";
+          ctx.fillRect(px, p.y, p.w, 16);
+        } else {
+          ctx.fillStyle = "#bc6c25";
+          ctx.fillRect(px, p.y, p.w, p.h);
+          ctx.fillStyle = "#dda15e";
+          ctx.fillRect(px, p.y, p.w, 6);
+        }
+      }
+
+      for (const cp of checkpoints) {
+        const cx = cp.x - cameraX;
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(cx, GROUND_Y - 78, 6, 78);
+        ctx.fillStyle = cp.done ? "#06d6a0" : "#ef476f";
+        ctx.fillRect(cx + 6, GROUND_Y - 78, 34, 22);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 11px Courier New";
+        ctx.fillText(cp.label, cx - 22, GROUND_Y - 86);
+      }
+
+      for (const c of coins) {
+        if (c.taken) continue;
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.arc(c.x - cameraX, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#b5651d";
         ctx.lineWidth = 3;
-        ctx.strokeRect(c.x, c.y, c.w, c.h);
-
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 16px Courier New";
-        ctx.fillText((done ? "✓ " : "") + c.label, c.x + 16, c.y + 42);
-        ctx.fillStyle = "#f5d0fe";
-        ctx.font = "12px Courier New";
-        ctx.fillText(done ? "UNLOCKED • CLICK TO VIEW" : "CLICK OR WALK TO OPEN", c.x + 16, c.y + 74);
+        ctx.stroke();
       }
 
-      // Violet glitches
-      for (const g of glitches) {
-        ctx.fillStyle = "#fb7185";
-        ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#120624";
-        ctx.fillRect(g.x - 8, g.y - 4, 5, 5);
-        ctx.fillRect(g.x + 3, g.y - 4, 5, 5);
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        ctx.fillStyle = "#9b2226";
+        ctx.fillRect(e.x - cameraX, e.y, e.w, e.h);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(e.x - cameraX + 6, e.y + 8, 6, 6);
+        ctx.fillRect(e.x - cameraX + 20, e.y + 8, 6, 6);
       }
 
-      // Maribel sprite with face
-      if (player.invuln === 0 || Math.floor(player.invuln / 5) % 2 === 0) {
-        const x = player.x;
-        const y = player.y + Math.sin(player.step) * 2;
-        ctx.fillStyle = "#140724"; ctx.fillRect(x + 2, y, 24, 20);
-        ctx.fillStyle = "#f4c095"; ctx.fillRect(x + 6, y + 4, 16, 12);
-        ctx.strokeStyle = "#f5d0fe"; ctx.lineWidth = 1.4;
-        ctx.strokeRect(x + 8, y + 7, 5, 4); ctx.strokeRect(x + 15, y + 7, 5, 4);
-        ctx.fillStyle = "#f472b6"; ctx.fillRect(x + 4, y + 17, 20, 11);
-        ctx.fillStyle = "#fde047"; ctx.fillRect(x + 12, y + 17, 4, 9);
-        ctx.fillStyle = "#1e1b4b"; ctx.fillRect(x + 7, y + 28, 5, 8); ctx.fillRect(x + 16, y + 28, 5, 8);
-      }
+      const csx = castle.x - cameraX;
+      ctx.fillStyle = "#adb5bd";
+      ctx.fillRect(csx, castle.y, castle.w, castle.h);
+      ctx.fillStyle = "#d90429";
+      ctx.fillRect(csx + 42, castle.y + 52, 26, 68);
+
+      drawPixelCharacter();
     }
 
-    function loop(t = 0) {
+    function loop() {
       update();
-      draw(t);
+      draw();
       requestAnimationFrame(loop);
     }
 
-    updateHud();
+    updateHUD();
     loop();
   </script>
 </body>
