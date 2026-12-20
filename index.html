@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maribel R. Ramosa — Pink Interactive Resume</title>
+  <title>Interactive Resume of Maribel R. Ramosa</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     :root {
-      --ink: #3b0a2a;
       --panel: #4a0e35;
       --frame: #fff0f7;
       --gold: #ffe066;
@@ -28,7 +27,7 @@
     }
     .hud {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       background: rgba(74, 14, 53, 0.96);
       border: 4px solid var(--frame);
       box-shadow: 0 7px 0 #26041b;
@@ -70,7 +69,7 @@
     .stage {
       position: relative;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1080px;
       border: 4px solid var(--frame);
       box-shadow: 0 12px 0 #26041b;
       overflow: hidden;
@@ -97,7 +96,7 @@
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag { background: #751653; border: 2px solid #ffb3d4; padding: 2px 8px; font-size: 11px; }
     .foot {
-      width: 100%; max-width: 1060px;
+      width: 100%; max-width: 1080px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 8px; font-size: 12px; color: #3b0a2a; font-weight: bold;
     }
@@ -123,21 +122,21 @@
         </svg>
       </div>
       <div>
-        <div class="title">MARIBEL R. RAMOSA — PINK JOURNEY RESUME</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Walk, Drop, Swim &amp; Balloon Finish</div>
+        <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Pink Journey Edition</div>
       </div>
     </div>
     <div class="controls-hud">
-      <div class="pill" id="zonePill">ZONE: ABOUT</div>
-      <div class="pill" id="seenPill">SEEN: 0 / 5</div>
+      <div class="pill" id="zonePill">LEVEL 1: ABOUT</div>
+      <div class="pill" id="seenPill">SEEN: 0 / 4</div>
       <button class="btn" id="sfxBtn">SOUND: ON</button>
-      <button class="btn" id="skipBtn">NEXT ZONE ▶</button>
+      <button class="btn" id="skipBtn">NEXT LEVEL ▶</button>
       <button class="btn" id="resetBtn">RESTART</button>
     </div>
   </div>
 
   <div class="stage">
-    <canvas id="game" width="1060" height="480"></canvas>
+    <canvas id="game" width="1080" height="490"></canvas>
     <div class="card" id="card">
       <div class="card-top">
         <span id="cardTitle">Resume Section</span>
@@ -148,7 +147,7 @@
   </div>
 
   <div class="foot">
-    <div>Walk: A/D or ←/→ • Jump/Swim: W/↑/Space • Click any Zone Board to read</div>
+    <div>Walk: A/D or ←/→ • Jump/Swim: W/↑/Space • Click any Level Board to read</div>
     <div class="touch">
       <button class="btn" id="tL">◀</button>
       <button class="btn" id="tR">▶</button>
@@ -187,65 +186,58 @@
       setTimeout(() => tone(783.99, 0.18, "triangle", 0.09), 170);
     }
 
-    // World zones:
-    // 0..1050: Pink Hills + LEVEL 1 ABOUT
-    // 1050..2150: Drop Pit -> Pink Coral Underwater (Skills & Projects Matrix)
-    // 2150..3250: Crane / Hazard Walkway (OJT Experience)
-    // 3250..4250: Education & Reference Plaza
-    // 4250..4950: Hot-Air Balloon Lift -> Finish
-    const GROUND_Y = 392;
-    const WORLD_W = 4950;
+    const GROUND_Y = 398;
+    const WORLD_W = 5050;
 
     const zones = [
       {
-        id: "about", name: "ABOUT", x: 340, y: GROUND_Y - 125, seen: false,
-        title: "LEVEL 1 — ABOUT & CAREER OBJECTIVE",
+        id: "lvl1", name: "LEVEL 1: ABOUT", x: 520, seen: false,
+        title: "LEVEL 1 — ABOUT & EDUCATION",
         html: `<p><strong>Maribel R. Ramosa</strong> • Elias Aldana Tabon 2, Las Piñas City</p>
-               <p>To apply my academic knowledge, extracurricular experiences, and practical skills in a professional environment while continuously developing my technical, communication, and problem-solving skills.</p>`
+               <p><strong>Objective:</strong> Apply academic knowledge, extracurricular experiences, and practical skills while developing technical, communication, and problem-solving skills.</p>
+               <ul>
+                 <li><strong>BS in Computer Engineering</strong> (2024 - Present) — PUP Parañaque Campus</li>
+                 <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
+               </ul>`
       },
       {
-        id: "skills", name: "SKILLS & PROJECTS", x: 1560, y: GROUND_Y - 125, seen: false,
-        title: "UNDERWATER MATRIX — COMPETENCIES & PROJECTS",
-        html: `<ul>
-          <li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware)</li>
-          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
-          <li><strong>Numerical Methods Final Project</strong> (Software/Coding)</li>
-          <li><strong>Operating System Final Project</strong> (Software/Coding)</li>
-        </ul>
-        <div class="tags">
+        id: "lvl2", name: "LEVEL 2: SKILLS", x: 1760, seen: false,
+        title: "LEVEL 2 — COMPETENCIES & TECHNICAL MATRIX",
+        html: `<div class="tags">
           <span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Problem-Solving</span>
-          <span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Attention to Detail</span>
+          <span class="tag">Critical Thinking</span><span class="tag">Adaptability</span><span class="tag">Time Management</span>
+          <span class="tag">Organization</span><span class="tag">Attention to Detail</span><span class="tag">Willingness to Learn</span>
         </div>`
       },
       {
-        id: "ojt", name: "OJT WORK", x: 2660, y: GROUND_Y - 125, seen: false,
-        title: "CRANE ZONE — WORK EXPERIENCE (OJT)",
-        html: `<p><strong>IT Intern</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p>
+        id: "lvl3", name: "LEVEL 3: EXPERIENCE", x: 2980, seen: false,
+        title: "LEVEL 3 — WORK EXPERIENCE (OJT)",
+        html: `<p><strong>IT Intern (OJT)</strong> — Oneworld Alliance Logistics Corporation, Parañaque City</p>
                <ul>
                  <li>Performed data encoding and data entry tasks to maintain accurate records.</li>
                  <li>Provided basic technical assistance with computer hardware and software-related tasks.</li>
                </ul>`
       },
       {
-        id: "edu", name: "EDUCATION", x: 3680, y: GROUND_Y - 125, seen: false,
-        title: "EDUCATION & REFERENCE",
+        id: "lvl4", name: "LEVEL 4: PROJECTS & REF", x: 4220, seen: false,
+        title: "LEVEL 4 — ACADEMIC PROJECTS & REFERENCE",
         html: `<ul>
-          <li><strong>BS in Computer Engineering</strong> (2024 - Present) — PUP Parañaque Campus</li>
-          <li><strong>Senior High School</strong> (2022 - 2024) — Holy Rosary Academy of Las Piñas City</li>
+          <li><strong>Fire Detector &amp; Alarm System</strong> (Arduino/Hardware)</li>
+          <li><strong>Rectifier – AC to DC Converter</strong> (Electronics Hardware)</li>
+          <li><strong>Numerical Methods Final Project</strong> (Software/Coding)</li>
+          <li><strong>Operating System Final Project</strong> (Software/Coding)</li>
         </ul>
-        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor) • 09218889227 • kenneth.abaja08@gmail.com</p>`
-      },
-      {
-        id: "contact", name: "BALLOON FINISH", x: 4520, y: GROUND_Y - 125, seen: false,
-        title: "BALLOON LIFT — DIRECT CONTACT",
-        html: `<p><strong>Maribel R. Ramosa</strong> • BS Computer Engineering (PUP Parañaque)</p>
-               <p><strong>Mobile:</strong> 09916701167 • <strong>Email:</strong> maribelramosa10@gmail.com</p>`
+        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor) • 09218889227 • kenneth.abaja08@gmail.com</p>
+        <p><strong>Contact:</strong> 09916701167 • maribelramosa10@gmail.com</p>`
       }
     ];
 
+    const skillRows = ["SKILLS", "HARDWARE", "SOFTWARE", "SOFT SKILLS"];
+    const skillCols = ["CORE", "APPLIED", "PROJECT", "READY"];
+
     const player = {
       x: 90, y: GROUND_Y - 48, w: 32, h: 48,
-      vx: 0, vy: 0, speed: 3.9, facing: 1, walk: 0,
+      vx: 0, vy: 0, speed: 4.0, facing: 1, walk: 0,
       inBalloon: false, balloonY: 0, dropping: false
     };
     let cameraX = 0;
@@ -265,24 +257,23 @@
     }
 
     function currentZone() {
-      if (player.x < 1050) return zones[0];
-      if (player.x < 2150) return zones[1];
-      if (player.x < 3250) return zones[2];
-      if (player.x < 4250) return zones[3];
-      return zones[4];
+      if (player.x < 1180) return zones[0];
+      if (player.x < 2380) return zones[1];
+      if (player.x < 3620) return zones[2];
+      return zones[3];
     }
 
     function syncHud() {
       const z = currentZone();
       const seen = zones.filter(item => item.seen).length;
-      document.getElementById("zonePill").textContent = `ZONE: ${z.name}`;
-      document.getElementById("seenPill").textContent = `SEEN: ${seen} / 5`;
+      document.getElementById("zonePill").textContent = z.name;
+      document.getElementById("seenPill").textContent = `SEEN: ${seen} / 4`;
     }
 
     function jumpOrSwim() {
-      const underwater = player.x >= 1050 && player.x <= 2150;
+      const underwater = player.x >= 1180 && player.x <= 2380;
       if (underwater) {
-        player.vy = -5.4;
+        player.vy = -5.5;
         tone(420, 0.07, "sine", 0.06);
       } else if (player.y >= GROUND_Y - player.h - 1) {
         player.vy = -9.4;
@@ -297,7 +288,7 @@
     document.getElementById("cardClose").onclick = () => card.classList.remove("open");
     document.getElementById("skipBtn").onclick = () => {
       const next = zones.find(z => !z.seen) || zones[0];
-      player.x = next.x + 15;
+      player.x = next.x + 16;
       player.y = GROUND_Y - player.h;
       player.inBalloon = false;
       openZone(next);
@@ -332,7 +323,7 @@
       const mx = (e.clientX - rect.left) * (canvas.width / rect.width) + cameraX;
       const my = (e.clientY - rect.top) * (canvas.height / rect.height);
       for (const z of zones) {
-        if (mx >= z.x - 20 && mx <= z.x + 130 && my >= z.y - 30 && my <= GROUND_Y) {
+        if (mx >= z.x - 25 && mx <= z.x + 135 && my >= GROUND_Y - 165 && my <= GROUND_Y) {
           openZone(z);
           return;
         }
@@ -340,12 +331,12 @@
     });
 
     function update() {
-      const underwater = player.x >= 1050 && player.x <= 2150;
-      const pitEdge = player.x > 990 && player.x < 1075 && player.y >= GROUND_Y - player.h - 2;
+      const underwater = player.x >= 1180 && player.x <= 2380;
+      const pitEdge = player.x > 1120 && player.x < 1210 && player.y >= GROUND_Y - player.h - 2;
 
       if (pitEdge && !player.dropping) {
         player.dropping = true;
-        player.vy = 7.5;
+        player.vy = 7.6;
         tone(320, 0.22, "sawtooth", 0.05);
       }
 
@@ -378,26 +369,25 @@
           }
         }
 
-        // Balloon lift trigger at end
-        if (player.x >= 4620) {
+        if (player.x >= 4780) {
           player.inBalloon = true;
           player.balloonY = player.y;
-          openZone(zones[4]);
+          openZone(zones[3]);
         }
       } else {
-        player.balloonY -= 1.2;
+        player.balloonY -= 1.25;
         player.y = player.balloonY;
-        if (player.balloonY < 90) player.balloonY = 90;
+        if (player.balloonY < 95) player.balloonY = 95;
       }
 
       for (const z of zones) {
-        if (!z.seen && Math.abs((player.x + player.w / 2) - (z.x + 50)) < 26) {
+        if (!z.seen && Math.abs((player.x + player.w / 2) - (z.x + 54)) < 26) {
           openZone(z);
         }
       }
 
       syncHud();
-      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.3));
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.29));
     }
 
     function drawMaribel(t) {
@@ -427,72 +417,90 @@
     }
 
     function draw(t = 0) {
-      // Sky base
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, "#ff5ca1");
       sky.addColorStop(1, "#ffd6e8");
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Underwater pink-coral zone (1050..2150)
-      const uwX = 1050 - cameraX;
+      // Intro Title Wall (like Robby Leonard wall in video)
+      const wX = 95 - cameraX;
+      ctx.fillStyle = "#ff2e88";
+      ctx.fillRect(wX, 135, 250, 120);
+      ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 4;
+      ctx.strokeRect(wX, 135, 250, 120);
+      ctx.fillStyle = "#ffe066"; ctx.font = "bold 14px Courier New";
+      ctx.fillText("INTERACTIVE RESUME OF", wX + 16, 166);
+      ctx.font = "bold 20px Courier New";
+      ctx.fillText("MARIBEL RAMOSA", wX + 16, 200);
+      ctx.font = "bold 12px Courier New";
+      ctx.fillText("PUP PARAÑAQUE • CpE", wX + 16, 228);
+
+      // Underwater Matrix Zone (1180..2380)
+      const uwX = 1180 - cameraX;
       ctx.fillStyle = "#9d174d";
-      ctx.fillRect(uwX, 0, 1100, canvas.height);
-      ctx.fillStyle = "rgba(255, 182, 217, 0.35)";
-      for (let i = 0; i < 18; i++) {
-        const bx = uwX + ((i * 67) % 1060);
-        const by = (canvas.height - ((t * 0.05 + i * 39) % canvas.height));
-        ctx.beginPath(); ctx.arc(bx, by, 6 + (i % 5), 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(uwX, 0, 1200, canvas.height);
+      ctx.strokeStyle = "rgba(255, 224, 102, 0.35)";
+      ctx.lineWidth = 2;
+      for (let r = 0; r < 4; r++) {
+        const ry = 135 + r * 52;
+        ctx.beginPath(); ctx.moveTo(uwX + 140, ry); ctx.lineTo(uwX + 1080, ry); ctx.stroke();
+        ctx.fillStyle = "#ffe066"; ctx.font = "bold 12px Courier New";
+        ctx.fillText(skillRows[r], uwX + 24, ry - 8);
       }
-      // Matrix grid cards underwater
-      const labels = ["ARDUINO", "RECTIFIER", "NUM-MET", "OS-SIM", "ENCODING", "SUPPORT"];
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 3; c++) {
-          const mx = uwX + 120 + c * 290;
-          const my = 95 + r * 86;
+      for (let c = 0; c < 4; c++) {
+        const cx = uwX + 210 + c * 210;
+        ctx.fillStyle = "#ff2e88";
+        ctx.fillRect(cx - 48, 62, 104, 28);
+        ctx.fillStyle = "#fff0f7"; ctx.font = "bold 12px Courier New";
+        ctx.fillText(skillCols[c], cx - 32, 81);
+        for (let r = 0; r < 3; r++) {
           ctx.fillStyle = "#fbcfe8";
-          ctx.fillRect(mx, my, 190, 56);
-          ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 3;
-          ctx.strokeRect(mx, my, 190, 56);
-          ctx.fillStyle = "#4a0e35"; ctx.font = "bold 14px Courier New";
-          ctx.fillText(labels[(r * 3 + c) % labels.length], mx + 16, my + 33);
+          ctx.fillRect(cx - 34, 105 + r * 52, 76, 30);
+          ctx.fillStyle = "#4a0e35"; ctx.font = "bold 11px Courier New";
+          ctx.fillText("★★★", cx - 18, 124 + r * 52);
         }
       }
 
-      // Crane silhouette in OJT zone (2150..3250)
-      const crX = 2580 - cameraX;
+      // Crane & Factory in OJT Zone (2380..3620)
+      const crX = 2890 - cameraX;
       ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 20, 110); ctx.lineTo(crX + 230, 130);
+      ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 22, 105); ctx.lineTo(crX + 245, 125);
       ctx.stroke();
+      ctx.fillStyle = "#691442";
+      ctx.fillRect(crX + 140, GROUND_Y - 120, 230, 120);
+      ctx.fillStyle = "#ffe066"; ctx.font = "bold 13px Courier New";
+      ctx.fillText("ONEWORLD ALLIANCE", crX + 158, GROUND_Y - 82);
+      ctx.fillText("LOGISTICS CORP (OJT)", crX + 158, GROUND_Y - 60);
 
-      // Ground & hazard stripes in OJT zone
+      // Ground & Hazard Stripes
       ctx.fillStyle = "#7a1c4b";
       ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
       ctx.fillStyle = "#ff2e88";
       ctx.fillRect(0, GROUND_Y, canvas.width, 18);
 
-      const hzX = 2150 - cameraX;
+      const hzX = 2380 - cameraX;
       ctx.fillStyle = "#ffe066";
-      ctx.fillRect(hzX, GROUND_Y - 12, 1100, 12);
+      ctx.fillRect(hzX, GROUND_Y - 12, 1240, 12);
       ctx.fillStyle = "#3b0a2a";
-      for (let sx = 0; sx < 1100; sx += 36) ctx.fillRect(hzX + sx, GROUND_Y - 12, 16, 12);
+      for (let sx = 0; sx < 1240; sx += 36) ctx.fillRect(hzX + sx, GROUND_Y - 12, 16, 12);
 
-      // Level arches & boards
+      // Level Arches
       for (const z of zones) {
         const zx = z.x - cameraX;
         ctx.fillStyle = z.seen ? "#ff85b8" : "#ff2e88";
-        ctx.fillRect(zx, GROUND_Y - 125, 18, 125);
-        ctx.fillRect(zx + 90, GROUND_Y - 125, 18, 125);
-        ctx.fillRect(zx - 12, GROUND_Y - 154, 132, 34);
+        ctx.fillRect(zx, GROUND_Y - 128, 18, 128);
+        ctx.fillRect(zx + 92, GROUND_Y - 128, 18, 128);
+        ctx.fillRect(zx - 16, GROUND_Y - 158, 142, 34);
         ctx.strokeStyle = "#fff0f7"; ctx.lineWidth = 3;
-        ctx.strokeRect(zx - 12, GROUND_Y - 154, 132, 34);
-        ctx.fillStyle = "#ffe066"; ctx.font = "bold 13px Courier New";
-        ctx.fillText((z.seen ? "✓ " : "") + z.name, zx - 2, GROUND_Y - 132);
+        ctx.strokeRect(zx - 16, GROUND_Y - 158, 142, 34);
+        ctx.fillStyle = "#ffe066"; ctx.font = "bold 12px Courier New";
+        ctx.fillText((z.seen ? "✓ " : "") + z.name, zx - 6, GROUND_Y - 136);
       }
 
-      // Hot-air balloon at finish
-      const blX = 4636 - cameraX;
+      // Hot-Air Balloon at Finish
+      const blX = 4796 - cameraX;
       const blY = player.inBalloon ? player.balloonY - 135 : GROUND_Y - 180;
       ctx.fillStyle = "#ff2e88";
       ctx.beginPath(); ctx.arc(blX, blY, 44, Math.PI, 0); ctx.fill();
