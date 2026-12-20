@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interactive Resume of Maribel R. Ramosa</title>
   <style>
-    * { box-sizing: border-box; image-rendering: pixelated; }
+    * { box-sizing: border-box; }
     :root {
       --panel: #3b092b;
       --frame: #fff2f8;
@@ -75,8 +75,19 @@
       overflow: hidden;
       background: #ff7ab5;
     }
-    canvas { display: block; width: 100%; height: auto; cursor: grab; }
-    canvas:active { cursor: grabbing; }
+    canvas { display: block; width: 100%; height: auto; }
+    .err-banner {
+      display: none;
+      position: absolute;
+      inset: 12px;
+      background: #220318;
+      border: 3px solid var(--gold);
+      color: #ffe066;
+      padding: 14px;
+      font-size: 13px;
+      z-index: 30;
+      white-space: pre-wrap;
+    }
     .foot {
       width: 100%;
       max-width: 1120px;
@@ -112,7 +123,7 @@
       </div>
       <div>
         <div class="title">INTERACTIVE RESUME OF MARIBEL R. RAMOSA</div>
-        <div class="sub">BS Computer Engineering • PUP Parañaque • Polished Pink Walk</div>
+        <div class="sub">BS Computer Engineering • PUP Parañaque • Pink Journey Walk</div>
       </div>
     </div>
     <div class="controls">
@@ -125,10 +136,11 @@
 
   <div class="stage">
     <canvas id="game" width="1120" height="510"></canvas>
+    <div class="err-banner" id="errBanner"></div>
   </div>
 
   <div class="foot">
-    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Scroll wheel to glide</div>
+    <div>A/D or ←/→: Walk • W/↑/Space: Jump / Swim • Wheel: Glide</div>
     <div class="touch">
       <button class="btn" id="tL">◀</button>
       <button class="btn" id="tR">▶</button>
@@ -138,6 +150,13 @@
   </div>
 
   <script>
+    const errBanner = document.getElementById("errBanner");
+    function showErr(msg) {
+      errBanner.style.display = "block";
+      errBanner.textContent = "Canvas Error:\n" + msg;
+    }
+    window.addEventListener("error", (e) => showErr(e.message || "Unknown error"));
+
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
 
@@ -159,18 +178,21 @@
     let toast = { text: "", alpha: 0 };
 
     function tone(freq, dur = 0.08, type = "triangle", vol = 0.06) {
-      if (!soundOn) return;
-      if (!actx) actx = new AudioCtx();
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = type;
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(vol, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
-      o.connect(g);
-      g.connect(actx.destination);
-      o.start();
-      o.stop(actx.currentTime + dur);
+      if (!soundOn || !AudioCtx) return;
+      try {
+        if (!actx) actx = new AudioCtx();
+        if (actx.state === "suspended") actx.resume();
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start();
+        o.stop(actx.currentTime + dur);
+      } catch (_) {}
     }
 
     function chime() {
@@ -199,12 +221,18 @@
       soundOn = !soundOn;
       e.target.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
     };
-    document.getElementById("resetBtn").onclick = () => {
-      player.x = 110; player.y = GROUND_Y - 48; player.vx = 0; player.vy = 0;
-      player.inBalloon = false; player.dropping = false;
+
+    function resetGame() {
+      player.x = 110;
+      player.y = GROUND_Y - 48;
+      player.vx = 0;
+      player.vy = 0;
+      player.inBalloon = false;
+      player.dropping = false;
       lastZone = "";
       toast.alpha = 0;
-    };
+    }
+    document.getElementById("resetBtn").onclick = resetGame;
 
     function hop() {
       const underwater = player.x >= UW_START && player.x <= UW_END;
@@ -220,8 +248,8 @@
     const bind = (id, k) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.onpointerdown = () => keys[k] = true;
-      el.onpointerup = el.onpointerleave = () => keys[k] = false;
+      el.onpointerdown = () => { keys[k] = true; };
+      el.onpointerup = el.onpointerleave = () => { keys[k] = false; };
     };
     bind("tL", "arrowleft");
     bind("tR", "arrowright");
@@ -231,9 +259,13 @@
     window.addEventListener("keydown", (e) => {
       const k = e.key.toLowerCase();
       keys[k] = true;
-      if (k === " " || k === "w" || k === "arrowup") hop();
+      if (k === " " || k === "w" || k === "arrowup") {
+        e.preventDefault();
+        hop();
+      }
     });
-    window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
+    window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
+
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
       if (player.inBalloon) return;
@@ -315,7 +347,7 @@
         if (player.balloonY < 95) player.balloonY = 95;
       }
 
-      const pct = Math.min(100, Math.round(((player.x - 40) / (BALLOON_X - 40)) * 100));
+      const pct = Math.min(100, Math.max(0, Math.round(((player.x - 40) / (BALLOON_X - 40)) * 100)));
       document.getElementById("secPill").textContent = zone;
       document.getElementById("progPill").textContent = `PROGRESS: ${pct}%`;
 
@@ -339,16 +371,12 @@
     }
 
     function cardBox(x, y, w, h, head, paragraphs, bg = "#5a103b", accent = "#ffe066") {
-      // Soft shadow
       ctx.fillStyle = "rgba(34, 3, 24, 0.45)";
       ctx.fillRect(x + 6, y + 6, w, h);
-      // Body
       ctx.fillStyle = bg;
       ctx.fillRect(x, y, w, h);
-      // Header bar
       ctx.fillStyle = "#3b092b";
       ctx.fillRect(x, y, w, 30);
-      // Border
       ctx.strokeStyle = "#fff2f8";
       ctx.lineWidth = 3;
       ctx.strokeRect(x, y, w, h);
@@ -397,14 +425,12 @@
     }
 
     function draw(t = 0) {
-      // Sky gradient
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, "#ff569e");
       sky.addColorStop(1, "#ffd9ea");
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Parallax clouds & hills
       ctx.fillStyle = "rgba(255, 242, 248, 0.72)";
       for (let i = 0; i < 18; i++) {
         const cx = i * 340 - (cameraX * 0.22) % 340;
@@ -412,98 +438,3 @@
         ctx.fillRect(cx + 42, 34 + (i % 2) * 24, 54, 16);
       }
       ctx.fillStyle = "rgba(255, 128, 184, 0.55)";
-      for (let i = 0; i < 18; i++) {
-        const hx = i * 380 - (cameraX * 0.42) % 380;
-        ctx.beginPath(); ctx.arc(hx + 150, GROUND_Y, 135, Math.PI, 0); ctx.fill();
-      }
-
-      // 1. Intro + Level 1 About
-      cardBox(80 - cameraX, 125, 310, 148, "INTERACTIVE RESUME OF", [
-        "MARIBEL R. RAMOSA",
-        "BS Computer Engineering",
-        "PUP Parañaque Campus",
-        "Elias Aldana Tabon 2, Las Piñas"
-      ], "#ff2e88");
-
-      ctx.fillStyle = "#ff2e88";
-      ctx.fillRect(475 - cameraX, GROUND_Y - 135, 18, 135);
-      ctx.fillRect(590 - cameraX, GROUND_Y - 135, 18, 135);
-      ctx.fillRect(462 - cameraX, GROUND_Y - 166, 158, 34);
-      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 3;
-      ctx.strokeRect(462 - cameraX, GROUND_Y - 166, 158, 34);
-      ctx.fillStyle = "#ffe066"; ctx.font = "bold 13px Courier New";
-      ctx.fillText("LEVEL 1 • ABOUT", 476 - cameraX, GROUND_Y - 144);
-
-      cardBox(690 - cameraX, 125, 410, 155, "OBJECTIVE & EDUCATION", [
-        "Goal: Apply academic & practical skills while growing in tech, comms, and problem-solving.",
-        "2024–Present: BS CpE, PUP Parañaque",
-        "2022–2024: SHS, Holy Rosary Academy"
-      ]);
-
-      // 2. Contact card before drop
-      cardBox(1180 - cameraX, 145, 390, 130, "CONTACT DETAILS", [
-        "Mobile: 09916701167",
-        "Email: maribelramosa10@gmail.com",
-        "Las Piñas City, Metro Manila"
-      ], "#831843");
-
-      // 3. Underwater Skills Matrix (smooth transition + animated waves)
-      const uwX = UW_START - cameraX;
-      const uwW = UW_END - UW_START;
-      const uwGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      uwGrad.addColorStop(0, "#be185d");
-      uwGrad.addColorStop(1, "#500724");
-      ctx.fillStyle = uwGrad;
-      ctx.fillRect(uwX, 0, uwW, canvas.height);
-
-      // Animated waterline
-      ctx.fillStyle = "#ffe066";
-      for (let wx = 0; wx < uwW; wx += 28) {
-        const wy = 18 + Math.sin(t * 0.006 + wx * 0.04) * 5;
-        ctx.fillRect(uwX + wx, wy, 18, 6);
-      }
-
-      // Rising bubbles
-      ctx.fillStyle = "rgba(255, 224, 240, 0.35)";
-      for (let b = 0; b < 22; b++) {
-        const bx = uwX + ((b * 63) % (uwW - 40)) + 20;
-        const by = canvas.height - ((t * 0.055 + b * 44) % canvas.height);
-        ctx.beginPath(); ctx.arc(bx, by, 4 + (b % 4), 0, Math.PI * 2); ctx.fill();
-      }
-
-      const matrix = [
-        ["ARDUINO", ["Fire Detector & Alarm System", "Circuit assembly & testing", "Rating: ★★★"]],
-        ["RECTIFIER", ["AC to DC Converter", "Hardware build & check", "Rating: ★★★"]],
-        ["NUMERICAL", ["Numerical Methods Project", "Coding & validation", "Rating: ★★★"]],
-        ["OS / SOFT", ["Operating System Project", "Simulation & docs", "Rating: ★★★"]]
-      ];
-      matrix.forEach((m, i) => {
-        cardBox(uwX + 55 + i * 320, 82, 290, 122, m[0], m[1], "#6b1144");
-      });
-
-      cardBox(uwX + 110, 232, 1080, 108, "KEY COMPETENCIES MATRIX", [
-        "Communication • Teamwork & Collaboration • Problem-Solving • Critical Thinking • Adaptability",
-        "Time Management • Organizational Skills • Attention to Detail • Willingness to Learn"
-      ], "#9d174d");
-
-      // 4. OJT & Crane Zone
-      const crX = 3280 - cameraX;
-      ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.moveTo(crX, GROUND_Y); ctx.lineTo(crX + 20, 100); ctx.lineTo(crX + 260, 130); ctx.stroke();
-      ctx.strokeStyle = "#fff2f8"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(crX + 230, 128); ctx.lineTo(crX + 230, 200); ctx.stroke();
-
-      cardBox(3090 - cameraX, 132, 460, 152, "WORK EXPERIENCE (OJT)", [
-        "Oneworld Alliance Logistics Corporation",
-        "IT Intern • Parañaque City",
-        "• Data encoding and accurate record entry",
-        "• Basic hardware & software tech support"
-      ], "#691442");
-
-      // 5. Projects, Reference & Balloon Lift
-      cardBox(4270 - cameraX, 105, 410, 178, "ACADEMIC PROJECTS", [
-        "1. Fire Detector & Alarm System (Arduino)",
-        "2. Rectifier – AC to DC Converter",
-        "3. Numerical Methods Final Project",
-        "4. Operating System Final Project"
-      ], "#831843
