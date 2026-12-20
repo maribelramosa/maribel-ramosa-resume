@@ -383,4 +383,339 @@
       sfx(660, 0.14);
     };
     document.getElementById("closeModal").onclick = () => {
-      modalBg.
+      modalBg.classList.remove("open");
+      if (onModalClose) { const fn = onModalClose; onModalClose = null; fn(); }
+    };
+    document.getElementById("resetBtn").onclick = () => location.reload();
+    document.getElementById("refBtn").onclick = () => {
+      openModal("Contact & Reference", `
+        <p><strong>Maribel R. Ramosa</strong><br/>Elias Aldana Tabon 2, Las Piñas City<br/>09916701167 • maribelramosa10@gmail.com</p>
+        <p><strong>Reference:</strong> Kenneth E. Abaja (College Instructor)<br/>09218889227 • kenneth.abaja08@gmail.com</p>
+      `);
+    };
+
+    const bindHold = (id, k) => {
+      const el = document.getElementById(id);
+      el.onpointerdown = () => keys[k] = true;
+      el.onpointerup = el.onpointerleave = () => keys[k] = false;
+    };
+    bindHold("btnLeft", "arrowleft");
+    bindHold("btnRight", "arrowright");
+    document.getElementById("btnJump").onpointerdown = jump;
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      keys[k] = true;
+      if (k === " " || k === "w" || k === "arrowup") {
+        if (!started) document.getElementById("startBtn").click();
+        else if (modalBg.classList.contains("open")) document.getElementById("closeModal").click();
+        else jump();
+      }
+    });
+    window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
+
+    setInterval(() => {
+      if (started && !gameOver && !modalBg.classList.contains("open")) {
+        elapsed++;
+        syncHud();
+      }
+    }, 1000);
+
+    function addPopup(x, y, text) {
+      popups.push({ x, y, text, life: 42 });
+    }
+
+    function update() {
+      if (!started || gameOver || modalBg.classList.contains("open")) return;
+
+      player.vx = 0;
+      if (keys["arrowleft"] || keys["a"]) { player.vx = -player.speed; player.facing = -1; }
+      if (keys["arrowright"] || keys["d"]) { player.vx = player.speed; player.facing = 1; }
+      if (player.vx !== 0) player.anim += 0.28;
+
+      player.x = Math.max(0, Math.min(WORLD_W - player.w, player.x + player.vx));
+      const prevBottom = player.y + player.h;
+      const prevTop = player.y;
+      player.vy += 0.56;
+      player.y += player.vy;
+
+      for (const p of platforms) {
+        if (player.vy >= 0 && prevBottom <= p.y + 10 && player.y + player.h >= p.y && player.x + player.w > p.x && player.x < p.x + p.w) {
+          player.y = p.y - player.h;
+          player.vy = 0;
+          player.jumps = 0;
+        }
+      }
+
+      for (const b of blocks) {
+        if (b.bump > 0) b.bump--;
+        const hitX = player.x + player.w > b.x && player.x < b.x + b.size;
+        const hitTop = player.vy < 0 && prevTop >= b.y + b.size - 10 && player.y <= b.y + b.size;
+        if (hitX && hitTop) {
+          player.y = b.y + b.size;
+          player.vy = 1.6;
+          b.bump = 10;
+          if (!b.hit) {
+            b.hit = true;
+            score += 500;
+            addPopup(b.x + 19, b.y - 10, "+500");
+            sfx(820, 0.16);
+            syncHud();
+            openModal(`Unlocked: ${b.title}`, b.html);
+          }
+        }
+      }
+
+      for (const c of coins) {
+        if (!c.taken && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 28) {
+          c.taken = true;
+          score += 100;
+          addPopup(c.x, c.y - 12, "+100");
+          sfx(940, 0.1);
+          syncHud();
+        }
+      }
+
+      if (player.invuln > 0) player.invuln--;
+
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        e.x += e.vx;
+        if (e.x < e.minX || e.x + e.w > e.maxX) e.vx *= -1;
+        const overlap = player.x < e.x + e.w && player.x + player.w > e.x && player.y < e.y + e.h && player.y + player.h > e.y;
+        if (overlap) {
+          if (player.vy > 0 && prevBottom <= e.y + 15) {
+            e.alive = false;
+            player.vy = -9;
+            score += 250;
+            addPopup(e.x + 16, e.y - 8, "+250");
+            sfx(340, 0.14);
+            syncHud();
+          } else if (player.invuln === 0) {
+            player.hp -= 1;
+            player.invuln = 70;
+            player.vy = -6.5;
+            sfx(180, 0.22, "sawtooth");
+            syncHud();
+            if (player.hp <= 0) {
+              player.hp = 0;
+              gameOver = true;
+              syncHud();
+              openModal("GAME OVER", "<p>Naubos ang 3 HP mo. I-click ang Continue para mag-restart.</p>", () => location.reload());
+              return;
+            }
+          }
+        }
+      }
+
+      if (!chest.opened && player.x + player.w > chest.x && player.x < chest.x + chest.w && player.y + player.h >= chest.y) {
+        chest.opened = true;
+        score += 1000;
+        sfx(988, 0.35);
+        syncHud();
+        const c = coins.filter(x => x.taken).length;
+        const b = blocks.filter(x => x.hit).length;
+        openModal("YOU WIN! RESUME COMPLETE", `
+          <p><strong>Maribel R. Ramosa</strong> — BS Computer Engineering (PUP Parañaque)</p>
+          <p>Blocks: <strong>${b}/5</strong> • Coins: <strong>${c}/5</strong> • Score: <strong>${score}</strong> • Time: <strong>${elapsed}s</strong></p>
+          <p>Contact: <strong>maribelramosa10@gmail.com</strong> • <strong>09916701167</strong></p>
+        `);
+      }
+
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 0.9;
+        popups[i].life--;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+
+      cameraX = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width * 0.35));
+    }
+
+    function drawHappyCloud(x, y, face) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x, y + 12, 92, 26);
+      ctx.fillRect(x + 16, y, 56, 22);
+      ctx.fillStyle = "#d8f0ff";
+      ctx.fillRect(x + 6, y + 32, 80, 6);
+      if (face) {
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(x + 28, y + 19, 6, 4);
+        ctx.fillRect(x + 58, y + 19, 6, 4);
+        ctx.fillRect(x + 41, y + 25, 10, 4);
+      }
+    }
+
+    function drawSunflower(x, y, t) {
+      const sway = Math.sin(t * 0.003 + x) * 2;
+      ctx.fillStyle = "#2d936c";
+      ctx.fillRect(x - 2, y - 34, 5, 34);
+      ctx.fillStyle = "#ffd166";
+      ctx.beginPath(); ctx.arc(x + sway, y - 38, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6f4518";
+      ctx.beginPath(); ctx.arc(x + sway, y - 38, 6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawMaribel() {
+      if (player.invuln > 0 && Math.floor(player.invuln / 5) % 2 === 0) return;
+      const x = player.x - cameraX;
+      const y = player.y + Math.sin(player.anim) * 1.6;
+      const swing = Math.sin(player.anim) * 6;
+
+      // Long hair
+      ctx.fillStyle = "#1e162e";
+      ctx.fillRect(x + 3, y + 1, 26, 24);
+      // Face
+      ctx.fillStyle = "#f4c095";
+      ctx.fillRect(x + 7, y + 5, 18, 14);
+      // Glasses & eyes
+      const ox = player.facing * 2;
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(x + 8 + ox, y + 9, 6, 5);
+      ctx.strokeRect(x + 17 + ox, y + 9, 6, 5);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(x + 10 + ox, y + 11, 2, 2);
+      ctx.fillRect(x + 19 + ox, y + 11, 2, 2);
+      // Smile
+      ctx.fillStyle = "#a855f7";
+      ctx.fillRect(x + 13 + ox, y + 16, 6, 2);
+      // Blazer + shirt
+      ctx.fillStyle = "#111827"; ctx.fillRect(x + 5, y + 20, 22, 14);
+      ctx.fillStyle = "#f8fafc"; ctx.fillRect(x + 14, y + 20, 4, 10);
+      // Arms
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(x + 1, y + 22 + swing * 0.4, 5, 10);
+      ctx.fillRect(x + 26, y + 22 - swing * 0.4, 5, 10);
+      // Legs
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 8, y + 34 + swing * 0.5, 6, 12);
+      ctx.fillRect(x + 18, y + 34 - swing * 0.5, 6, 12);
+    }
+
+    function draw(t = 0) {
+      // Joyful sky
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      sky.addColorStop(0, "#56cfe1");
+      sky.addColorStop(1, "#bde0fe");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Rainbow
+      const rainbow = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+      rainbow.forEach((col, i) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(240 - cameraX * 0.12, GROUND_Y, 175 - i * 7, Math.PI, 0);
+        ctx.stroke();
+      });
+
+      // Smiling clouds
+      for (let i = 0; i < 10; i++) {
+        const cx = i * 380 - (cameraX * 0.25) % 380;
+        drawHappyCloud(cx + 40, 48 + (i % 2) * 26, i % 2 === 0);
+      }
+
+      // Hills
+      ctx.fillStyle = "#74c69d";
+      for (let i = 0; i < 10; i++) {
+        const hx = i * 420 - (cameraX * 0.4) % 420;
+        ctx.beginPath(); ctx.arc(hx + 160, GROUND_Y, 145, Math.PI, 0); ctx.fill();
+      }
+
+      // Sunflowers & flowers
+      for (let i = 0; i < 26; i++) {
+        const fx = i * 125 - cameraX;
+        if (fx > -40 && fx < canvas.width + 40) {
+          if (i % 3 === 0) drawSunflower(fx, GROUND_Y, t);
+          ctx.fillStyle = i % 2 === 0 ? "#ff70a6" : "#ffd166";
+          ctx.fillRect(fx + 18, GROUND_Y - 8, 6, 6);
+        }
+      }
+
+      // Lantern & bunting banner near chest
+      const bx = chest.x - 150 - cameraX;
+      ctx.strokeStyle = "#f4d35e"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(bx, GROUND_Y - 125); ctx.lineTo(bx + 140, GROUND_Y - 125); ctx.stroke();
+      for (let i = 0; i < 7; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#ff595e" : "#ffd166";
+        ctx.beginPath();
+        ctx.moveTo(bx + 10 + i * 18, GROUND_Y - 125);
+        ctx.lineTo(bx + 19 + i * 18, GROUND_Y - 107);
+        ctx.lineTo(bx + 28 + i * 18, GROUND_Y - 125);
+        ctx.fill();
+      }
+
+      // Platforms
+      for (const p of platforms) {
+        const px = p.x - cameraX;
+        if (p.y === GROUND_Y) {
+          ctx.fillStyle = "#6f4518"; ctx.fillRect(px, p.y, p.w, p.h);
+          ctx.fillStyle = "#52b788"; ctx.fillRect(px, p.y, p.w, 18);
+          ctx.fillStyle = "#2d6a4f"; ctx.fillRect(px, p.y + 18, p.w, 5);
+        } else {
+          ctx.fillStyle = "#bc6c25"; ctx.fillRect(px, p.y, p.w, p.h);
+          ctx.fillStyle = "#74c69d"; ctx.fillRect(px, p.y, p.w, 7);
+        }
+      }
+
+      // ? Blocks
+      for (const b of blocks) {
+        const bx = b.x - cameraX;
+        const by = b.y - (b.bump > 0 ? 7 : 0);
+        ctx.fillStyle = b.hit ? "#8d99ae" : "#ffd166";
+        ctx.fillRect(bx, by, b.size, b.size);
+        ctx.strokeStyle = "#1d2d44"; ctx.lineWidth = 3;
+        ctx.strokeRect(bx, by, b.size, b.size);
+        ctx.fillStyle = "#1d2d44"; ctx.font = "bold 21px Courier New";
+        ctx.fillText(b.hit ? "✓" : "?", bx + 12, by + 26);
+        ctx.fillStyle = "#141d33"; ctx.font = "bold 10px Courier New";
+        ctx.fillText(b.tag, bx - 16, by - 10);
+      }
+
+      // Coins
+      for (const c of coins) {
+        if (c.taken) continue;
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath(); ctx.arc(c.x - cameraX, c.y + Math.sin(t * 0.006 + c.x) * 3, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#b5651d"; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      // Bugs
+      for (const e of enemies) {
+        if (!e.alive) continue;
+        ctx.fillStyle = "#ef476f"; ctx.fillRect(e.x - cameraX, e.y, e.w, e.h);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(e.x - cameraX + 6, e.y + 8, 6, 6);
+        ctx.fillRect(e.x - cameraX + 20, e.y + 8, 6, 6);
+      }
+
+      // Castle + Treasure Chest
+      const csx = chest.x - 24 - cameraX;
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(csx, GROUND_Y - 165, 130, 165);
+      ctx.fillStyle = "#ef476f";
+      ctx.beginPath(); ctx.moveTo(csx - 8, GROUND_Y - 165); ctx.lineTo(csx + 65, GROUND_Y - 220); ctx.lineTo(csx + 138, GROUND_Y - 165); ctx.fill();
+      ctx.fillStyle = chest.opened ? "#52b788" : "#d4a373";
+      ctx.fillRect(chest.x - cameraX, chest.y, chest.w, chest.h);
+      ctx.fillStyle = "#ffd166"; ctx.fillRect(chest.x - cameraX + 29, chest.y + 20, 16, 16);
+
+      drawMaribel();
+
+      // Popups
+      ctx.font = "bold 13px Courier New";
+      for (const p of popups) {
+        ctx.fillStyle = "#ffd166";
+        ctx.fillText(p.text, p.x - cameraX - 14, p.y);
+      }
+    }
+
+    function loop(t = 0) {
+      update();
+      draw(t);
+      requestAnimationFrame(loop);
+    }
+
+    syncHud();
+    loop();
+  </script>
+</body>
+</html>
